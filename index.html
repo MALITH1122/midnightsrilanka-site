@@ -204,7 +204,7 @@ ul.places li a,.card p a{color:#fff;text-decoration:underline}
 <canvas id="zk-canvas" aria-hidden="true"></canvas>
 
 <div class="topbar"><div class="wrap">
-  <span><span class="dot" aria-hidden="true"></span><a class="tblink" href="https://midnight.network/" target="_blank" rel="noopener">Midnight is live ↗</a></span>
+  <span id="tbnews"><span class="dot" aria-hidden="true"></span><a class="tblink" href="https://midnight.network/" target="_blank" rel="noopener">Midnight is live ↗</a></span>
   
 </div></div>
 
@@ -314,6 +314,37 @@ ul.places li a,.card p a{color:#fff;text-decoration:underline}
 #community .vwrap .cap{display:block;color:#bbb;margin-top:12px}#community .vwrap .hint{display:block;color:#8b9bff;font-size:.85rem;margin-top:18px}
 @media (max-width:640px){#community .vwrap{flex-direction:column;align-items:stretch}#community .vplay{width:100%;max-width:340px;margin:0 auto}#community .vtx{text-align:center}}
 </style>
+<section class="block" id="whatsnew"><div class="wrap">
+  <div class="wnh"><span class="label">What's new</span><a class="wnall" href="/blog/">All news →</a></div>
+  <ul class="wnl" id="wnl"></ul>
+</div></section>
+<style>
+#whatsnew{padding-top:40px;padding-bottom:10px}
+.wnh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}.wnh .label{margin:0}.wnall{color:#8b9bff;text-decoration:none;font-size:.9rem}
+.wnl{list-style:none;margin:0;padding:0;border:1px solid var(--line2,#2a2a2a);border-radius:14px;overflow:hidden;background:#0d0d10}
+.wnl li+li{border-top:1px solid var(--line,#1d1d1d)}
+.wnl a{display:grid;grid-template-columns:92px 110px 1fr 20px;align-items:center;gap:14px;padding:14px 18px;color:#eee;text-decoration:none;transition:background .2s}
+.wnl a:hover{background:#151524}
+.wnl time{color:#888;font-size:.85rem;font-variant-numeric:tabular-nums}
+.wnl .tg{justify-self:start;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#c9b8ff;border:1px solid #4a3a8a;border-radius:999px;padding:3px 10px}
+.wnl .ar{color:#8b9bff}
+.wnl li.new .tx:after{content:"NEW";margin-left:8px;font-size:.65rem;background:#0000fe;color:#fff;padding:2px 6px;border-radius:3px;vertical-align:2px}
+@media (max-width:640px){.wnl a{grid-template-columns:1fr 20px;grid-template-areas:"m ar" "tx ar";gap:6px 10px}.wnl .meta{grid-area:m;display:flex;gap:10px;align-items:center}.wnl .tx{grid-area:tx}.wnl .ar{grid-area:ar}}
+@media (min-width:641px){.wnl .meta{display:contents}}
+</style>
+<script>
+(function(){fetch("/assets/news.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(n){
+ n.sort(function(a,b){return a.date<b.date?1:-1});
+ var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ function fd(d){var p=d.split("-");return M[+p[1]-1]+" "+(+p[2])}
+ var ul=document.getElementById("wnl");ul.innerHTML="";
+ n.slice(0,4).forEach(function(x,i){var li=document.createElement("li");if(i===0&&(Date.now()-new Date(x.date))<7*864e5)li.className="new";
+  var a=document.createElement("a");a.href=x.url;if(/^https?:/.test(x.url)){a.target="_blank";a.rel="noopener"}
+  a.innerHTML='<span class="meta"><time></time><span class="tg"></span></span><span class="tx"></span><span class="ar">↗</span>';
+  a.querySelector("time").textContent=fd(x.date);a.querySelector(".tg").textContent=x.tag;a.querySelector(".tx").textContent=x.text;li.appendChild(a);ul.appendChild(li)});
+ var t=document.getElementById("tbnews");if(t&&n[0]){t.innerHTML='<span class="dot" aria-hidden="true"></span><b style="color:#8b9bff;margin-right:8px">NEW</b><a class="tblink"></a>';var l=t.querySelector("a");l.textContent=n[0].text+" ↗";l.href=n[0].url;if(/^https?:/.test(n[0].url)){l.target="_blank";l.rel="noopener"}}
+}).catch(function(){})})();
+</script>
 <section class="block" id="community"><div class="wrap">
   <span class="label">Midnight Sri Lanka • Community in numbers</span>
   <h2 class="h2">Sri Lankan Midnight Community</h2>
