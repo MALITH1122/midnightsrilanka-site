@@ -68,6 +68,17 @@
 .atip{color:#777;font-size:.85rem;margin:16px 0 0}
 @media (max-width:420px){.otp6{gap:6px}.od{width:42px;height:54px;font-size:1.4rem}}
 .legal{font-size:.85rem;color:var(--mute);margin:22px 0 0}
+.ncard{max-width:440px;margin:8vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px 30px 26px}
+@media (max-width:480px){.ncard{margin:5vh 16px 0;padding:30px 22px 22px}}
+.ncard h1{font-size:1.75rem;font-weight:400;letter-spacing:-.02em;margin:0 0 8px}.nsub{color:#9a9aa8;line-height:1.5;margin:0 0 22px}
+.ncard .ain{border-radius:10px;min-height:50px}.ncard .ain.bad{border-color:#ff6b7a;box-shadow:0 0 0 3px rgba(255,107,122,.2)}
+.nhint{display:flex;justify-content:space-between;gap:10px;color:#777;font-size:.82rem;margin:8px 2px 0}.nhint .bad{color:#ff6b7a}
+.npv{margin:18px 0 4px;border:1px dashed var(--line2);border-radius:10px;padding:12px 14px}
+.npv small{display:block;color:#777;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.nrow{display:flex;align-items:center;gap:12px}.nrow .rk{color:var(--mute);width:2rem}
+.nrow .ini{width:34px;height:34px;border-radius:50%;background:#1f3fd1;display:grid;place-items:center;font-weight:500;flex:none}
+.nrow .nn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nrow .nn.ph{color:#666}.nrow .pt{color:var(--mute)}
+.ncard .apr{margin-top:12px;border-radius:10px;min-height:50px}
 .nm{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;text-align:left}
 .nm input{flex:1;min-width:160px;padding:12px 16px;border-radius:4px;border:1px solid var(--line2);background:#0a0a0a;color:#fff;font:inherit}
 .nm input:focus{outline:2px solid #fff;outline-offset:1px}
@@ -331,11 +342,17 @@ main{padding-bottom:20px}
     <p class="legal">By continuing, you agree to our <a href="/privacy.html">privacy policy</a>. One account gets one attempt per topic.</p>
   </div>
 </section>
-<section id="namepage" class="hide card panel">
-  <h1>Pick a display name</h1>
-  <p class="mute">This name appears on the leaderboard. Each name is unique and can’t be changed later.</p>
-  <div class="nm"><input id="nick" maxlength="20" placeholder="Your display name" aria-label="Display name"><button class="btn" id="savename">Save name</button></div>
-  <p class="mute" id="nmsg" aria-live="polite" style="margin-top:12px"></p>
+<section id="namepage" class="hide">
+  <div class="ncard">
+  <h1>Pick your player name</h1>
+  <p class="nsub">Unique to you, and it can’t be changed later.</p>
+  <input class="ain" id="nick" maxlength="20" placeholder="e.g. NightOwl" aria-label="Player name" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div class="nhint"><span id="nrule">3–20 letters, numbers or _ · no spaces</span><span id="ncnt">0/20</span></div>
+  <div class="npv"><small>How it looks on the leaderboard</small>
+    <div class="nrow"><span class="rk">#–</span><span class="ini" id="nIni">?</span><span class="nn" id="nPrev">Your name</span><span class="pt">0 pts</span></div></div>
+  <button class="apr" id="savename">Save and continue</button>
+  <p class="mute" id="nmsg" aria-live="polite" style="margin:10px 0 0;font-size:.9rem;color:#ff8a96"></p>
+  </div>
 </section>
 <section id="home" class="hide">
   <div class="wrap">
@@ -514,9 +531,9 @@ sb.from("app_settings").select("key,value").in("key",["quiz_set","quiz_seconds",
 var USER=null,NAME="",PLAYED={},SCORES={},POSTS=[],CLAIMED={},ST={quiz:0,community:0,total:0,rank:null};var MAXQ=250;
 /* points v2 (server setting rules_v2): Discord + Telegram required, speed tiers, role bonus, referrals */
 var V2=false,READY=true,PTS={discord:20,telegram:20,x:10},CC=null,DC_SCOPE="identify email guilds.members.read";
-(function(){try{var q=new URLSearchParams(location.search),r=q.get("ref");if(r&&/^[a-z0-9]{3,20}$/i.test(r)){localStorage.setItem("msl_ref",r.toLowerCase());if(!q.get("code")){q.delete("ref");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search),r=q.get("ref");if(r&&/^[a-z0-9_]{3,20}$/i.test(r)){localStorage.setItem("msl_ref",r.toLowerCase());if(!q.get("code")){q.delete("ref");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}}}catch(e){}})();
 function say(id,t){$(id).textContent=t}
-function cleanName(v){return (v||"").replace(/\s+/g," ").trim().slice(0,20)}
+function cleanName(v){return (v||"").trim()}
 function renderCards(){
   var n=0;
   var qc=$("qclosed");if(qc)qc.classList.toggle("hide",QUIZ_OPEN);
@@ -783,11 +800,24 @@ async function enter(session){
   if(!r.data){show("namepage");return}
   afterProfile(r.data.display_name)
 }
+var NAME_RE=/^[A-Za-z0-9_]{3,20}$/;
+function nameCheck(){var v=$("nick").value,ok=NAME_RE.test(v),r=$("nrule");
+  $("ncnt").textContent=v.length+"/20";
+  var msg="3–20 letters, numbers or _ · no spaces",bad=false;
+  if(/\s/.test(v)){msg="No spaces. Try "+v.replace(/\s+/g,"_").slice(0,20);bad=true}
+  else if(v&&/[^A-Za-z0-9_]/.test(v)){msg="Only letters, numbers and _";bad=true}
+  r.textContent=msg;r.classList.toggle("bad",bad);$("nick").classList.toggle("bad",bad);
+  $("nPrev").textContent=v||"Your name";$("nPrev").classList.toggle("ph",!v);$("nIni").textContent=v?v[0].toUpperCase():"?";
+  if(v)say("nmsg","");return ok}
+$("nick").addEventListener("input",nameCheck);
+$("nick").addEventListener("keydown",function(e){if(e.key==="Enter")$("savename").click()});
 $("savename").onclick=async function(){
   var n=cleanName($("nick").value);
-  if(n.length<2){say("nmsg","Use 2 to 20 characters.");return}
+  if(!NAME_RE.test(n)){nameCheck();say("nmsg","Use 3–20 letters, numbers or _ (no spaces).");return}
+  var b=this;b.disabled=true;
   var r=await sb.from("profiles").insert({user_id:USER.id,display_name:n});
-  if(r.error){say("nmsg",r.error.code==="23505"?"That name is taken. Try another.":"Could not save your name. Try again.");return}
+  b.disabled=false;
+  if(r.error){say("nmsg",r.error.code==="23505"?"“"+n+"” is taken. Try another.":"Could not save your name. Try again.");return}
   afterProfile(n)
 };
 sb.auth.onAuthStateChange(function(ev,session){
