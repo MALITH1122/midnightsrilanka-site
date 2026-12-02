@@ -134,6 +134,15 @@ span.pav{font-size:1.6rem!important}
 @media (max-width:640px){.cpb{flex-wrap:wrap}.cpb .go{margin-left:0;width:100%}}
 .fl .pp{margin-left:8px;font-size:.75rem;color:#c9a6ff;background:#2a1850;border-radius:999px;padding:2px 8px}.fl .pp.got{color:#4ade80;background:#11301f}
 .wwho .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80}
+.scard{flex:none;width:330px;border-radius:18px;padding:18px 20px;background:linear-gradient(135deg,#0b1633,#1a0f33);border:1px solid #2d50ea;box-shadow:0 0 30px rgba(45,80,234,.25)}
+.scard .st1{display:flex;justify-content:space-between;align-items:center;gap:10px}.scard .sl{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#8b9bff}
+.scard .srk{font-size:.85rem;padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,#f5c542,#f59e0b);color:#1a1200;font-weight:600;white-space:nowrap}
+.scard .srk.none{background:rgba(255,255,255,.08);color:#c9c6e6;font-weight:400}
+.scard .sbig{margin:6px 0 2px;line-height:1.1}.scard .sbig b{font-size:2.6rem;font-weight:500;background:linear-gradient(90deg,#fff,#b9b0ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.scard .sbig small{font-size:1rem;color:#aaa;margin-left:6px}
+.scard .sbar{height:8px;border-radius:9px;background:#22223a;overflow:hidden;margin:10px 0 8px}.scard .sbar i{display:block;height:100%;width:0;min-width:6px;background:linear-gradient(90deg,#2d50ea,#8b45f5);box-shadow:0 0 10px #8b45f5;transition:width .6s}
+.scard .ss{font-size:.88rem;color:#c9c6e6}.scard .ss b{color:#fff;font-weight:500}
+@media (max-width:900px){.scard{width:auto}}
 .chips{display:flex;gap:10px;flex:none}.chip{padding:10px 16px;border:1px solid var(--line2);border-radius:12px;text-align:center;min-width:118px}
 .chip span{display:block;font-size:.8rem;color:var(--mute)}.chip b{display:block;font-size:1.5rem;font-weight:400;font-variant-numeric:tabular-nums}
 @media (max-width:900px){.wbar{flex-direction:column;align-items:stretch}.chips{display:grid;grid-template-columns:repeat(3,1fr)}.chip{min-width:0;padding:10px 8px}}
@@ -339,7 +348,7 @@ main{padding-bottom:20px}
       <div class="cpb hide" id="cpb"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div><b>Complete your profile</b><span class="ct" id="cpbT"></span><div class="bar"><i id="cpbBar"></i></div></div><button type="button" class="go" id="cpbGo">Open my profile →</button></div>
       <p style="margin:12px 0 0"><button type="button" class="pinfo" id="pinfo">How points work</button></p>
     </div>
-    <div class="chips"><div class="chip"><span>Total points</span><b id="sTot">0</b></div><div class="chip"><span>Up for grabs</span><b id="sLeft">0</b></div><div class="chip"><span>Your rank</span><b id="sRank">–</b></div></div>
+    <div class="scard" aria-live="polite"><div class="st1"><span class="sl">Your score</span><span class="srk" id="sRank">Play to get ranked</span></div><div class="sbig"><b id="sTot">0</b><small>points</small></div><div class="sbar"><i id="sBar"></i></div><div class="ss"><b id="sLeft">0</b> more points waiting for you</div></div>
   </div>
   <div class="two">
     <div class="col">
@@ -518,8 +527,10 @@ function renderStats(){
   $("qProg").style.width=Math.min(100,ST.quiz/(CATS.length*MAXQ)*100)+"%";
   $("cEarn").textContent=ST.community;$("cLeft").textContent=cLeft;
   $("cProg").style.width=(cMax?Math.min(100,(cMax-cLeft)/cMax*100):0)+"%";
-  $("sTot").textContent=ST.quiz+ST.community;$("sLeft").textContent=qLeft+cLeft;
-  $("sRank").textContent=ST.rank?"#"+ST.rank:"\u2013"
+  var tot=ST.quiz+ST.community,left=qLeft+cLeft;
+  $("sTot").textContent=tot.toLocaleString("en-US");$("sLeft").textContent=left.toLocaleString("en-US");
+  $("sBar").style.width=(tot+left?Math.min(100,tot/(tot+left)*100):0)+"%";
+  var rk=$("sRank");rk.textContent=ST.rank?"#"+ST.rank+" on the board":"Play to get ranked";rk.classList.toggle("none",!ST.rank)
 }
 var PROG={},QUIZ_OPEN=true;
 async function loadPlayed(){
