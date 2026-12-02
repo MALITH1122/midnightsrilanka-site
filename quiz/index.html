@@ -253,6 +253,9 @@ main{padding-bottom:20px}
 .rbtn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}.rbtn.alt:hover{border-color:#fff}.rbtn:disabled{opacity:.5;cursor:default}
 .req .rmsg{margin:8px 0 0;color:#c9c6e6;font-size:.88rem;min-height:0}.req .rmsg:empty{display:none}
 .req.flash{animation:rqf 1.2s}@keyframes rqf{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px #8b9bff}}
+.connrow{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.cchip{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 8px;border:1px solid rgba(74,222,128,.35);background:rgba(34,197,94,.08);border-radius:999px;font-size:.84rem;color:#d7f5e1}
+.cchip svg{width:15px;height:15px;flex:none}.cchip .ck{color:#4ade80;font-weight:600}.cchip.role{border-color:#8b9bff;background:rgba(139,155,255,.1);color:#dfe3ff;letter-spacing:.03em}
 .rolebar{margin:14px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#c9c6e6;font-size:.9rem}
 .rolebar .rt{border:1px solid #8b9bff;color:#dfe3ff;border-radius:999px;padding:3px 10px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
 .pinfo{background:none;border:0;color:#8b9bff;font:inherit;font-size:.9rem;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -329,6 +332,7 @@ main{padding-bottom:20px}
         <div class="rs" id="rsTg"><span class="n">2</span><div class="tx"><b>Join Midnight Sri Lanka on Telegram and connect it</b><small>+20 points</small><span class="st" id="stTg"></span></div><div class="bt"><a class="rbtn alt" href="https://t.me/MidnightSriLanka" target="_blank" rel="noopener">Join group ↗</a><button type="button" class="rbtn" id="rTg">Connect Telegram</button></div></div>
         <p class="rmsg" id="reqMsg" aria-live="polite"></p>
       </div>
+      <div class="connrow hide" id="connrow" aria-label="Connected accounts"></div>
       <div class="rolebar hide" id="rolebar"><span class="rt" id="roleT"></span><span id="roleP"></span></div>
       <div class="cpb hide" id="cpb"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div><b>Complete your profile</b><span class="ct" id="cpbT"></span><div class="bar"><i id="cpbBar"></i></div></div><button type="button" class="go" id="cpbGo">Open my profile →</button></div>
       <p style="margin:12px 0 0"><button type="button" class="pinfo" id="pinfo">How points work</button></p>
@@ -774,6 +778,9 @@ function setV2(on){if(on===V2)return;V2=on;MAXQ=V2?160:250;READY=!V2;$("req").cl
   if(V2&&USER&&NAME){loadRefs();if(CONTACTS)onContacts(CONTACTS);communityCheck(true)}else if(CONTACTS)renderConnect(CONTACTS);renderCards()}
 function focusReq(m){var q=$("req");say("reqMsg",m||"");q.classList.remove("flash");void q.offsetWidth;q.classList.add("flash");q.scrollIntoView({behavior:"smooth",block:"center"})}
 var RN={alpha:"Alpha",bravo:"Bravo",charlie:"Charlie"};
+var DCI='<svg viewBox="0 0 24 24" fill="#8c97ff" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9 0 13.5.3 18a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.4-5.2-.7-9.7-3.8-13.6zM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>';
+var TGI='<svg viewBox="0 0 24 24" fill="#5ab0ff" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.6 8.2-1.9 8.9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.1-.9l11.3-4.4c.5-.2 1 .1.7 1.1z"/></svg>';
+var XI='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
 function renderReq(d){if(!V2)return;d=d||{};
   var dOk=!!(d.discord_verified&&d.discord_member),tOk=!!(d.telegram_verified&&d.tg_member);
   $("rsDc").classList.toggle("ok",dOk);$("rsTg").classList.toggle("ok",tOk);
@@ -790,7 +797,11 @@ function renderReq(d){if(!V2)return;d=d||{};
   var n=(dOk?1:0)+(tOk?1:0);say("reqN",n+" of 2 done");
   $("req").classList.toggle("hide",n===2);
   var role=d.discord_role&&RN[d.discord_role];
-  $("rolebar").classList.toggle("hide",!(dOk&&role));
+  var cr=$("connrow");cr.textContent="";cr.classList.toggle("hide",n!==2);
+  if(n===2){var chip=function(svg,label,cls){var c=document.createElement("span");c.className="cchip"+(cls?" "+cls:"");c.innerHTML=svg;var t=document.createElement("span");t.textContent=label;c.appendChild(t);if(!cls){var k=document.createElement("span");k.className="ck";k.textContent="\u2713";c.appendChild(k)}cr.appendChild(c)};
+    chip(DCI,"@"+(d.discord||"discord"));chip(TGI,"@"+(d.telegram||"telegram"));if(d.x_verified)chip(XI,"@"+(d.x_handle||"x"));
+    if(role)chip("",role+" \u00b7 +"+(PTS[d.discord_role]||0)+" pts","role")}
+  $("rolebar").classList.toggle("hide",!(dOk&&role)||n===2);
   if(role){say("roleT",role);say("roleP","Nightforce role bonus: +"+(PTS[d.discord_role]||0)+" points this season")}
   if(n===2)say("reqMsg","")}
 $("rDc").onclick=async function(){var b=this;b.disabled=true;say("reqMsg","Opening Discord\u2026");
