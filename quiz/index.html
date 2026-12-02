@@ -166,6 +166,7 @@ span.pav{font-size:1.6rem!important}
 .tbody{flex:1;display:flex;flex-direction:column;border:1px solid var(--line);border-top:2px solid var(--acc);border-radius:0 18px 18px 18px;background:var(--card);padding:16px}
 .qrow{display:flex;align-items:center;gap:12px;padding:14px 6px;border-top:1px solid var(--line)}
 .qrow:first-child{border-top:0}
+@media (max-width:640px){.qrow{flex-wrap:wrap}.qrow .qt{flex:1 1 100%}.qrow .qs{margin-left:auto}}
 .qt{flex:1;min-width:0}.qt span{display:block;font-weight:400}.qt em{display:block;font-style:normal;color:var(--mute);font-size:.9rem}
 .qs{font-size:.9rem;white-space:nowrap;font-variant-numeric:tabular-nums}
 .qb{min-width:96px;padding:9px 14px;border-radius:12px;border:1px solid var(--acc);background:var(--acc);color:#fff;font:inherit;font-weight:500;cursor:pointer}
@@ -520,7 +521,7 @@ function renderCards(){
   var qc=$("qclosed");if(qc)qc.classList.toggle("hide",QUIZ_OPEN);
   var lock=V2&&!READY;
   CATS.forEach(function(c){var p=!!PLAYED[c.id],g=!p&&PROG[c.id];if(p)n++;c.btn.disabled=p||!QUIZ_OPEN;c.btn.textContent=p?"\u2713 Played":!QUIZ_OPEN?"Closed":lock?"Locked":g?"Continue":"Play";c.btn.classList.toggle("lk",lock&&!p&&QUIZ_OPEN);c.btn.setAttribute("aria-label",(g?"Continue ":"Play ")+c.name);
-    var q=c.row.querySelector(".qs");if(p&&SCORES[c.id]!=null){q.textContent=SCORES[c.id]+" pts";q.classList.remove("mute")}else if(g){q.textContent="from Q"+g.next+" of "+g.total;q.classList.add("mute")}else{q.textContent=p?"":"up to "+MAXQ;q.classList.toggle("mute",!p)}});
+    var q=c.row.querySelector(".qs");q.classList.remove("upto","full");if(p&&SCORES[c.id]!=null){q.classList.remove("mute");q.classList.add("upto");setUpto(q,SCORES[c.id],MAXQ)}else if(g){q.textContent="from Q"+g.next+" of "+g.total;q.classList.add("mute")}else if(p){q.textContent="";q.classList.remove("mute")}else{q.classList.remove("mute");q.classList.add("upto");setUpto(q,0,MAXQ)}});
   $("qCount").textContent=n+"/"+CATS.length;renderStats()
 }
 function renderStats(){
