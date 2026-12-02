@@ -237,6 +237,33 @@ main{padding-bottom:20px}
 .two>.col:nth-child(2) .ab.done .pts::before{content:"✓ "}
 .two>.col:nth-child(2) .ab.claimed{background:#8b45f5;border-color:#8b45f5;color:#fff;opacity:1}
 .two>.col:nth-child(2) .ab .pts{color:#cdb2ff}
+
+/* ---- points v2: required steps, invite, points info ---- */
+.qb.lk{opacity:.55}
+.req{margin:16px 0 0;border:1px solid #2d50ea;border-radius:16px;background:linear-gradient(90deg,#0b1633,#170f2e);padding:16px 18px}
+.req .rh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}.req .rh b{font-weight:500;font-size:1.05rem}.req .rh span{color:#bbb;font-size:.85rem}
+.rs{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
+.rs:first-of-type{border-top:0}
+.rs .n{width:30px;height:30px;border-radius:50%;border:1.5px solid #8b9bff;color:#c9d0ff;display:grid;place-items:center;font-size:.9rem;flex:none}
+.rs.ok .n{background:#22c55e;border-color:#22c55e;color:#04130a;font-weight:600}
+.rs .tx{flex:1;min-width:0}.rs .tx b{display:block;font-weight:500;font-size:.97rem}.rs .tx small{display:block;color:#aaa;font-size:.84rem;margin-top:2px}
+.rs .st{display:block;font-size:.84rem;margin-top:4px;color:#8b9bff}.rs .st.warn{color:#fbbf24}.rs .st.good{color:#4ade80}
+.rs .bt{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.rbtn{padding:8px 14px;border-radius:999px;font:inherit;font-size:.86rem;white-space:nowrap;cursor:pointer;border:1px solid #fff;background:#fff;color:#000;text-decoration:none;display:inline-block}
+.rbtn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}.rbtn.alt:hover{border-color:#fff}.rbtn:disabled{opacity:.5;cursor:default}
+.req .rmsg{margin:8px 0 0;color:#c9c6e6;font-size:.88rem;min-height:0}.req .rmsg:empty{display:none}
+.req.flash{animation:rqf 1.2s}@keyframes rqf{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px #8b9bff}}
+.rolebar{margin:14px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#c9c6e6;font-size:.9rem}
+.rolebar .rt{border:1px solid #8b9bff;color:#dfe3ff;border-radius:999px;padding:3px 10px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+.pinfo{background:none;border:0;color:#8b9bff;font:inherit;font-size:.9rem;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.invc{margin:0 0 18px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px}
+.invc h3{margin:0 0 4px;font-size:1.05rem;font-weight:500}.invc p{margin:0;color:#aaa;font-size:.9rem}
+.invc .ln{display:flex;gap:8px;margin:12px 0 8px}.invc input{flex:1;min-width:0;background:#000;border:1px solid var(--line2);border-radius:10px;color:#fff;padding:10px 12px;font:inherit;font-size:.9rem}
+.invc .cnt{display:flex;gap:6px;align-items:center;color:#c9c6e6;font-size:.86rem}.invc .dots{display:flex;gap:4px}.invc .dots i{width:10px;height:10px;border-radius:50%;background:#2a2a40}.invc .dots i.on{background:#8b45f5}
+.ptab{width:100%;border-collapse:collapse;font-size:.92rem;margin:4px 0 0}.ptab td{padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}.ptab td:last-child{text-align:right;font-weight:500;white-space:nowrap}
+.ptab tr.h td{text-align:left!important;font-weight:400;border-top:0;padding-top:14px;color:#8b9bff;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.mdl .box.pts{max-width:460px;max-height:calc(100vh - 32px);overflow:auto}
+@media (max-width:640px){.req{padding:14px}.rs{flex-wrap:wrap;align-items:flex-start}.rs .bt{width:100%;flex-wrap:nowrap}.rs .bt .rbtn{flex:1;text-align:center;padding:9px 10px}}
 </style>
 </head>
 <body>
@@ -297,7 +324,14 @@ main{padding-bottom:20px}
       <h1 id="qTitle">Crypto quiz</h1>
       <p class="wlead"><span id="qLead">Test your crypto knowledge: Bitcoin, wallets, blockchain and staying safe.</span> Each quiz has <span id="n"></span> questions and <span id="sc"></span> seconds per question. Faster answers earn bonus points.</p>
       <button type="button" class="wwho" id="who"></button>
+      <div class="req hide" id="req"><div class="rh"><b>Before you play</b><span id="reqN">0 of 2 done</span></div>
+        <div class="rs" id="rsDc"><span class="n">1</span><div class="tx"><b>Join the Midnight Discord and connect it</b><small>+20 points. Nightforce members also get a role bonus.</small><span class="st" id="stDc"></span></div><div class="bt"><a class="rbtn alt" href="https://discord.com/invite/midnightnetwork" target="_blank" rel="noopener">Join server ↗</a><button type="button" class="rbtn" id="rDc">Connect Discord</button></div></div>
+        <div class="rs" id="rsTg"><span class="n">2</span><div class="tx"><b>Join Midnight Sri Lanka on Telegram and connect it</b><small>+20 points</small><span class="st" id="stTg"></span></div><div class="bt"><a class="rbtn alt" href="https://t.me/MidnightSriLanka" target="_blank" rel="noopener">Join group ↗</a><button type="button" class="rbtn" id="rTg">Connect Telegram</button></div></div>
+        <p class="rmsg" id="reqMsg" aria-live="polite"></p>
+      </div>
+      <div class="rolebar hide" id="rolebar"><span class="rt" id="roleT"></span><span id="roleP"></span></div>
       <div class="cpb hide" id="cpb"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div><b>Complete your profile</b><span class="ct" id="cpbT"></span><div class="bar"><i id="cpbBar"></i></div></div><button type="button" class="go" id="cpbGo">Open my profile →</button></div>
+      <p style="margin:12px 0 0"><button type="button" class="pinfo" id="pinfo">How points work</button></p>
     </div>
     <div class="chips"><div class="chip"><span>Total points</span><b id="sTot">0</b></div><div class="chip"><span>Points left</span><b id="sLeft">0</b></div><div class="chip"><span>Your rank</span><b id="sRank">–</b></div></div>
   </div>
@@ -318,6 +352,9 @@ main{padding-bottom:20px}
       <p class="mute">Support Midnight Sri Lanka on X. Each task counts once.</p>
       <div class="mypts"><div><b id="cEarn">0</b><span>Points earned</span></div><div><b id="cLeft">0</b><span>Points left to get</span></div></div>
       <div class="prog"><i id="cProg"></i></div>
+      <div class="invc hide" id="inv"><h3>Invite friends</h3><p>Get <b id="invEach">10</b> points for each friend who joins and finishes a topic, up to <span id="invMax">5</span> friends. Your friend gets <b id="invFr">5</b> points too.</p>
+        <div class="ln"><input id="invLink" readonly aria-label="Your invite link"><button type="button" class="rbtn" id="invCopy">Copy link</button></div>
+        <div class="cnt"><span class="dots" id="invDots"></span><span id="invTxt">0 of 5 friends</span></div></div>
       <div class="tasks" id="xtasks"><p class="mute">Loading tasks…</p></div>
     </div>
   </div>
@@ -353,6 +390,23 @@ main{padding-bottom:20px}
     <p class="pmsg" id="pmMsg" aria-live="polite"></p>
     <div class="acts"><button class="btn" id="pmClose">Done</button><button class="btn hide" id="pmSave">Save</button></div>
   </div>
+</div></div>
+<div class="mdl" id="ptsm" role="dialog" aria-modal="true" aria-labelledby="ptsT"><div class="box pts">
+  <h3 id="ptsT">How points work</h3>
+  <table class="ptab"><tbody>
+  <tr class="h"><td colspan="2">Quiz answers</td></tr>
+  <tr><td>Correct within 10 seconds</td><td>15</td></tr><tr><td>Correct within 10 to 15 seconds</td><td>13</td></tr><tr><td>Correct within 15 to 20 seconds</td><td>11</td></tr><tr><td>Correct within 20 to 30 seconds</td><td>10</td></tr><tr><td>Wrong answer or time out</td><td>0</td></tr><tr><td>Bonus for a perfect topic (10 of 10)</td><td>10</td></tr>
+  <tr class="h"><td colspan="2">Join and connect</td></tr>
+  <tr><td>Discord (required)</td><td>20</td></tr><tr><td>Midnight Sri Lanka Telegram (required)</td><td>20</td></tr><tr><td>X (Twitter)</td><td>10</td></tr>
+  <tr class="h"><td colspan="2">Nightforce role bonus</td></tr>
+  <tr><td>Alpha</td><td>50</td></tr><tr><td>Bravo</td><td>70</td></tr><tr><td>Charlie</td><td>100</td></tr>
+  <tr class="h"><td colspan="2">Community tasks on X</td></tr>
+  <tr><td>Like</td><td>5</td></tr><tr><td>Repost</td><td>10</td></tr><tr><td>Reply</td><td>15</td></tr><tr><td>Follow</td><td>20</td></tr>
+  <tr class="h"><td colspan="2">Referrals</td></tr>
+  <tr><td>Invite a friend to the quiz (up to 5)</td><td>10</td></tr><tr><td>Join using an invite link</td><td>5</td></tr><tr><td>Telegram group invite, per new member</td><td>1</td></tr>
+  </tbody></table>
+  <p class="mute" style="font-size:.86rem;margin:14px 0 0">Discord and the Midnight Sri Lanka Telegram are required to play. The role bonus is given once per season.</p>
+  <div class="acts"><button class="btn" id="ptsClose">Close</button></div>
 </div></div>
 <div class="mdl" id="leave" role="dialog" aria-modal="true" aria-labelledby="leaveT"><div class="box">
   <h3 id="leaveT">Leave this quiz?</h3>
@@ -432,14 +486,18 @@ function applySet(name){if(!SETS[name])name="crypto";var changed=name!==QSET||!$
 buildRows();
 var SB_URL="https://pesyetsbbjmprpwpdvze.supabase.co",SB_KEY="sb_publishable_aMZJN7rKW2or4of-FdoV_g_hu8Zi3hK";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
-sb.from("app_settings").select("key,value").in("key",["quiz_set","quiz_seconds"]).then(function(r){(r.data||[]).forEach(function(x){if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value)})},function(){});
+sb.from("app_settings").select("key,value").in("key",["quiz_set","quiz_seconds","rules_v2","points_v2"]).then(function(r){(r.data||[]).forEach(function(x){if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="points_v2"&&x.value)PTS=x.value;if(x.key==="rules_v2")setV2(x.value===true)})},function(){});
 var USER=null,NAME="",PLAYED={},SCORES={},POSTS=[],CLAIMED={},ST={quiz:0,community:0,total:0,rank:null};var MAXQ=250;
+/* points v2 (server setting rules_v2): Discord + Telegram required, speed tiers, role bonus, referrals */
+var V2=false,READY=true,PTS={discord:20,telegram:20,x:10},CC=null,DC_SCOPE="identify email guilds.members.read";
+(function(){try{var q=new URLSearchParams(location.search),r=q.get("ref");if(r&&/^[a-z0-9]{4,12}$/i.test(r)){localStorage.setItem("msl_ref",r.toLowerCase());if(!q.get("code")){q.delete("ref");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}}}catch(e){}})();
 function say(id,t){$(id).textContent=t}
 function cleanName(v){return (v||"").replace(/\s+/g," ").trim().slice(0,20)}
 function renderCards(){
   var n=0;
   var qc=$("qclosed");if(qc)qc.classList.toggle("hide",QUIZ_OPEN);
-  CATS.forEach(function(c){var p=!!PLAYED[c.id],g=!p&&PROG[c.id];if(p)n++;c.btn.disabled=p||!QUIZ_OPEN;c.btn.textContent=p?"\u2713 Played":!QUIZ_OPEN?"Closed":g?"Continue":"Play";c.btn.setAttribute("aria-label",(g?"Continue ":"Play ")+c.name);
+  var lock=V2&&!READY;
+  CATS.forEach(function(c){var p=!!PLAYED[c.id],g=!p&&PROG[c.id];if(p)n++;c.btn.disabled=p||!QUIZ_OPEN;c.btn.textContent=p?"\u2713 Played":!QUIZ_OPEN?"Closed":lock?"Locked":g?"Continue":"Play";c.btn.classList.toggle("lk",lock&&!p&&QUIZ_OPEN);c.btn.setAttribute("aria-label",(g?"Continue ":"Play ")+c.name);
     var q=c.row.querySelector(".qs");if(p&&SCORES[c.id]!=null){q.textContent=SCORES[c.id]+" pts";q.classList.remove("mute")}else if(g){q.textContent="from Q"+g.next+" of "+g.total;q.classList.add("mute")}else{q.textContent=p?"":"up to "+MAXQ;q.classList.toggle("mute",!p)}});
   $("qCount").textContent=n+"/"+CATS.length;renderStats()
 }
@@ -456,7 +514,7 @@ function renderStats(){
 }
 var PROG={},QUIZ_OPEN=true;
 async function loadPlayed(){
-  try{var st=await sb.from("app_settings").select("key,value").in("key",["quiz_open","quiz_set","quiz_seconds"]);(st.data||[]).forEach(function(x){if(x.key==="quiz_open")QUIZ_OPEN=x.value!==false;if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value)})}catch(e){}
+  try{var st=await sb.from("app_settings").select("key,value").in("key",["quiz_open","quiz_set","quiz_seconds","rules_v2","points_v2"]);(st.data||[]).forEach(function(x){if(x.key==="quiz_open")QUIZ_OPEN=x.value!==false;if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="rules_v2")setV2(x.value===true);if(x.key==="points_v2"&&x.value)PTS=x.value})}catch(e){}
   var r=await sb.rpc("my_played");
   PLAYED={};
   if(!r.error&&Array.isArray(r.data))r.data.forEach(function(c){PLAYED[c]=true});
@@ -486,7 +544,8 @@ async function loadStats(){
 }
 function oauth(p){
   say("amsg","Opening "+p+"\u2026");
-  sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+"/quiz/"}}).then(function(r){if(r.error)say("amsg","Could not start sign-in: "+r.error.message)})
+  var o={redirectTo:location.origin+"/quiz/"};if(p==="discord"){o.scopes=DC_SCOPE;try{sessionStorage.setItem("msl_dc","1")}catch(e){}}
+  sb.auth.signInWithOAuth({provider:p,options:o}).then(function(r){if(r.error)say("amsg","Could not start sign-in: "+r.error.message)})
 }
 $("b-discord").onclick=function(){oauth("discord")};
 $("b-x").onclick=function(){oauth("x")};
@@ -594,7 +653,7 @@ function applyContacts(d){setX(d&&d.x_handle,!!(d&&d.x_verified));setTelegram(d&
 function loadingContacts(){["pmDc","pmTg"].forEach(function(id){var i=$(id);i.value="";i.placeholder="Loading\u2026";i.disabled=true;i.parentNode.classList.add("nc");i.parentNode.classList.remove("lock")});
   ["pmDcConn","pmTgConn","pmDcOk","pmTgOk","pmXConn","pmXOk","pmXEd"].forEach(function(id){$(id).classList.add("hide")});setX("")}
 async function fetchContacts(){
-  var r=await sb.from("user_contacts").select("x_handle,x_verified,telegram,discord,discord_verified,telegram_verified").eq("user_id",USER.id).maybeSingle();
+  var r=await sb.from("user_contacts").select("x_handle,x_verified,telegram,discord,discord_verified,telegram_verified,discord_member,discord_role,discord_checked_at,tg_member,tg_checked_at").eq("user_id",USER.id).maybeSingle();
   var d=(!r.error&&r.data)||{};
   if(hasDiscord()&&!d.discord_verified){var sy=await sb.rpc("sync_discord");if(!sy.error&&sy.data&&sy.data.verified){d.discord=sy.data.discord;d.discord_verified=true}}
   CONTACTS=d;onContacts(d);return d}
@@ -615,13 +674,14 @@ function connectOnly(i,v,ok){i.value=ok?(v||""):"";i.placeholder=ok?"":"Not conn
 function setDiscord(v,ok){connectOnly($("pmDc"),v,ok);$("pmDcOk").classList.toggle("hide",!ok);$("pmDcConn").classList.toggle("hide",!!ok);$("pmDcConn").disabled=false}
 $("pmDcConn").onclick=async function(){
   this.disabled=true;say("pmMsg","Opening Discord\u2026");
-  try{sessionStorage.setItem("msl_link","discord")}catch(e){}
-  var r=await sb.auth.linkIdentity({provider:"discord",options:{redirectTo:location.origin+"/quiz/"}});
+  try{sessionStorage.setItem("msl_link","discord");sessionStorage.setItem("msl_dc","1")}catch(e){}
+  var r=await sb.auth.linkIdentity({provider:"discord",options:{redirectTo:location.origin+"/quiz/",scopes:DC_SCOPE}});
   if(r.error){this.disabled=false;say("pmMsg",/manual linking/i.test(r.error.message||"")?"Connecting accounts isn\u2019t switched on yet. Type your username for now.":"Could not open Discord. Try again.")}
 };
 async function afterLink(){
   var flag="";try{flag=sessionStorage.getItem("msl_link")||"";sessionStorage.removeItem("msl_link")}catch(e){}
   var err=new URLSearchParams(location.hash.slice(1)+"&"+location.search.slice(1)).get("error_description");
+  if(flag==="dcheck")flag="";
   if(!flag&&!err)return;
   if(err)history.replaceState(null,"",location.pathname);
   var u=await sb.auth.getUser();if(u.data&&u.data.user)USER=u.data.user;
@@ -647,21 +707,25 @@ window.onTelegramAuth=async function(user){
   try{
     var res=await fetch(SB_URL+"/functions/v1/telegram-link",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok,"apikey":SB_KEY},body:JSON.stringify(user)});
     var d=await res.json().catch(function(){return {}});
-    if(res.ok&&d.verified){setTelegram(d.telegram,true);if(CONTACTS){CONTACTS.telegram=d.telegram;CONTACTS.telegram_verified=true}say("pmMsg","Telegram connected \u2713");onContacts(CONTACTS||{telegram_verified:true});return}
+    if(res.ok&&d.verified){setTelegram(d.telegram,true);if(CONTACTS){CONTACTS.telegram=d.telegram;CONTACTS.telegram_verified=true}say("pmMsg","Telegram connected \u2713");if(V2)communityCheck(false);else onContacts(CONTACTS||{telegram_verified:true});return}
     var m={no_username:"Your Telegram has no username. Set one in Telegram \u2192 Settings, then try again.",already_used:"That Telegram account is already used by another player.",expired:"That login expired. Try again.",not_configured:"Telegram connect isn\u2019t set up yet. Type your username for now."};
     say("pmMsg",m[d.error]||"Could not connect Telegram. Try again.");
   }catch(e){say("pmMsg","Could not connect Telegram. Check your connection.")}
 };
 var CPTS=10,GOT=null;
-function renderConnect(d){var n=[d.x_verified,d.telegram_verified,d.discord_verified].filter(Boolean).length;
+function kpts(k){return V2?(PTS[k]||0):CPTS}
+function renderConnect(d){renderReq(d);if(V2){var xo=!!d.x_verified;say("cpbT","Connect your X account for "+kpts("x")+" more points.");$("cpbBar").style.width=(xo?100:0)+"%";$("cpb").classList.toggle("hide",xo||!READY);
+    document.querySelectorAll(".fl .pp").forEach(function(e){var k=e.getAttribute("data-k"),ok=(GOT&&GOT.indexOf(k)>=0);e.textContent=(ok?"\u2713 +":"+")+kpts(k)+" pts"+(k!=="x"&&!ok?" \u00b7 required":"");e.classList.toggle("got",!!ok)});return}
+  var n=[d.x_verified,d.telegram_verified,d.discord_verified].filter(Boolean).length;
   say("cpbT","Connect X, Telegram and Discord to be eligible for rewards. +"+CPTS+" points each \u00b7 "+n+" of 3 done");
   $("cpbBar").style.width=(n/3*100)+"%";$("cpb").classList.toggle("hide",n>=3);
   document.querySelectorAll(".fl .pp").forEach(function(e){var k=e.getAttribute("data-k"),ok=(GOT&&GOT.indexOf(k)>=0);e.textContent=ok?"\u2713 +"+CPTS+" pts":"+"+CPTS+" pts";e.classList.toggle("got",!!ok)})}
 async function onContacts(d){d=d||{};renderConnect(d);
-  if(!(d.x_verified||d.telegram_verified||d.discord_verified)){if(GOT===null)GOT=[];return}
+  if(!V2&&!(d.x_verified||d.telegram_verified||d.discord_verified)){if(GOT===null)GOT=[];return}
   var r=await sb.rpc("claim_connect");if(r.error||!r.data)return;
+  if(r.data.v2){CC=r.data;if(r.data.pts)PTS=r.data.pts;var was=READY;READY=!!r.data.ready;if(was!==READY)renderCards()}
   if(r.data.per)CPTS=r.data.per;var got=r.data.got||[],prev=GOT;GOT=got;renderConnect(d);
-  if(prev!==null&&got.length>prev.length){loadStats();loadLB();if($("pm").classList.contains("on"))say("pmMsg",(($("pmMsg").textContent||"").replace(/\s*\+\d+ points!$/,""))+" +"+CPTS*(got.length-prev.length)+" points!")}
+  if(prev!==null&&got.length>prev.length){var add=got.filter(function(k){return prev.indexOf(k)<0}).reduce(function(a,k){return a+kpts(k)},0);loadStats();loadLB();if($("pm").classList.contains("on"))say("pmMsg",(($("pmMsg").textContent||"").replace(/\s*\+\d+ points!$/,""))+" +"+add+" points!")}
   else if(prev===null&&got.length){loadStats();loadLB()}}
 $("cpbGo").onclick=openProfile;$("hpf").onclick=openProfile;
 function closeProfile(){$("pm").classList.remove("on")}
@@ -682,7 +746,7 @@ $("pmSave").onclick=async function(){
   if(CONTACTS&&!CONTACTS.x_verified){CONTACTS.x_handle=x||null;setX(x,false)}
   say("pmMsg","Saved \u2713");setTimeout(closeProfile,700)
 };
-function afterProfile(n){NAME=n;renderWho();CONTACTS=null;fetchContacts().catch(function(){});setTimeout(function(){afterX().then(function(h){if(!h)afterLink()})},0);renderCards();show("home");loadPlayed();loadLB();loadPosts()}
+function afterProfile(n){NAME=n;renderWho();CONTACTS=null;fetchContacts().then(function(){communityCheck(true)}).catch(function(){});applyRef();loadRefs();setTimeout(function(){afterX().then(function(h){if(!h)afterLink()})},0);renderCards();show("home");loadPlayed();loadLB();loadPosts()}
 async function enter(session){
   if(!session){USER=null;NAME="";PLAYED={};SCORES={};CLAIMED={};ST={quiz:0,community:0,total:0,rank:null};show("auth");return}
   if(USER&&NAME&&session.user.id===USER.id)return;
@@ -703,6 +767,75 @@ sb.auth.onAuthStateChange(function(ev,session){
   if(ev==="INITIAL_SESSION"||ev==="SIGNED_IN"||ev==="SIGNED_OUT")setTimeout(function(){enter(session)},0)
 });
 
+
+/* ---- points v2: required steps (Discord server + Telegram group), role bonus, invites ---- */
+function setV2(on){if(on===V2)return;V2=on;MAXQ=V2?160:250;READY=!V2;$("req").classList.toggle("hide",!V2);$("inv").classList.toggle("hide",!V2);$("pinfo").parentNode.classList.toggle("hide",!V2);
+  if(V2&&USER&&NAME){loadRefs();if(CONTACTS)onContacts(CONTACTS);communityCheck(true)}else if(CONTACTS)renderConnect(CONTACTS);renderCards()}
+function focusReq(m){var q=$("req");say("reqMsg",m||"");q.classList.remove("flash");void q.offsetWidth;q.classList.add("flash");q.scrollIntoView({behavior:"smooth",block:"center"})}
+var RN={alpha:"Alpha",bravo:"Bravo",charlie:"Charlie"};
+function renderReq(d){if(!V2)return;d=d||{};
+  var dOk=!!(d.discord_verified&&d.discord_member),tOk=!!(d.telegram_verified&&d.tg_member);
+  $("rsDc").classList.toggle("ok",dOk);$("rsTg").classList.toggle("ok",tOk);
+  $("rsDc").querySelector(".n").textContent=dOk?"\u2713":"1";$("rsTg").querySelector(".n").textContent=tOk?"\u2713":"2";
+  var sd=$("stDc"),stg=$("stTg"),bd=$("rDc"),bt=$("rTg");
+  sd.className="st";stg.className="st";
+  if(dOk){sd.className="st good";sd.textContent="Connected"+(d.discord?" as @"+d.discord:"")+" \u00b7 in the Midnight server";bd.classList.add("hide")}
+  else if(d.discord_verified&&d.discord_checked_at){sd.className="st warn";sd.textContent="We couldn\u2019t find you in the Midnight Discord server. Join it, then check again.";bd.textContent="Check again";bd.classList.remove("hide")}
+  else if(d.discord_verified){sd.textContent="Connected"+(d.discord?" as @"+d.discord:"")+". Check that you\u2019re in the Midnight server.";bd.textContent="Check";bd.classList.remove("hide")}
+  else{sd.textContent="";bd.textContent="Connect Discord";bd.classList.remove("hide")}
+  if(tOk){stg.className="st good";stg.textContent="Connected"+(d.telegram?" as @"+d.telegram:"")+" \u00b7 in the group";bt.classList.add("hide")}
+  else if(d.telegram_verified){stg.className="st warn";stg.textContent="Join the Midnight Sri Lanka group, then check again.";bt.textContent="Check again";bt.classList.remove("hide")}
+  else{stg.textContent="";bt.textContent="Connect Telegram";bt.classList.remove("hide")}
+  var n=(dOk?1:0)+(tOk?1:0);say("reqN",n+" of 2 done");
+  $("req").classList.toggle("hide",n===2);
+  var role=d.discord_role&&RN[d.discord_role];
+  $("rolebar").classList.toggle("hide",!(dOk&&role));
+  if(role){say("roleT",role);say("roleP","Nightforce role bonus: +"+(PTS[d.discord_role]||0)+" points this season")}
+  if(n===2)say("reqMsg","")}
+$("rDc").onclick=async function(){var b=this;b.disabled=true;say("reqMsg","Opening Discord\u2026");
+  try{sessionStorage.setItem("msl_dc","1");sessionStorage.setItem("msl_link","dcheck")}catch(e){}
+  var o={redirectTo:location.origin+"/quiz/",scopes:DC_SCOPE};
+  var r=hasDiscord()?await sb.auth.signInWithOAuth({provider:"discord",options:o}):await sb.auth.linkIdentity({provider:"discord",options:o});
+  if(r.error){b.disabled=false;say("reqMsg","Could not open Discord. Try again.")}};
+$("rTg").onclick=function(){if(CONTACTS&&CONTACTS.telegram_verified){communityCheck(false,true);return}
+  if(!(window.Telegram&&Telegram.Login)){say("reqMsg","Telegram is still loading. Try again in a moment.");loadTgWidget();return}
+  say("reqMsg","Opening Telegram\u2026");
+  Telegram.Login.auth({bot_id:TG_BOT_ID,request_access:false},function(user){if(!user){say("reqMsg","Telegram login was cancelled.");return}say("reqMsg","");onTelegramAuth(user)})};
+var CHK=false;
+async function communityCheck(auto,manual){
+  if(!V2||!USER||CHK)return;
+  var dc=false;try{dc=sessionStorage.getItem("msl_dc")==="1";sessionStorage.removeItem("msl_dc")}catch(e){}
+  var ss=await sb.auth.getSession(),se=ss.data.session;if(!se)return;
+  var tok=dc&&se.provider_token?se.provider_token:"";
+  var c=CONTACTS||{};
+  var needTg=c.telegram_verified&&!c.tg_member;
+  if(auto&&!tok&&!needTg)return;
+  CHK=true;if(manual||tok)say("reqMsg","Checking\u2026");
+  try{
+    var res=await fetch(SB_URL+"/functions/v1/community-check",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+se.access_token,"apikey":SB_KEY},body:JSON.stringify(tok?{discord_token:tok}:{})});
+    var d=await res.json().catch(function(){return {}});
+    if(!res.ok){say("reqMsg","Could not check right now. Try again.");return}
+    var m=d.discord_error==="mismatch"?"That Discord account isn\u2019t the one connected to your profile.":d.discord_error?"Could not check Discord. Try again.":d.tg_error?"Telegram check isn\u2019t ready yet. Please tell an admin.":"";
+    await fetchContacts();
+    var cc=CONTACTS||{};
+    if(!m&&(manual||tok)){if(tok&&!cc.discord_member)m="You\u2019re not in the Midnight Discord server yet. Join it, then check again.";else if(manual&&!cc.tg_member)m="You\u2019re not in the Midnight Sri Lanka Telegram group yet. Join it, then check again.";}
+    say("reqMsg",m);
+  }catch(e){say("reqMsg","Could not check right now. Check your connection.")}
+  finally{CHK=false}}
+function applyRef(){var r=null;try{r=localStorage.getItem("msl_ref")}catch(e){}if(!r)return;
+  sb.rpc("set_referrer",{p_code:r}).then(function(){try{localStorage.removeItem("msl_ref")}catch(e){}if(CONTACTS)onContacts(CONTACTS)},function(){})}
+async function loadRefs(){if(!V2||!USER)return;var r=await sb.rpc("my_referrals");if(r.error||!r.data)return;var d=r.data;
+  $("invLink").value=location.origin+"/quiz/?ref="+d.code;say("invEach",d.each);say("invMax",d.max);say("invFr",d.friend);
+  var dots=$("invDots");dots.textContent="";for(var i=0;i<d.max;i++){var e=document.createElement("i");if(i<d.credited)e.className="on";dots.appendChild(e)}
+  say("invTxt",d.credited+" of "+d.max+" friends"+(d.pending?" \u00b7 "+d.pending+" waiting to finish a topic":""))}
+$("invCopy").onclick=function(){var i=$("invLink"),b=this;var done=function(){b.textContent="Copied \u2713";setTimeout(function(){b.textContent="Copy link"},1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(i.value).then(done,function(){i.select();document.execCommand("copy");done()});else{i.select();document.execCommand("copy");done()}};
+$("pinfo").onclick=function(){$("ptsm").classList.add("on")};
+$("ptsClose").onclick=function(){$("ptsm").classList.remove("on")};
+$("ptsm").onclick=function(e){if(e.target===this)this.classList.remove("on")};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("ptsm").classList.remove("on")});
+document.body.appendChild($("ptsm"));
+$("pinfo").parentNode.classList.add("hide");
 
 /* ---- community tasks on X: points are recorded on the server, once per action ---- */
 var KINDS=["reply","retweet","like","follow"];
@@ -800,11 +933,12 @@ function renderTasks(){
 /* ---- quiz: questions, answers and scoring all live on the server ---- */
 async function start(c){
   if(!USER||PLAYED[c.id]||S.busy)return;
+  if(V2&&!READY){focusReq("Finish the steps above to unlock the quiz.");return}
   S.busy=true;say("lbmsg","");
   var r=await sb.rpc("start_quiz",{p_category:c.id});
   S.busy=false;
   if(r.error){
-    var em=r.error.message||"";say("lbmsg",r.error.code==="23505"?"You have already played this topic.":/quiz closed/.test(em)?"The quiz is closed right now. Check back soon!":/not active/.test(em)?"This quiz changed. Refresh the page to see the new topics.":/banned/.test(em)?"Your account can\u2019t play the quiz.":"Could not start the quiz. Try again.");if(/quiz closed/.test(em)){QUIZ_OPEN=false;renderCards()}
+    var em=r.error.message||"";say("lbmsg",r.error.code==="23505"?"You have already played this topic.":/quiz closed/.test(em)?"The quiz is closed right now. Check back soon!":/not active/.test(em)?"This quiz changed. Refresh the page to see the new topics.":/banned/.test(em)?"Your account can\u2019t play the quiz.":/need discord/.test(em)?"Connect Discord and join the Midnight server first.":/need telegram/.test(em)?"Join Midnight Sri Lanka on Telegram and connect it first.":"Could not start the quiz. Try again.");if(/need (discord|telegram)/.test(em)){READY=false;renderCards();focusReq("")}if(/quiz closed/.test(em)){QUIZ_OPEN=false;renderCards()}
     loadPlayed();return
   }
   S.cat=c;S.attempt=r.data;S.answered=!!PROG[c.id];$("play").classList.add("loading");say("q","");$("opts").innerHTML="";say("fb","");say("prog","");$("clock").textContent="";show("play");nextQ()
@@ -853,7 +987,8 @@ async function finish(){
   var r=await sb.rpc("finish_quiz",{p_attempt:S.attempt});
   if(r.error){say("escore","");say("edetail","Could not finalize your score. Your answers are saved. Check your connection and try again.");$("retry").classList.remove("hide");return}
   say("escore",r.data.score+" pts");
-  say("edetail",r.data["right"]+" of "+S.total+" correct. Each correct answer earns 10 points plus up to 15 bonus points for speed.");
+  if(V2)say("edetail",r.data["right"]+" of "+S.total+" correct."+(r.data.perfect?" Includes a "+r.data.perfect+" point bonus for a perfect topic!":"")+" Faster correct answers earn more: 15, 13, 11 or 10 points.");
+  else say("edetail",r.data["right"]+" of "+S.total+" correct. Each correct answer earns 10 points plus up to 15 bonus points for speed.");
   loadPlayed();loadLB();loadStats();
   $("nextq").classList.toggle("hide",!CATS.some(function(c){return !PLAYED[c.id]}))
 }
