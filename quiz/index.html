@@ -269,6 +269,8 @@ main{padding-bottom:20px}
 .rolebar .rt{border:1px solid #8b9bff;color:#dfe3ff;border-radius:999px;padding:3px 10px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
 .pinfo{background:none;border:0;color:#8b9bff;font:inherit;font-size:.9rem;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .invc{margin:0 0 18px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px}
+.tlrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.tlrow .tlink{margin:0}.upto{color:#aaa;font-size:.95rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.invc .ih{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .invc h3{margin:0 0 4px;font-size:1.05rem;font-weight:500}.invc p{margin:0;color:#aaa;font-size:.9rem}
 .invc .ln{display:flex;gap:8px;margin:12px 0 8px}.invc input{flex:1;min-width:0;background:#000;border:1px solid var(--line2);border-radius:10px;color:#fff;padding:10px 12px;font:inherit;font-size:.9rem}
 .invc .cnt{display:flex;gap:6px;align-items:center;color:#c9c6e6;font-size:.86rem}.invc .dots{display:flex;gap:4px}.invc .dots i{width:10px;height:10px;border-radius:50%;background:#2a2a40}.invc .dots i.on{background:#8b45f5}
@@ -367,7 +369,7 @@ main{padding-bottom:20px}
       <p class="mute">Support Midnight Sri Lanka on X. Each task counts once.</p>
       <div class="mypts"><div><b id="cEarn">0</b><span>Points earned</span></div><div><b id="cLeft">0</b><span>Still up for grabs</span></div></div>
       <div class="prog"><i id="cProg"></i></div>
-      <div class="invc hide" id="inv"><h3>Invite friends</h3><p>Get <b id="invEach">10</b> points for each friend who joins and finishes a topic, up to <span id="invMax">5</span> friends. Your friend gets <b id="invFr">5</b> points too.</p>
+      <div class="invc hide" id="inv"><div class="ih"><h3>Invite friends</h3><span class="upto" id="invUp">up to 50</span></div><p>Get <b id="invEach">10</b> points for each friend who joins and finishes a topic, up to <span id="invMax">5</span> friends. Your friend gets <b id="invFr">5</b> points too.</p>
         <div class="ln"><input id="invLink" readonly aria-label="Your invite link"><button type="button" class="rbtn" id="invCopy">Copy link</button></div>
         <div class="cnt"><span class="dots" id="invDots"></span><span id="invTxt">0 of 5 friends</span></div></div>
       <div class="tasks" id="xtasks"><p class="mute">Loading tasks…</p></div>
@@ -854,6 +856,7 @@ function applyRef(){var r=null;try{r=localStorage.getItem("msl_ref")}catch(e){}i
 async function loadRefs(){if(!V2||!USER)return;var r=await sb.rpc("my_referrals");if(r.error||!r.data)return;var d=r.data;
   $("invLink").value=location.origin+"/quiz/?ref="+d.code;say("invEach",d.each);say("invMax",d.max);say("invFr",d.friend);
   var dots=$("invDots");dots.textContent="";for(var i=0;i<d.max;i++){var e=document.createElement("i");if(i<d.credited)e.className="on";dots.appendChild(e)}
+  say("invUp",d.credited>=d.max?"\u2713 "+(d.max*d.each)+" points earned":"up to "+(d.max*d.each));
   say("invTxt",d.credited+" of "+d.max+" friends"+(d.pending?" \u00b7 "+d.pending+" waiting to finish a topic":""))}
 $("invCopy").onclick=function(){var i=$("invLink"),b=this;var done=function(){b.textContent="Copied \u2713";setTimeout(function(){b.textContent="Copy link"},1600)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(i.value).then(done,function(){i.select();document.execCommand("copy");done()});else{i.select();document.execCommand("copy");done()}};
@@ -897,8 +900,10 @@ function renderTasks(){
     var kinds=KINDS.filter(function(k){return p["pts_"+k]!=null});
     var done=kinds.filter(function(k){return CLAIMED[p.id+":"+k]}).length;
     var t=document.createElement("div");t.className="task";
-    t.innerHTML="<div class='ttab'>"+XLOGO+"Tweet reactions<span class='c'></span></div><div class='tbody glowbox'><div class='tweet'><span class='xl'>"+XLOGO+"</span><div class='who2'><div class='avatar'></div><div><b></b><span class='h'></span></div></div><p class='ttext'></p><a class='tlink' target='_blank' rel='noopener'>View the post on X ↗</a><div class='acts'></div></div></div>";
+    t.innerHTML="<div class='ttab'>"+XLOGO+"Tweet reactions<span class='c'></span></div><div class='tbody glowbox'><div class='tweet'><span class='xl'>"+XLOGO+"</span><div class='who2'><div class='avatar'></div><div><b></b><span class='h'></span></div></div><p class='ttext'></p><div class='tlrow'><a class='tlink' target='_blank' rel='noopener'>View the post on X ↗</a><span class='upto'></span></div><div class='acts'></div></div></div>";
     t.querySelector(".c").textContent=done+"/"+kinds.length;
+    var tot=kinds.reduce(function(a,k){return a+(p["pts_"+k]||0)},0),got=kinds.reduce(function(a,k){return a+(CLAIMED[p.id+":"+k]?(p["pts_"+k]||0):0)},0);
+    t.querySelector(".upto").textContent=done===kinds.length?"\u2713 "+tot+" points earned":"up to "+tot;
     t.querySelector(".avatar").textContent=(p.author_name||"?").charAt(0).toUpperCase();
     t.querySelector(".who2 b").textContent=p.author_name;t.querySelector(".h").textContent="@"+p.handle;
     var tx=t.querySelector(".ttext");if(p.post_text)tx.textContent=p.post_text;else tx.remove();
