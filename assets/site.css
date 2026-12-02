@@ -128,3 +128,5 @@ footer.fx .wrap{display:block}
 .fbottom a{color:#e6e6e6;text-decoration:underline;text-underline-offset:3px}
 .fbottom a:hover{color:#fff}
 .nav{gap:16px}.hrow .tg .tgl{display:none}
+
+.fdis{margin:40px 0 -24px;color:var(--mute);font-size:.86rem;line-height:1.5}
