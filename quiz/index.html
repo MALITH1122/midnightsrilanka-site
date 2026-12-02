@@ -162,6 +162,7 @@ span.pav{font-size:1.6rem!important}
 .task{flex:1;display:flex;flex-direction:column}
 .ttab{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;font-weight:500;padding:7px 16px;border-radius:14px 14px 0 0}
 .ttab svg{width:17px;height:17px}
+.tabrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:8px;margin-bottom:-8px}.tabrow .ttab{align-self:auto}.tabrow .upto{margin-bottom:8px}
 .ttab .c{opacity:.85;margin-left:6px;font-variant-numeric:tabular-nums}
 .tbody{flex:1;display:flex;flex-direction:column;border:1px solid var(--line);border-top:2px solid var(--acc);border-radius:0 18px 18px 18px;background:var(--card);padding:16px}
 .qrow{display:flex;align-items:center;gap:12px;padding:14px 6px;border-top:1px solid var(--line)}
@@ -363,7 +364,7 @@ main{padding-bottom:20px}
       <div class="mypts"><div><b id="qEarn">0</b><span>Points earned</span></div><div><b id="qLeft">0</b><span>Still up for grabs</span></div></div>
       <div class="prog"><i id="qProg"></i></div>
       <div class="tasks"><div class="task">
-        <div class="ttab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Quiz topics<span class="c" id="qCount">0/6</span></div>
+        <div class="tabrow"><div class="ttab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Quiz topics<span class="c" id="qCount">0/6</span></div><span class="upto" id="qTot"></span></div>
         <div class="tbody glowbox" id="grid"></div>
       </div></div>
     </div>
@@ -529,6 +530,7 @@ function renderStats(){
   var qLeft=unplayed*MAXQ,cLeft=0,cMax=0;
   POSTS.forEach(function(p){KINDS.forEach(function(k){var v=p["pts_"+k];if(v!=null){cMax+=v;if(!CLAIMED[p.id+":"+k])cLeft+=v}})});
   $("qEarn").textContent=ST.quiz;$("qLeft").textContent=qLeft;
+  setUpto($("qTot"),ST.quiz,CATS.length*MAXQ);
   $("qProg").style.width=Math.min(100,ST.quiz/(CATS.length*MAXQ)*100)+"%";
   $("cEarn").textContent=ST.community;$("cLeft").textContent=cLeft;
   $("cProg").style.width=(cMax?Math.min(100,(cMax-cLeft)/cMax*100):0)+"%";
