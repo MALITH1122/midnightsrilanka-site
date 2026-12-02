@@ -101,11 +101,11 @@ function handle(v,url){if(!v){var s=document.createElement("span");s.className="
   if(!url){return document.createTextNode(v)}var a=document.createElement("a");a.href=url+encodeURIComponent(v);a.target="_blank";a.rel="noopener";a.textContent="@"+v;return a}
 function render(){
   var q=$("q").value.trim().toLowerCase(),only=$("onlyPts").checked,tb=$("rows");tb.textContent="";var rank=0;
-  ALL.forEach(function(r){
-    if(only&&!r.total)return;
+  ALL.filter(function(r){return r.is_admin}).concat(ALL.filter(function(r){return !r.is_admin})).forEach(function(r){
+    if(only&&!r.total&&!r.is_admin)return;
     var hay=[r.name,r.x,r.telegram,r.discord].join(" ").toLowerCase();if(q&&hay.indexOf(q)<0)return;
-    rank++;var tr=document.createElement("tr");
-    cell(tr,String(rank),"rk");
+    if(!r.is_admin)rank++;var tr=document.createElement("tr");
+    cell(tr,r.is_admin?"–":String(rank),"rk");
     var w=document.createElement("div");w.className="who";var av=document.createElement("span");av.className="av";av.textContent=(r.name||"?").charAt(0).toUpperCase();var nm=document.createElement("span");nm.textContent=r.name;w.append(av,nm);if(r.banned){var bp=document.createElement("span");bp.className="pill ban";bp.textContent="BANNED";w.appendChild(bp);tr.className="isban"}if(r.is_admin){var ap=document.createElement("span");ap.className="pill adm";ap.textContent="ADMIN";w.appendChild(ap)}cell(tr,w);
     cell(tr,fmt(r.quiz),"n");cell(tr,fmt(r.community),"n");cell(tr,r.bonus?(r.bonus>0?"+":"")+fmt(r.bonus):"\u2013","n");cell(tr,fmt(r.total),"n tot");cell(tr,String(r.topics||0),"n");
     cell(tr,handle(r.x,"https://x.com/"));
