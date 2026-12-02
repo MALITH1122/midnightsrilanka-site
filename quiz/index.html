@@ -892,7 +892,7 @@ async function communityCheck(auto,manual){
 function applyRef(){var r=null;try{r=localStorage.getItem("msl_ref")}catch(e){}if(!r)return;
   sb.rpc("set_referrer",{p_code:r}).then(function(){try{localStorage.removeItem("msl_ref")}catch(e){}if(CONTACTS)onContacts(CONTACTS)},function(){})}
 async function loadRefs(){if(!V2||!USER)return;var r=await sb.rpc("my_referrals");if(r.error||!r.data)return;var d=r.data;
-  $("invLink").value=location.origin+"/quiz/?ref="+d.code;say("invEach",d.each);say("invMax",d.max);say("invFr",d.friend);
+  $("invLink").value=location.origin+"/join/?ref="+d.code;say("invEach",d.each);say("invMax",d.max);say("invFr",d.friend);
   var dots=$("invDots");dots.textContent="";for(var i=0;i<d.max;i++){var e=document.createElement("i");if(i<d.credited)e.className="on";dots.appendChild(e)}
   setUpto($("invUp"),Math.min(d.credited,d.max)*d.each,d.max*d.each);
   say("invTxt",d.credited+" of "+d.max+" friends"+(d.pending?" \u00b7 "+d.pending+" waiting to finish a topic":""))}
