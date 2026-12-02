@@ -508,7 +508,7 @@ sb.from("app_settings").select("key,value").in("key",["quiz_set","quiz_seconds",
 var USER=null,NAME="",PLAYED={},SCORES={},POSTS=[],CLAIMED={},ST={quiz:0,community:0,total:0,rank:null};var MAXQ=250;
 /* points v2 (server setting rules_v2): Discord + Telegram required, speed tiers, role bonus, referrals */
 var V2=false,READY=true,PTS={discord:20,telegram:20,x:10},CC=null,DC_SCOPE="identify email guilds.members.read";
-(function(){try{var q=new URLSearchParams(location.search),r=q.get("ref");if(r&&/^[a-z0-9]{4,12}$/i.test(r)){localStorage.setItem("msl_ref",r.toLowerCase());if(!q.get("code")){q.delete("ref");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search),r=q.get("ref");if(r&&/^[a-z0-9]{3,20}$/i.test(r)){localStorage.setItem("msl_ref",r.toLowerCase());if(!q.get("code")){q.delete("ref");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}}}catch(e){}})();
 function say(id,t){$(id).textContent=t}
 function cleanName(v){return (v||"").replace(/\s+/g," ").trim().slice(0,20)}
 function renderCards(){
