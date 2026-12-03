@@ -130,3 +130,6 @@ footer.fx .wrap{display:block}
 .nav{gap:16px}.hrow .tg .tgl{display:none}
 
 .fdis{margin:40px 0 -24px;color:var(--mute);font-size:.86rem;line-height:1.5}
+
+/* role intros */
+.rabout{border-left:2px solid var(--acc);padding:2px 0 2px 14px;margin:4px 0 18px}.rabout p{margin:0;color:#e8e8e8}.rw.lead{margin-bottom:16px}.rw .rabout{margin:0;border:0;padding:0}
