@@ -277,7 +277,8 @@ main{padding-bottom:20px}
 .req.flash{animation:rqf 1.2s}@keyframes rqf{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px #8b9bff}}
 .connrow{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .cchip{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 8px;border:1px solid rgba(74,222,128,.35);background:rgba(34,197,94,.08);border-radius:999px;font-size:.84rem;color:#d7f5e1}
-.cchip svg{width:15px;height:15px;flex:none}.cchip .ck{color:#4ade80;font-weight:600}.cchip.role{border-color:#8b9bff;background:rgba(139,155,255,.1);color:#dfe3ff;letter-spacing:.03em}
+.cchip svg{width:15px;height:15px;flex:none}.cchip .ck{color:#4ade80;font-weight:600}.cupd{background:none;border:1px dashed #3a3a5a;border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;color:#8b9bff;cursor:pointer}.cupd:hover{border-color:#8b9bff;color:#dfe3ff}.cupd:disabled{opacity:.6;cursor:default}
+.cchip.role{border-color:#8b9bff;background:rgba(139,155,255,.1);color:#dfe3ff;letter-spacing:.03em}
 .rolebar{margin:14px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#c9c6e6;font-size:.9rem}
 .rolebar .rt{border:1px solid #8b9bff;color:#dfe3ff;border-radius:999px;padding:3px 10px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
 .pinfo{background:none;border:0;color:#8b9bff;font:inherit;font-size:.9rem;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -362,8 +363,8 @@ main{padding-bottom:20px}
       <p class="wlead"><span id="qLead">Test your crypto knowledge: Bitcoin, wallets, blockchain and staying safe.</span> Each quiz has <span id="n"></span> questions and <span id="sc"></span> seconds per question. Faster answers earn bonus points.</p>
       <button type="button" class="wwho" id="who"></button>
       <div class="req hide" id="req"><div class="rh"><b>Before you play</b><span id="reqN">0 of 2 done</span></div>
-        <div class="rs" id="rsDc"><span class="n">1</span><div class="tx"><b>Join the Midnight Discord and connect it</b><small>+20 points. Nightforce members also get a role bonus.</small><span class="st" id="stDc"></span></div><div class="bt"><a class="rbtn alt" href="https://discord.com/invite/midnightnetwork" target="_blank" rel="noopener">Join server ↗</a><button type="button" class="rbtn" id="rDc">Connect Discord</button></div></div>
-        <div class="rs" id="rsTg"><span class="n">2</span><div class="tx"><b>Join Midnight Sri Lanka on Telegram and connect it</b><small>+20 points</small><span class="st" id="stTg"></span></div><div class="bt"><a class="rbtn alt" href="https://t.me/MidnightSriLanka" target="_blank" rel="noopener">Join group ↗</a><button type="button" class="rbtn" id="rTg">Connect Telegram</button></div></div>
+        <div class="rs" id="rsDc"><span class="n">1</span><div class="tx"><b>Join the Midnight Discord and connect it</b><small>+30 points. Nightforce members also get a role bonus.</small><span class="st" id="stDc"></span></div><div class="bt"><a class="rbtn alt" href="https://discord.com/invite/midnightnetwork" target="_blank" rel="noopener">Join server ↗</a><button type="button" class="rbtn" id="rDc">Connect Discord</button></div></div>
+        <div class="rs" id="rsTg"><span class="n">2</span><div class="tx"><b>Join Midnight Sri Lanka on Telegram and connect it</b><small>+30 points</small><span class="st" id="stTg"></span></div><div class="bt"><a class="rbtn alt" href="https://t.me/MidnightSriLanka" target="_blank" rel="noopener">Join group ↗</a><button type="button" class="rbtn" id="rTg">Connect Telegram</button></div></div>
         <p class="rmsg" id="reqMsg" aria-live="polite"></p>
       </div>
       <div class="connrow hide" id="connrow" aria-label="Connected accounts"></div>
@@ -435,11 +436,11 @@ main{padding-bottom:20px}
   <tr class="h"><td colspan="2">Quiz answers</td></tr>
   <tr><td>Correct within 10 seconds</td><td>15</td></tr><tr><td>Correct within 10 to 15 seconds</td><td>13</td></tr><tr><td>Correct within 15 to 20 seconds</td><td>11</td></tr><tr><td>Correct within 20 to 30 seconds</td><td>10</td></tr><tr><td>Wrong answer or time out</td><td>0</td></tr><tr><td>Bonus for a perfect topic (10 of 10)</td><td>10</td></tr>
   <tr class="h"><td colspan="2">Join and connect</td></tr>
-  <tr><td>Discord (required)</td><td>20</td></tr><tr><td>Midnight Sri Lanka Telegram (required)</td><td>20</td></tr><tr><td>X (Twitter)</td><td>10</td></tr>
+  <tr><td>Discord (required)</td><td>30</td></tr><tr><td>Midnight Sri Lanka Telegram (required)</td><td>30</td></tr><tr><td>X (Twitter)</td><td>10</td></tr>
 </tbody></table>
   <table class="ptab"><tbody>
   <tr class="h"><td colspan="2">Nightforce role bonus</td></tr>
-  <tr><td>Alpha</td><td>50</td></tr><tr><td>Bravo</td><td>70</td></tr><tr><td>Charlie</td><td>100</td></tr>
+  <tr><td>Alpha</td><td>100</td></tr><tr><td>Bravo</td><td>130</td></tr><tr><td>Charlie</td><td>150</td></tr>
   <tr class="h"><td colspan="2">Community tasks on X</td></tr>
   <tr><td>Like</td><td>5</td></tr><tr><td>Repost</td><td>10</td></tr><tr><td>Reply</td><td>15</td></tr><tr><td>Follow</td><td>20</td></tr>
   <tr class="h"><td colspan="2">Referrals</td></tr>
@@ -530,7 +531,7 @@ var sb=window.supabase.createClient(SB_URL,SB_KEY);
 sb.from("app_settings").select("key,value").in("key",["quiz_set","quiz_seconds","rules_v2","points_v2"]).then(function(r){(r.data||[]).forEach(function(x){if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="points_v2"&&x.value)PTS=x.value;if(x.key==="rules_v2")setV2(x.value===true)})},function(){});
 var USER=null,NAME="",PLAYED={},SCORES={},POSTS=[],CLAIMED={},ST={quiz:0,community:0,total:0,rank:null};var MAXQ=250;
 /* points v2 (server setting rules_v2): Discord + Telegram required, speed tiers, role bonus, referrals */
-var V2=false,READY=true,PTS={discord:20,telegram:20,x:10},CC=null,DC_SCOPE="identify email guilds.members.read";
+var V2=false,READY=true,PTS={discord:30,telegram:30,x:10},CC=null,DC_SCOPE="identify email guilds.members.read";
 (function(){try{var q=new URLSearchParams(location.search),r=q.get("ref");if(r&&/^[a-z0-9_]{3,20}$/i.test(r)){localStorage.setItem("msl_ref",r.toLowerCase());if(!q.get("code")){q.delete("ref");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}}}catch(e){}})();
 function say(id,t){$(id).textContent=t}
 function cleanName(v){return (v||"").trim()}
@@ -855,10 +856,16 @@ function renderReq(d){if(!V2)return;d=d||{};
   var cr=$("connrow");cr.textContent="";cr.classList.toggle("hide",n!==2);
   if(n===2){var chip=function(svg,label,cls){var c=document.createElement("span");c.className="cchip"+(cls?" "+cls:"");c.innerHTML=svg;var t=document.createElement("span");t.textContent=label;c.appendChild(t);if(!cls){var k=document.createElement("span");k.className="ck";k.textContent="\u2713";c.appendChild(k)}cr.appendChild(c)};
     chip(DCI,"@"+(d.discord||"discord"));chip(TGI,"@"+(d.telegram||"telegram"));if(d.x_verified)chip(XI,"@"+(d.x_handle||"x"));
-    if(role)chip("",role+" \u00b7 +"+(PTS[d.discord_role]||0)+" pts","role")}
+    if(role)chip("",role+" \u00b7 +"+(PTS[d.discord_role]||0)+" pts","role");
+    var ub=document.createElement("button");ub.type="button";ub.className="cupd";ub.textContent=role?"New role? Update":"Got a Nightforce role? Update";ub.title="Check your Discord role again";ub.onclick=roleRefresh;cr.appendChild(ub)}
   $("rolebar").classList.toggle("hide",!(dOk&&role)||n===2);
   if(role){say("roleT",role);say("roleP","Nightforce role bonus: +"+(PTS[d.discord_role]||0)+" points this season")}
   if(n===2)say("reqMsg","")}
+async function roleRefresh(){var b=this;b.disabled=true;b.textContent="Opening Discord\u2026";
+  try{sessionStorage.setItem("msl_dc","1");sessionStorage.setItem("msl_link","dcheck")}catch(e){}
+  var o={redirectTo:location.origin+"/quiz/",scopes:DC_SCOPE};
+  var r=hasDiscord()?await sb.auth.signInWithOAuth({provider:"discord",options:o}):await sb.auth.linkIdentity({provider:"discord",options:o});
+  if(r.error){b.disabled=false;b.textContent="Could not open Discord. Try again"}}
 $("rDc").onclick=async function(){var b=this;b.disabled=true;say("reqMsg","Opening Discord\u2026");
   try{sessionStorage.setItem("msl_dc","1");sessionStorage.setItem("msl_link","dcheck")}catch(e){}
   var o={redirectTo:location.origin+"/quiz/",scopes:DC_SCOPE};
