@@ -748,7 +748,8 @@ function setTelegram(v,ok){var i=$("pmTg");
   if(TG_ON||ok){connectOnly(i,v,ok)}else{i.value=v||"";i.placeholder="yourname";i.readOnly=false;i.disabled=false;i.tabIndex=0;i.parentNode.classList.remove("lock","nc")}
   $("pmTgOk").classList.toggle("hide",!ok);$("pmTgConn").classList.toggle("hide",!!ok);$("pmTgConn").disabled=false;if(!ok)loadTgWidget()}
 var TG_BOT_ID=9097591836;
-function loadTgWidget(){if(window.Telegram&&Telegram.Login||document.getElementById("tgjs"))return;var sc=document.createElement("script");sc.id="tgjs";sc.async=true;sc.src="https://telegram.org/js/telegram-widget.js?22";document.head.appendChild(sc)}
+function loadTgWidget(){if(window.Telegram&&Telegram.Login||document.getElementById("tgjs"))return;var sc=document.createElement("script");sc.id="tgjs";sc.async=true;sc.onerror=function(){sc.remove()};sc.onload=function(){["pmMsg","reqMsg"].forEach(function(i){var m=$(i);if(m&&/still loading/.test(m.textContent))say(i,"Telegram is ready. Tap Connect again.")})};sc.src="https://telegram.org/js/telegram-widget.js?22";document.head.appendChild(sc)}
+loadTgWidget();
 $("pmTgConn").onclick=function(){
   if(!(window.Telegram&&Telegram.Login)){say("pmMsg","Telegram is still loading. Try again in a moment.");loadTgWidget();return}
   var b=this;b.disabled=true;say("pmMsg","Opening Telegram\u2026");
