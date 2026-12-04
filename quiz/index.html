@@ -553,7 +553,7 @@ function renderCards(){
   var n=0;
   var qc=$("qclosed");if(qc)qc.classList.toggle("hide",QUIZ_OPEN);
   var lock=V2&&!READY;
-  CATS.forEach(function(c){var p=!!PLAYED[c.id],g=!p&&PROG[c.id];if(p)n++;c.btn.disabled=p||!QUIZ_OPEN;c.btn.textContent=p?"\u2713 Played":!QUIZ_OPEN?"Closed":lock?"Locked":g?"Continue":"Play";c.btn.classList.toggle("lk",lock&&!p&&QUIZ_OPEN);c.btn.setAttribute("aria-label",(g?"Continue ":"Play ")+c.name);
+  CATS.forEach(function(c){var p=!!PLAYED[c.id],g=!p&&PROG[c.id];if(p)n++;c.btn.disabled=p||!QUIZ_OPEN;c.btn.textContent=p?"\u2713 Played":!QUIZ_OPEN?"Closed":lock?"Locked":g?"Continue":"Play";c.btn.classList.toggle("lk",lock&&!p&&QUIZ_OPEN);c.btn.setAttribute("aria-label",p?c.name+", already played":(g?"Continue ":"Play ")+c.name);
     var q=c.row.querySelector(".qs");q.classList.remove("upto","full");if(p&&SCORES[c.id]!=null){q.classList.remove("mute");q.classList.add("upto");setUpto(q,SCORES[c.id],MAXQ)}else if(g){q.textContent="from Q"+g.next+" of "+g.total;q.classList.add("mute")}else if(p){q.textContent="";q.classList.remove("mute")}else{q.classList.remove("mute");q.classList.add("upto");setUpto(q,0,MAXQ)}});
   $("qCount").textContent=n+"/"+CATS.length;renderStats()
 }
@@ -561,6 +561,7 @@ function renderStats(){
   var unplayed=CATS.filter(function(c){return !PLAYED[c.id]}).length;
   var qLeft=unplayed*MAXQ,cLeft=0,cMax=0;
   POSTS.forEach(function(p){KINDS.forEach(function(k){var v=p["pts_"+k];if(v!=null){cMax+=v;if(!CLAIMED[p.id+":"+k])cLeft+=v}})});
+  cLeft+=INVLEFT;cMax+=INVMAX;
   $("qEarn").textContent=ST.quiz;$("qLeft").textContent=qLeft;
   setUpto($("qTot"),ST.quiz,CATS.length*MAXQ);
   $("qProg").style.width=Math.min(100,ST.quiz/(CATS.length*MAXQ)*100)+"%";
@@ -571,7 +572,7 @@ function renderStats(){
   $("sBar").style.width=(tot+left?Math.min(100,tot/(tot+left)*100):0)+"%";
   var rk=$("sRank");rk.textContent=ST.rank?"#"+ST.rank+" on the board":"Play to get ranked";rk.classList.toggle("none",!ST.rank)
 }
-var PROG={},QUIZ_OPEN=true;
+var PROG={},QUIZ_OPEN=true,INVLEFT=0,INVMAX=0;
 async function loadPlayed(){
   try{var st=await sb.from("app_settings").select("key,value").in("key",["quiz_open","quiz_set","quiz_seconds","rules_v2","points_v2"]);(st.data||[]).forEach(function(x){if(x.key==="quiz_open")QUIZ_OPEN=x.value!==false;if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="rules_v2")setV2(x.value===true);if(x.key==="points_v2"&&x.value)PTS=x.value})}catch(e){}
   var r=await sb.rpc("my_played");
@@ -746,7 +747,7 @@ async function afterLink(){
   if(err)history.replaceState(null,"",location.pathname);
   var u=await sb.auth.getUser();if(u.data&&u.data.user)USER=u.data.user;
   await openProfile();
-  if(err)say("pmMsg",/already/i.test(err)?"That Discord account is already used by another player.":"Discord was not connected. Try again.");
+  if(err)say("pmMsg",/already/i.test(err)?"That Discord account is already used by another player.":/denied|cancel/i.test(err)?"Discord connection cancelled. Nothing was changed.":"Discord was not connected. Try again.");
   else if(hasDiscord())say("pmMsg","Discord connected \u2713");
 }
 var TG_BOT="MidnightSLAuthBot";
@@ -923,7 +924,7 @@ function applyRef(){var r=null;try{r=localStorage.getItem("msl_ref")}catch(e){}i
 async function loadRefs(){if(!V2||!USER)return;var r=await sb.rpc("my_referrals");if(r.error||!r.data)return;var d=r.data;
   $("invLink").value=location.origin+"/join/?ref="+d.code;say("invEach",d.each);say("invMax",d.max);say("invFr",d.friend);
   var dots=$("invDots");dots.textContent="";for(var i=0;i<d.max;i++){var e=document.createElement("i");if(i<d.credited)e.className="on";dots.appendChild(e)}
-  setUpto($("invUp"),Math.min(d.credited,d.max)*d.each,d.max*d.each);
+  setUpto($("invUp"),Math.min(d.credited,d.max)*d.each,d.max*d.each);INVMAX=d.max*d.each;INVLEFT=(d.max-Math.min(d.credited,d.max))*d.each;renderStats();
   say("invTxt",d.credited+" of "+d.max+" friends"+(d.pending?" \u00b7 "+d.pending+" waiting to finish a topic":""))}
 $("invCopy").onclick=function(){var i=$("invLink"),b=this;var done=function(){b.textContent="Copied \u2713";setTimeout(function(){b.textContent="Copy link"},1600)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(i.value).then(done,function(){i.select();document.execCommand("copy");done()});else{i.select();document.execCommand("copy");done()}};
@@ -936,7 +937,7 @@ $("pinfo").parentNode.classList.add("hide");
 
 /* ---- community tasks on X: points are recorded on the server, once per action ---- */
 var KINDS=["reply","retweet","like","follow"];
-var KLABEL={reply:"Reply",retweet:"Retweet",like:"Like",follow:"Follow"};
+var KLABEL={reply:"Reply",retweet:"Repost",like:"Like",follow:"Follow"};
 var KICON={
  reply:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
  retweet:'<path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
@@ -1052,7 +1053,7 @@ async function nextQ(){
   var wait=220-(Date.now()-t0);if(wait>0)await new Promise(function(res){setTimeout(res,wait)});
   if(r.error&&/no more questions/.test(r.error.message||"")){pl.classList.remove("loading");finish();return}
   if(r.error){say("q","Could not load the next question. Go back to the topics and try again.");$("opts").innerHTML="";pl.classList.remove("loading");return}
-  var q=r.data;S.total=q.total;S.i=q.index;S.t=SECS;
+  var q=r.data;S.total=q.total;S.i=q.index;S.t=SECS;$("bar").style.opacity="";
   say("prog",S.cat.name+" \u00b7 Question "+(q.index+1)+" of "+q.total);
   say("q",q.q);say("fb","");
   var o=$("opts");o.innerHTML="";
@@ -1071,7 +1072,7 @@ async function pick(k){
   if(S.locked)return;S.locked=true;clearInterval(S.timer);
   var kids=$("opts").children;
   for(var j=0;j<kids.length;j++)kids[j].disabled=true;
-  if(k>=0)kids[k].classList.add("sel");
+  if(k>=0)kids[k].classList.add("sel");$("bar").classList.remove("low");$("clock").classList.remove("low");$("bar").style.opacity=".4";
   say("fb",k<0?"Time is up.":"Saving your answer\u2026");
   var r=await sb.rpc("submit_answer",{p_attempt:S.attempt,p_index:S.i,p_choice:k});
   if(r.error){say("fb","Could not save your answer. Check your connection and refresh.");return}
