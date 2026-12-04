@@ -932,8 +932,9 @@ var KICON={
 var EXT='<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
 var XLOGO='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
 var OPENED={};
-function lsGet(){try{return JSON.parse(localStorage.getItem("msl_opened")||"{}")}catch(e){return {}}}
-function lsSet(){try{localStorage.setItem("msl_opened",JSON.stringify(OPENED))}catch(e){}}
+function lsKey(){return "msl_opened_"+(USER&&USER.id||"anon")}
+function lsGet(){try{return JSON.parse(localStorage.getItem(lsKey())||"{}")}catch(e){return {}}}
+function lsSet(){try{localStorage.setItem(lsKey(),JSON.stringify(OPENED))}catch(e){}}
 function intent(p,k){
   if(k==="reply")return "https://x.com/intent/post?in_reply_to="+p.tweet_id;
   if(k==="retweet")return "https://x.com/intent/retweet?tweet_id="+p.tweet_id;
