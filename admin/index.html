@@ -171,7 +171,7 @@ $("pAdd").onclick=async function(){var u=$("pUrl").value.trim();$("pMsg").textCo
   var e=await call("admin_add_post",{p_url:u,p_reply:v("pRe"),p_retweet:v("pRt"),p_like:v("pLi"),p_follow:v("pFo")});this.disabled=false;
   if(e){$("pMsg").textContent="Could not add: check the link and points (0\u20131000).";return}$("pUrl").value="";toast("Task added");loadPosts()};
 var QOPEN=true;
-var QSET="crypto",SETNAME={crypto:"Crypto quiz",midnight:"Midnight quiz"};
+var QSET="crypto",SETNAME={crypto:"Warm-up Quiz",midnight:"Midnight quiz"};
 async function loadQuiz(){var r=await sb.from("app_settings").select("key,value").in("key",["quiz_open","quiz_set","quiz_seconds"]);(r.data||[]).forEach(function(x){if(x.key==="quiz_seconds"){$("qSecName").textContent=x.value+" seconds";$("qSec").value=x.value}if(x.key==="quiz_open")QOPEN=x.value!==false;if(x.key==="quiz_set")QSET=x.value==="midnight"?"midnight":"crypto"});
   $("qSetName").textContent=SETNAME[QSET];document.querySelectorAll("#qSet button").forEach(function(b){b.classList.toggle("on",b.dataset.set===QSET)});
   $("qState").textContent=QOPEN?"Open":"Closed";$("qState").style.color=QOPEN?"#4ade80":"#ff8a8a";$("qToggle").textContent=QOPEN?"Close quiz":"Open quiz"}
