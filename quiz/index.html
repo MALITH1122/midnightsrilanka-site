@@ -839,6 +839,7 @@ $("savename").onclick=async function(){
   var b=this;b.disabled=true;
   var r=await sb.from("profiles").insert({user_id:USER.id,display_name:n,avatar_url:PICK||null});MYAV=PICK;
   b.disabled=false;
+  if(r.error&&r.error.code==="23503"){say("nmsg","Your sign-in has expired. Signing you out, please sign in again.");setTimeout(function(){sb.auth.signOut()},1500);return}
   if(r.error){say("nmsg",r.error.code==="23505"?"“"+n+"” is taken. Try another.":"Could not save your name. Try again.");return}
   afterProfile(n)
 };
