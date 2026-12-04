@@ -138,3 +138,5 @@ footer.fx .wrap{display:block}
 .mnav nav a[href="/quiz/"]:hover{background:linear-gradient(90deg,#3b5cf0,#9d5fff)}
 .nav a[href="/quiz/"]{background:linear-gradient(90deg,#2d50ea,#8b45f5);color:#fff;font-weight:500;border-radius:6px;padding:7px 16px;border-bottom:0;box-shadow:0 0 16px rgba(139,69,245,.45)}
 .nav a[href="/quiz/"]:hover{background:linear-gradient(90deg,#3b5cf0,#9d5fff);border-bottom:0}
+.nav a[href="/quiz/"][aria-current="page"]{background:none;box-shadow:none;border-radius:0;padding:4px 0;border-bottom:1px solid #fff}
+.nav a[href="/quiz/"][aria-current="page"]:hover{background:none}
