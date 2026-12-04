@@ -76,6 +76,7 @@
 .npv{margin:18px 0 4px;border:1px dashed var(--line2);border-radius:10px;padding:12px 14px}
 .npv small{display:block;color:#777;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
 .nrow{display:flex;align-items:center;gap:12px}.nrow .rk{color:var(--mute);width:2rem}
+.apl{font-size:.8rem;color:#9aa0b4;margin:14px 0 8px;text-align:left}.apick{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.apick button{padding:0;border:2px solid transparent;border-radius:50%;aspect-ratio:1;overflow:hidden;background:#151515;cursor:pointer;transition:transform .15s,border-color .15s}.apick button img{width:100%;height:100%;object-fit:cover;display:block}.apick button:hover{transform:scale(1.06)}.apick button.on{border-color:#8b9bff;box-shadow:0 0 0 3px rgba(139,155,255,.28)}.nrow img.ini{object-fit:cover;background:none}
 .nrow .ini{width:34px;height:34px;border-radius:50%;background:#1f3fd1;display:grid;place-items:center;font-weight:500;flex:none}
 .nrow .nn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nrow .nn.ph{color:#666}.nrow .pt{color:var(--mute)}
 .ncard .apr{margin-top:12px;border-radius:10px;min-height:50px}
@@ -356,6 +357,7 @@ main{padding-bottom:20px}
   <p class="nsub">Unique to you, and it can’t be changed later.</p>
   <input class="ain" id="nick" maxlength="20" placeholder="e.g. NightOwl" aria-label="Player name" autocomplete="off" autocapitalize="off" spellcheck="false">
   <div class="nhint"><span id="nrule">3–20 letters, numbers or _ · no spaces</span><span id="ncnt">0/20</span></div>
+  <div class="apl">Choose your picture</div><div class="apick" id="apick" role="radiogroup" aria-label="Profile picture"></div>
   <div class="npv"><small>How it looks on the leaderboard</small>
     <div class="nrow"><span class="rk">#–</span><span class="ini" id="nIni">?</span><span class="nn" id="nPrev">Your name</span><span class="pt">0 pts</span></div></div>
   <button class="apr" id="savename">Save and continue</button>
@@ -661,7 +663,8 @@ async function verifyCode(){if(VBUSY)return;var c=codeVal();
   say("amsg","Signed in ✓");clearInterval(RT);setTimeout(function(){setStep(1)},800)}
 $("b-otp").onclick=verifyCode;
 $("signout").onclick=$("signout2").onclick=async function(){await sb.auth.signOut()};
-function avatarUrl(){var m=(USER&&USER.user_metadata)||{};var u=m.avatar_url||m.picture||"";return /^https:\/\//.test(u)?u:""}
+var MYAV="";
+function avatarUrl(){if(MYAV&&/^https:\/\//.test(MYAV))return MYAV;var m=(USER&&USER.user_metadata)||{};var u=m.avatar_url||m.picture||"";return /^https:\/\//.test(u)?u:""}
 function initial(){var n=String(NAME||""),m=n.match(/[A-Za-z\u0D80-\u0DFF]/)||n.match(/[0-9]/);return m?m[0].toUpperCase():"?"}
 var MAV=9;
 function mavUrl(){var k=String((typeof USER!=="undefined"&&USER&&USER.id)||NAME||"x"),h=0;for(var i=0;i<k.length;i++)h+=k.charCodeAt(i);return "/assets/avatars/a"+(h%MAV+1)+".jpg"}
@@ -809,11 +812,16 @@ async function enter(session){
   if(!session){USER=null;NAME="";PLAYED={};SCORES={};CLAIMED={};ST={quiz:0,community:0,total:0,rank:null};show("auth");return}
   if(USER&&NAME&&session.user.id===USER.id)return;
   USER=session.user;
-  var r=await sb.from("profiles").select("display_name").eq("user_id",USER.id).maybeSingle();
+  var r=await sb.from("profiles").select("display_name,avatar_url").eq("user_id",USER.id).maybeSingle();
   if(r.error){say("amsg","Could not load your profile. Refresh and try again.");show("auth");return}
-  if(!r.data){show("namepage");return}
-  afterProfile(r.data.display_name)
+  if(!r.data){show("namepage");buildPick();return}
+  MYAV=r.data.avatar_url||"";afterProfile(r.data.display_name)
 }
+var PICK="";
+function buildPick(){var box=$("apick");if(!box||box.dataset.b)return;box.dataset.b="1";var list=[],g=avatarUrl();if(g)list.push(g);for(var i=1;i<=15;i++)list.push(location.origin+"/assets/avatars/a"+i+".jpg");
+  list.forEach(function(u,i){var b=document.createElement("button");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-label","Picture "+(i+1));var im=document.createElement("img");im.src=u;im.alt="";im.referrerPolicy="no-referrer";b.appendChild(im);b.onclick=function(){pickAv(u)};box.appendChild(b)});
+  pickAv(g||list[(function(){var k=String(USER&&USER.id||"x"),h=0;for(var i=0;i<k.length;i++)h+=k.charCodeAt(i);return h%MAV+(g?1:0)})()])}
+function pickAv(u){PICK=u;[].forEach.call($("apick").children,function(b){var on=b.firstChild.src===u;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});var n=$("nIni");if(n.tagName!=="IMG"){var im=document.createElement("img");im.className="ini";im.id="nIni";im.alt="";n.replaceWith(im);n=im}n.src=u}
 var NAME_RE=/^[A-Za-z0-9_]{3,20}$/;
 function nameCheck(){var v=$("nick").value,ok=NAME_RE.test(v),r=$("nrule");
   $("ncnt").textContent=v.length+"/20";
@@ -821,7 +829,7 @@ function nameCheck(){var v=$("nick").value,ok=NAME_RE.test(v),r=$("nrule");
   if(/\s/.test(v)){msg="No spaces. Try "+v.replace(/\s+/g,"_").slice(0,20);bad=true}
   else if(v&&/[^A-Za-z0-9_]/.test(v)){msg="Only letters, numbers and _";bad=true}
   r.textContent=msg;r.classList.toggle("bad",bad);$("nick").classList.toggle("bad",bad);
-  $("nPrev").textContent=v||"Your name";$("nPrev").classList.toggle("ph",!v);$("nIni").textContent=v?v[0].toUpperCase():"?";
+  $("nPrev").textContent=v||"Your name";$("nPrev").classList.toggle("ph",!v);if($("nIni").tagName!=="IMG")$("nIni").textContent=v?v[0].toUpperCase():"?";
   if(v)say("nmsg","");return ok}
 $("nick").addEventListener("input",nameCheck);
 $("nick").addEventListener("keydown",function(e){if(e.key==="Enter")$("savename").click()});
@@ -829,7 +837,7 @@ $("savename").onclick=async function(){
   var n=cleanName($("nick").value);
   if(!NAME_RE.test(n)){nameCheck();say("nmsg","Use 3–20 letters, numbers or _ (no spaces).");return}
   var b=this;b.disabled=true;
-  var r=await sb.from("profiles").insert({user_id:USER.id,display_name:n});
+  var r=await sb.from("profiles").insert({user_id:USER.id,display_name:n,avatar_url:PICK||null});MYAV=PICK;
   b.disabled=false;
   if(r.error){say("nmsg",r.error.code==="23505"?"“"+n+"” is taken. Try another.":"Could not save your name. Try again.");return}
   afterProfile(n)
