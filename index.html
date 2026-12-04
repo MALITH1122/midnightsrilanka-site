@@ -630,5 +630,6 @@ if("IntersectionObserver"in window){var o=new IntersectionObserver(function(es){
 fetch("https://pesyetsbbjmprpwpdvze.supabase.co/rest/v1/app_settings?key=eq.quiz_set&select=value",{headers:{apikey:"sb_publishable_aMZJN7rKW2or4of-FdoV_g_hu8Zi3hK"}})
 .then(function(r){return r.json()}).then(function(d){if(d&&d[0]&&d[0].value==="midnight")h.textContent="Test what you know about Midnight"}).catch(function(){})})();
 </script>
+<script>(function(){var d=document.querySelector("details.mnav");if(!d)return;document.addEventListener("click",function(e){if(d.open&&(!d.contains(e.target)||e.target.closest("a")))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})})();</script>
 </body>
 </html>
