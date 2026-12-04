@@ -970,7 +970,7 @@ function renderTasks(){
       b.querySelector(".pts").textContent=CLAIMED[key]?"":"+"+p["pts_"+k];
       if(CLAIMED[key]){b.classList.add("claimed");b.disabled=true}
       else if(OPENED[key])b.classList.add("done");
-      b.onclick=function(){if(CLAIMED[key])return;window.open(intent(p,k),"_blank","noopener");OPENED[key]=true;lsSet();b.classList.add("done");upd()};
+      b.onclick=function(){if(CLAIMED[key])return;var u=intent(p,k);OPENED[key]=true;lsSet();b.classList.add("done");upd();if(window.matchMedia&&matchMedia("(pointer:coarse)").matches){location.href=u}else{window.open(u,"_blank","noopener")}};
       acts.appendChild(b)
     });
     var inp=null,msg=null,ibox=null;
