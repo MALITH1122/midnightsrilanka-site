@@ -29,6 +29,7 @@
 .bhero .lead{max-width:640px}
 .updates{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:34px}
 .upd{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;color:#fff;transition:border-color .2s}
+.upd{position:relative}.upd .ntag{position:absolute;top:12px;right:12px;z-index:2;background:linear-gradient(90deg,#2d50ea,#8b45f5);color:#fff;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:6px;box-shadow:0 0 14px rgba(139,69,245,.5)}
 .upd:hover,.upd:focus-visible{border-color:#fff;outline:none}
 .upd .thumb{aspect-ratio:16/9;background:#0c0c0c;object-fit:cover;width:100%;transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .upd.spot .thumb{transform:scale(1.05)}
@@ -86,33 +87,7 @@
       <h1 class="display">Blog</h1>
       <p class="lead">Midnight Network, privacy සහ Web3 ගැන සිංහලෙන්ම සරලව.</p>
     </div>
-    <div class="wn" id="wn" hidden>
-      <div class="wnh"><span class="wnt">⚡ What's new</span><span class="wns">Quick Midnight news</span></div>
-      <ul class="wnl" id="wnl"></ul>
-    </div>
-    <style>
-    .wn{margin:0 0 34px;border:1px solid #2d50ea;border-radius:14px;background:linear-gradient(120deg,#0b1633,#120d24);overflow:hidden}
-    .wnh{display:flex;align-items:baseline;gap:12px;padding:14px 18px 6px}.wnt{font-weight:500;font-size:1.05rem}.wns{color:#8b9bff;font-size:.85rem}
-    .wnl{list-style:none;margin:0;padding:0 0 6px}
-    .wnl a{display:flex;align-items:center;gap:14px;padding:12px 18px;color:#eee;text-decoration:none;transition:background .2s}
-    .wnl li+li a{border-top:1px solid rgba(255,255,255,.07)}
-    .wnl a:hover{background:rgba(255,255,255,.04)}
-    .wnl time{flex:none;color:#9aa;font-size:.85rem;width:52px}
-    .wnl .nw{flex:none;font-size:.66rem;font-weight:600;letter-spacing:.06em;background:#0000fe;color:#fff;padding:3px 7px;border-radius:4px}
-    .wnl .tx{flex:1;line-height:1.45}.wnl .ar{flex:none;color:#8b9bff}
-    @media (max-width:640px){.wnl a{flex-wrap:wrap;gap:6px 10px}.wnl .tx{flex-basis:100%;order:3}.wnl .ar{display:none}}
-    </style>
-    <script>
-    (function(){fetch("/assets/news.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(n){
-      if(!n||!n.length)return;n.sort(function(a,b){return a.date<b.date?1:-1});
-      var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],ul=document.getElementById("wnl");
-      n.slice(0,5).forEach(function(x){var li=document.createElement("li"),a=document.createElement("a");a.href=x.url;if(/^https?:/.test(x.url)){a.target="_blank";a.rel="noopener"}
-        var p=x.date.split("-"),fresh=(Date.now()-new Date(x.date+"T00:00:00+05:30"))<7*864e5;
-        a.innerHTML='<time></time>'+(fresh?'<span class="nw">NEW</span>':'')+'<span class="tx"></span><span class="ar">↗</span>';
-        a.querySelector("time").textContent=M[+p[1]-1]+" "+(+p[2]);a.querySelector(".tx").textContent=x.text;li.appendChild(a);ul.appendChild(li)});
-      document.getElementById("wn").hidden=false}).catch(function(){})})();
-    </script>
-    <div class="updates" id="posts"><p class="state">Loading posts…</p></div>
+        <div class="updates" id="posts"><p class="state">Loading posts…</p></div>
   </section>
   <article id="post" class="post" hidden>
     <a class="back" href="/blog/">← All posts</a>
@@ -165,7 +140,7 @@
   function bigImg(u){return u.replace(/\/s72(-[^/]*)?-c\//,"/w1200-h675-c/").replace(/=s72(-[^=]*)?-c$/,"=w1200-h675-c")}
   var LOCAL="/blog/posts/index.json",LOCALCACHE=null;
   function fromBlogger(e){var t=e["media$thumbnail"]&&e["media$thumbnail"].url;return{id:pid(e),title:(e.title&&e.title.$t)||"Untitled",date:e.published&&e.published.$t,thumb:t?bigImg(t):"",text:plain((e.content||e.summary||{}).$t)}}
-  function fromLocal(x){return{id:x.slug,local:true,title:x.title,date:x.date,thumb:x.cover,text:x.summary||""}}
+  function fromLocal(x){return{id:x.slug,local:true,title:x.title,date:x.date,thumb:x.cover,text:x.summary||"",tag:x.tag||""}}
   function loadLocal(cb){if(LOCALCACHE)return cb(LOCALCACHE);fetch(LOCAL,{cache:"no-cache"}).then(function(r){return r.ok?r.json():[]}).then(function(d){LOCALCACHE=Array.isArray(d)?d:[];cb(LOCALCACHE)},function(){cb([])})}
   function allPosts(n,cb){loadLocal(function(L){var loc=L.map(fromLocal);
     jsonp(BLOG+"/feeds/posts/default?max-results="+n,function(d){var b=((d.feed&&d.feed.entry)||[]).map(fromBlogger);cb(sortP(loc.concat(b)),true)},function(){cb(sortP(loc),false)})})}
@@ -173,6 +148,7 @@
   function card(o){
     var a=document.createElement("a");a.className="upd";a.href="/blog/?p="+o.id;
     if(o.thumb){var i=document.createElement("img");i.className="thumb";i.loading="lazy";i.alt="";i.src=o.thumb;a.appendChild(i)}
+    if(o.tag){var nt=document.createElement("span");nt.className="ntag";nt.textContent=o.tag;a.appendChild(nt)}
     var b=document.createElement("div");b.className="body";
     var d=document.createElement("span");d.className="small";d.textContent=fmtDate(o.date);
     var h=document.createElement("h3");h.textContent=o.title;

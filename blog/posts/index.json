@@ -1,10 +1,19 @@
 [
   {
+    "slug": "warmup-quiz",
+    "title": "Warm-up Quiz දැන් live: crypto මූලික දැනුම පරීක්ෂා කරගන්න",
+    "date": "2026-12-05T12:00:00+05:30",
+    "cover": "/blog/posts/img/warmup-quiz-cover.jpg",
+    "summary": "Midnight Sri Lanka Quiz Series එකට අලුත් Warm-up Quiz එක. Crypto, Bitcoin, wallets, blockchain, safety සහ DeFi ගැන topics 6ක්.",
+    "tag": "New"
+  },
+  {
     "slug": "quiz-series-guide",
     "title": "How to join the Midnight Sri Lanka Quiz Series: full step-by-step guide",
     "date": "2026-12-04T12:00:00+05:30",
     "cover": "/blog/posts/img/quiz-guide-cover.jpg",
-    "summary": "Midnight Sri Lanka Quiz Series එකට sign in වෙලා, Discord සහ Telegram connect කරලා, quiz play කරලා, X tasks සහ invites වලින් points ගන්න හැටි පියවරෙන් පියවර."
+    "summary": "Midnight Sri Lanka Quiz Series එකට sign in වෙලා, Discord සහ Telegram connect කරලා, quiz play කරලා, X tasks සහ invites වලින් points ගන්න හැටි පියවරෙන් පියවර.",
+    "tag": "New"
   },
   {
     "slug": "nmkr-nft-studio",

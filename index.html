@@ -100,6 +100,7 @@ ul.check li::before{content:"✓";position:absolute;left:0;color:#7d7dff}
 .role .small{color:#8f8fff}
 .updates{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:34px}
 .upd{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;color:#fff;transition:border-color .2s}
+.upd{position:relative}.upd .ntag{position:absolute;top:12px;right:12px;z-index:2;background:linear-gradient(90deg,#2d50ea,#8b45f5);color:#fff;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:6px;box-shadow:0 0 14px rgba(139,69,245,.5)}
 .upd:hover,.upd:focus-visible{border-color:#fff;outline:none}
 .upd .thumb{aspect-ratio:16/9;background:#0c0c0c;object-fit:cover;width:100%}
 .upd .body{padding:20px}
@@ -576,6 +577,7 @@ if("IntersectionObserver"in window){var o=new IntersectionObserver(function(es){
   function postCard(o){
     var a=document.createElement("a");a.className="upd";a.href="/blog/?p="+o.id;
     if(o.thumb){var img=document.createElement("img");img.className="thumb";img.loading="lazy";img.alt="";img.src=o.thumb;a.appendChild(img)}
+    if(o.tag){var nt=document.createElement("span");nt.className="ntag";nt.textContent=o.tag;a.appendChild(nt)}
     var body=document.createElement("div");body.className="body";
     var date=document.createElement("span");date.className="small";
     date.textContent=o.date?new Date(o.date).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
@@ -603,7 +605,7 @@ if("IntersectionObserver"in window){var o=new IntersectionObserver(function(es){
     s.onerror=function(){drawPosts(LOCALP.slice(),false)};
     document.body.appendChild(s);
   }
-  fetch("/blog/posts/index.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[]}).then(function(d){LOCALP=(Array.isArray(d)?d:[]).map(function(x){return{id:x.slug,title:x.title,date:x.date,thumb:x.cover,text:x.summary||""}});loadBlogger()},function(){loadBlogger()});
+  fetch("/blog/posts/index.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[]}).then(function(d){LOCALP=(Array.isArray(d)?d:[]).map(function(x){return{id:x.slug,title:x.title,date:x.date,thumb:x.cover,text:x.summary||"",tag:x.tag||""}});loadBlogger()},function(){loadBlogger()});
 })();
 
 /* ---- motion & effects ---- */
