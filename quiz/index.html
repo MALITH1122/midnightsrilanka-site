@@ -76,7 +76,7 @@
 .npv{margin:14px 0 2px;border:1px dashed var(--line2);border-radius:10px;padding:12px 14px}
 .npv small{display:block;color:#777;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
 .nrow{display:flex;align-items:center;gap:12px}.nrow .rk{color:var(--mute);width:2rem}
-.apl{font-size:.8rem;color:#9aa0b4;margin:10px 0 8px;text-align:left}.apick{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}.apick button{padding:0;border:2px solid transparent;border-radius:50%;aspect-ratio:1;overflow:hidden;background:#151515;cursor:pointer;transition:transform .15s,border-color .15s}.apick button img{width:100%;height:100%;object-fit:cover;display:block}.apick button:hover{transform:scale(1.06)}.apick button.on{border-color:#8b9bff;box-shadow:0 0 0 3px rgba(139,155,255,.28)}.nrow img.ini{object-fit:cover;background:none}@media (max-width:480px){.apick{grid-template-columns:repeat(5,1fr);gap:10px}}
+.apl{font-size:1.15rem;font-weight:500;color:#fff;margin:16px 0 4px;text-align:left}.aplsub{font-size:.85rem;color:#9aa0b4;margin:0 0 12px}.apbox{border:1px solid rgba(139,155,255,.45);background:rgba(139,155,255,.07);border-radius:14px;padding:14px 14px 16px;margin:6px 0 0}.apbox .apl{margin-top:0}.apick{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.apick button{padding:0;border:2px solid transparent;border-radius:50%;aspect-ratio:1;overflow:hidden;background:#151515;cursor:pointer;transition:transform .15s,border-color .15s}.apick button img{width:100%;height:100%;object-fit:cover;display:block}.apick button:hover{transform:scale(1.06)}.apick button.on{border-color:#8b9bff;box-shadow:0 0 0 3px rgba(139,155,255,.28)}.nrow img.ini{object-fit:cover;background:none}@media (max-width:480px){.apick{gap:10px}.apbox{padding:12px 12px 14px}}
 .nrow .ini{width:34px;height:34px;border-radius:50%;background:#1f3fd1;display:grid;place-items:center;font-weight:500;flex:none}
 .nrow .nn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nrow .nn.ph{color:#666}.nrow .pt{color:var(--mute)}
 .ncard .apr{margin-top:12px;border-radius:10px;min-height:50px}
@@ -357,7 +357,7 @@ main{padding-bottom:20px}
   <p class="nsub">Unique to you, and it can’t be changed later.</p>
   <input class="ain" id="nick" maxlength="20" placeholder="e.g. NightOwl" aria-label="Player name" autocomplete="off" autocapitalize="off" spellcheck="false">
   <div class="nhint"><span id="nrule">3–20 letters, numbers or _ · no spaces</span><span id="ncnt">0/20</span></div>
-  <div class="apl">Choose your picture</div><div class="apick" id="apick" role="radiogroup" aria-label="Profile picture"></div>
+  <div class="apbox"><div class="apl">Choose your picture</div><p class="aplsub">Tap one. This is how others see you.</p><div class="apick" id="apick" role="radiogroup" aria-label="Profile picture"></div></div>
   <div class="npv"><small>How it looks on the leaderboard</small>
     <div class="nrow"><span class="rk">#–</span><span class="ini" id="nIni">?</span><span class="nn" id="nPrev">Your name</span><span class="pt">0 pts</span></div></div>
   <button class="apr" id="savename">Save and continue</button>
