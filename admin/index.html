@@ -116,9 +116,9 @@ function render(){
     cell(tr,new Date(r.joined).toLocaleDateString("en-US",{month:"short",day:"numeric"}));
     var ac=document.createElement("div");ac.className="ra";
     if(!r.is_admin){
-      ac.append(btn("Bonus","",function(){askBonus(r)}),btn("Reset","",function(){askReset(r)}),btn(r.banned?"Unban":"Ban","",function(){askBan(r)}),btn("Remove","red",function(){askRemove(r)}));
+      ac.append(btn("Bonus","",function(){askBonus(r)}),btn("Reset","",function(){askReset(r)}),btn("Reset all","",function(){askResetFull(r)}),btn(r.banned?"Unban":"Ban","",function(){askBan(r)}),btn("Remove","red",function(){askRemove(r)}));
     }else{
-      ac.append(btn("Reset","",function(){askReset(r)}));
+      ac.append(btn("Reset","",function(){askReset(r)}),btn("Reset all","",function(){askResetFull(r)}));
     }
     cell(tr,ac);
     tb.appendChild(tr)
@@ -148,6 +148,7 @@ $("mOk").onclick=async function(){if(!M.run)return;this.disabled=true;$("mE").te
   try{var err=await M.run();if(err){$("mE").textContent=err;this.disabled=false;return}closeModal();if(M.done)toast(M.done);await reload()}catch(e){$("mE").textContent="Something went wrong. Try again.";this.disabled=false}};
 async function call(fn,args){var r=await sb.rpc(fn,args||{});return r.error?(r.error.code==="42501"?"Not allowed.":(r.error.message||"Failed.")):null}
 function askReset(r){modal({title:"Reset "+r.name+"\u2019s points?",text:"Their quiz, community and bonus points go to 0 and they can play every topic again. Their account and usernames stay.",ok:"Reset points",danger:true,done:"Points reset",run:function(){return call("admin_reset_user",{p_user:r.id})}})}
+function askResetFull(r){modal({title:"Reset everything for "+r.name+"?",text:"Points, quiz history, X tasks and role bonus go to 0, and their connected Discord, Telegram and X are removed so they can connect again. Their sign-in and name stay.",ok:"Reset all",danger:true,done:"Points and connections reset",run:function(){return call("admin_reset_full",{p_user:r.id})}})}
 function askRemove(r){modal({title:"Remove "+r.name+"?",text:"This deletes their account, points and connected usernames. They can sign up again as a new player.",ok:"Remove player",danger:true,done:"Player removed",run:function(){return call("admin_remove_user",{p_user:r.id})}})}
 function askBan(r){if(r.banned)modal({title:"Unban "+r.name+"?",text:"They can sign in and play again.",ok:"Unban",done:"Player unbanned",run:function(){return call("admin_ban_user",{p_user:r.id,p_ban:false})}});
   else modal({title:"Ban "+r.name+"?",text:"They are signed out, can\u2019t sign in again with this account, and are hidden from the leaderboard. Their points are kept in case you unban them.",ok:"Ban player",danger:true,done:"Player banned",run:function(){return call("admin_ban_user",{p_user:r.id,p_ban:true})}})}
