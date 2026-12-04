@@ -291,6 +291,7 @@ main{padding-bottom:20px}
 .invc .ln{display:flex;gap:8px;margin:12px 0 8px}.invc input{flex:1;min-width:0;background:#000;border:1px solid var(--line2);border-radius:10px;color:#fff;padding:10px 12px;font:inherit;font-size:.9rem}
 .invc .cnt{display:flex;gap:6px;align-items:center;color:#c9c6e6;font-size:.86rem}.invc .dots{display:flex;gap:4px}.invc .dots i{width:10px;height:10px;border-radius:50%;background:#2a2a40}.invc .dots i.on{background:#8b45f5}
 .ptab{width:100%;border-collapse:collapse;font-size:.92rem;margin:4px 0 0}.ptab td{padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}.ptab td:last-child{text-align:right;font-weight:500;white-space:nowrap}
+.ptab tr.mx td{font-weight:600!important;color:#fff;background:rgba(139,155,255,.10);padding:7px 8px;border-top:1px solid rgba(139,155,255,.25)}.ptab tr.mx td:first-child{color:#cfd6ff;border-radius:6px 0 0 6px}.ptab tr.mx td:last-child{border-radius:0 6px 6px 0}
 .ptab tr.h td{text-align:left!important;font-weight:400;border-top:0;padding-top:14px;color:#8b9bff;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
 .pcols{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:start}.pcols .ptab tr.h:first-child td{padding-top:6px}
 @media (max-width:760px){.pcols{grid-template-columns:1fr}.pcols .ptab+.ptab tr.h:first-child td{padding-top:14px}}
@@ -435,16 +436,21 @@ main{padding-bottom:20px}
   <div class="pcols"><table class="ptab"><tbody>
   <tr class="h"><td colspan="2">Quiz answers</td></tr>
   <tr><td>Correct within 10 seconds</td><td>15</td></tr><tr><td>Correct within 10 to 15 seconds</td><td>13</td></tr><tr><td>Correct within 15 to 20 seconds</td><td>11</td></tr><tr><td>Correct within 20 to 30 seconds</td><td>10</td></tr><tr><td>Wrong answer or time out</td><td>0</td></tr><tr><td>Bonus for a perfect topic (10 of 10)</td><td>10</td></tr>
+  <tr class="mx"><td>Maximum: 160 per topic × 6 topics</td><td>960</td></tr>
   <tr class="h"><td colspan="2">Join and connect</td></tr>
   <tr><td>Discord (required)</td><td>30</td></tr><tr><td>Midnight Sri Lanka Telegram (required)</td><td>30</td></tr><tr><td>X (Twitter)</td><td>10</td></tr>
+  <tr class="mx"><td>Maximum</td><td>70</td></tr>
 </tbody></table>
   <table class="ptab"><tbody>
   <tr class="h"><td colspan="2">Nightforce role bonus</td></tr>
   <tr><td>Alpha</td><td>100</td></tr><tr><td>Bravo</td><td>130</td></tr><tr><td>Charlie</td><td>150</td></tr>
+  <tr class="mx"><td>Maximum (highest role, once per season)</td><td>150</td></tr>
   <tr class="h"><td colspan="2">Community tasks on X</td></tr>
   <tr><td>Like</td><td>5</td></tr><tr><td>Repost</td><td>10</td></tr><tr><td>Reply</td><td>15</td></tr><tr><td>Follow</td><td>20</td></tr>
+  <tr class="mx"><td>Maximum per X post</td><td>50</td></tr>
   <tr class="h"><td colspan="2">Referrals</td></tr>
   <tr><td>Invite a friend to the quiz (up to 5)</td><td>10</td></tr><tr><td>Join using an invite link</td><td>5</td></tr><tr><td>Telegram group invite, per new member</td><td>1</td></tr>
+  <tr class="mx"><td>Maximum (not counting Telegram invites)</td><td>55</td></tr>
   </tbody></table></div>
   <p class="mute" style="font-size:.86rem;margin:14px 0 0">Discord and the Midnight Sri Lanka Telegram are required to play. The role bonus is given once per season.</p>
   <div class="acts"><button class="btn" id="ptsClose">Close</button></div>
