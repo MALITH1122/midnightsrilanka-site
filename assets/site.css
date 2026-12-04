@@ -133,8 +133,8 @@ footer.fx .wrap{display:block}
 
 /* role intros */
 .rabout{border-left:2px solid var(--acc);padding:2px 0 2px 14px;margin:4px 0 18px}.rabout p{margin:0;color:#e8e8e8}.rw.lead{margin-bottom:16px}.rw .rabout{margin:0;border:0;padding:0}
-.mnav nav a[href="/quiz/"]{background:linear-gradient(90deg,#2d50ea,#8b45f5);color:#fff;font-weight:500;border-radius:999px;margin:6px 0;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 0 18px rgba(139,69,245,.45)}
+.mnav nav a[href="/quiz/"]{background:linear-gradient(90deg,#2d50ea,#8b45f5);color:#fff;font-weight:500;border-radius:12px;margin:6px 0;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 0 18px rgba(139,69,245,.45)}
 .mnav nav a[href="/quiz/"]:after{content:"→";font-size:1.1rem}
 .mnav nav a[href="/quiz/"]:hover{background:linear-gradient(90deg,#3b5cf0,#9d5fff)}
-.nav a[href="/quiz/"]{background:linear-gradient(90deg,#2d50ea,#8b45f5);color:#fff;font-weight:500;border-radius:999px;padding:7px 16px;border-bottom:0;box-shadow:0 0 16px rgba(139,69,245,.45)}
+.nav a[href="/quiz/"]{background:linear-gradient(90deg,#2d50ea,#8b45f5);color:#fff;font-weight:500;border-radius:12px;padding:7px 16px;border-bottom:0;box-shadow:0 0 16px rgba(139,69,245,.45)}
 .nav a[href="/quiz/"]:hover{background:linear-gradient(90deg,#3b5cf0,#9d5fff);border-bottom:0}
