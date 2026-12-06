@@ -303,6 +303,20 @@ main{padding-bottom:20px}
 @media (max-width:760px){.pcols{grid-template-columns:1fr}.pcols .ptab+.ptab tr.h:first-child td{padding-top:14px}}
 .mdl .box.pts{max-width:860px;max-height:calc(100vh - 32px);overflow:auto}
 @media (max-width:640px){.req{padding:14px}.rs{flex-wrap:wrap;align-items:flex-start}.rs .bt{width:100%;flex-wrap:nowrap}.rs .bt .rbtn{flex:1;text-align:center;padding:9px 10px}}
+
+/* warm-up: locked topics, notice, coming-soon community */
+.qrow.soon{position:relative;pointer-events:none;user-select:none}
+.qrow.soon .qt,.qrow.soon .qs{filter:blur(3.5px);opacity:.55}
+.qrow.soon .qb{background:#1d1d33;border-color:#2e2e4d;color:#9aa0b4;opacity:1;cursor:default}
+.wnote{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px;padding:14px 16px;border:1px solid rgba(139,155,255,.45);background:rgba(139,155,255,.08);border-radius:14px}
+.wnote .wi{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#8b45f5,#4a62ff);display:grid;place-items:center;color:#fff;font-size:15px}
+.wnote b{display:block;color:#fff;font-weight:500;margin-bottom:2px}.wnote span{color:#cfd3e6;font-size:.9rem;line-height:1.45}
+.csoon{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 18px;margin-bottom:12px;overflow:hidden}
+.csoon .cb{filter:blur(4px);opacity:.5;user-select:none;pointer-events:none}
+.csoon .cb i{display:block;height:10px;border-radius:6px;background:#2a2a40;margin:9px 0}
+.csoon .cb i:first-child{width:46%;height:12px}.csoon .cb i:nth-child(2){width:92%}.csoon .cb i:nth-child(3){width:70%}
+.csoon .lockb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-weight:500;font-size:.95rem}
+.csoon .lockb em{font-style:normal;padding:6px 14px;border-radius:999px;background:rgba(10,10,24,.78);border:1px solid rgba(139,155,255,.5)}
 </style>
 </head>
 <body>
@@ -383,6 +397,7 @@ main{padding-bottom:20px}
     </div>
     <div class="scard" aria-live="polite"><div class="st1"><span class="sl">Your score</span><span class="srk" id="sRank">Play to get ranked</span></div><div class="sbig"><b id="sTot">0</b><small>points</small></div><div class="sbar"><i id="sBar"></i></div><div class="ss"><b id="sLeft">0</b> more points waiting for you</div></div>
   </div>
+  <div class="wnote hide" id="wnote"><div class="wi">🌙</div><div><b>Warm-up round: practice only</b><span>Try the first 2 topics to get ready. No rewards are paid for the warm-up, and all warm-up points are reset before the real quiz opens on Friday, December 11. Invite your friends now, so they are ready too.</span></div></div>
   <div class="two">
     <div class="col">
       <h2 class="sec2">Quiz tasks</h2>
@@ -457,8 +472,8 @@ main{padding-bottom:20px}
   <tr><td>Like</td><td>5</td></tr><tr><td>Repost</td><td>10</td></tr><tr><td>Reply</td><td>15</td></tr><tr><td>Follow</td><td>20</td></tr>
   <tr class="mx"><td>Maximum per X post</td><td>50</td></tr>
   <tr class="h"><td colspan="2">Referrals</td></tr>
-  <tr><td>Invite a friend to the quiz (up to 5)</td><td>10</td></tr><tr><td>Join using an invite link</td><td>5</td></tr><tr><td>Telegram group invite, per new member</td><td>1</td></tr>
-  <tr class="mx"><td>Maximum (not counting Telegram invites)</td><td>55</td></tr>
+  <tr><td>Invite a friend to the quiz (up to 5)</td><td>10</td></tr><tr><td>Join using an invite link</td><td>5</td></tr><tr><td>Telegram group invite, per new member (up to 100)</td><td>1</td></tr>
+  <tr class="mx"><td>Maximum (referrals 55 + Telegram invites 100)</td><td>155</td></tr>
   </tbody></table></div>
   <p class="mute" style="font-size:.86rem;margin:14px 0 0">Discord and the Midnight Sri Lanka Telegram are required to play. The role bonus is given once per season.</p>
   <div class="acts"><button class="btn" id="ptsClose">Close</button></div>
@@ -510,10 +525,10 @@ var SETS={
 crypto:{title:"Warm-up Quiz",lead:"Test your crypto knowledge: Bitcoin, wallets, blockchain and staying safe.",cats:[
 {id:"g_basics",name:"Crypto Basics",desc:"Simple ideas every beginner should know",tag:"Newcomers"},
 {id:"g_bitcoin",name:"Bitcoin",desc:"The first and biggest cryptocurrency",tag:"Everyone"},
-{id:"g_wallets",name:"Wallets and Keys",desc:"Keeping your crypto under your control",tag:"Newcomers"},
-{id:"g_chain",name:"Blockchain Basics",desc:"How blockchains and smart contracts work",tag:"Everyone"},
-{id:"g_safety",name:"Staying Safe",desc:"Spot scams and protect your crypto",tag:"Everyone"},
-{id:"g_defi",name:"Tokens and DeFi",desc:"NFTs, staking and decentralized apps",tag:"Holders"}
+{id:"g_wallets",soon:1,name:"Wallets and Keys",desc:"Keeping your crypto under your control",tag:"Newcomers"},
+{id:"g_chain",soon:1,name:"Blockchain Basics",desc:"How blockchains and smart contracts work",tag:"Everyone"},
+{id:"g_safety",soon:1,name:"Staying Safe",desc:"Spot scams and protect your crypto",tag:"Everyone"},
+{id:"g_defi",soon:1,name:"Tokens and DeFi",desc:"NFTs, staking and decentralized apps",tag:"Holders"}
 ]},
 midnight:{title:"Midnight quiz",lead:"Test what you know about Midnight, privacy and blockchain.",cats:[
 {id:"basics",name:"Midnight Basics",desc:"What Midnight is and how it works",tag:"Newcomers"},
@@ -535,10 +550,10 @@ function buildRows(){$("grid").textContent="";CATS.forEach(function(c){
   var r=document.createElement("div");r.className="qrow";
   r.innerHTML="<div class='qt'><span></span><em></em></div><div class='qs'></div><button class='qb'>Play</button>";
   r.querySelector("span").textContent=c.name;r.querySelector("em").textContent=c.desc;
-  c.row=r;c.btn=r.querySelector("button");c.btn.setAttribute("aria-label","Play "+c.name);c.btn.onclick=function(){start(c)};$("grid").appendChild(r)
+  c.row=r;c.btn=r.querySelector("button");if(c.soon){r.classList.add('soon');r.setAttribute('aria-disabled','true')}c.btn.setAttribute("aria-label","Play "+c.name);c.btn.onclick=function(){start(c)};$("grid").appendChild(r)
 })}
 function applySet(name){if(!SETS[name])name="crypto";var changed=name!==QSET||!$("grid").children.length;QSET=name;CATS=SETS[name].cats;
-  $("qTitle").textContent=SETS[name].title;$("qLead").textContent=SETS[name].lead;if(changed){buildRows();if(typeof renderCards==="function"&&USER)renderCards()}}
+  $("qTitle").textContent=SETS[name].title;var wn=$("wnote");if(wn)wn.classList.toggle("hide",name!=="crypto");$("qLead").textContent=SETS[name].lead;if(changed){buildRows();if(typeof renderCards==="function"&&USER)renderCards()}}
 buildRows();
 var SB_URL="https://pesyetsbbjmprpwpdvze.supabase.co",SB_KEY="sb_publishable_aMZJN7rKW2or4of-FdoV_g_hu8Zi3hK";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
@@ -549,22 +564,23 @@ var V2=false,READY=true,PTS={discord:30,telegram:30,x:10},CC=null,DC_SCOPE="iden
 (function(){try{var q=new URLSearchParams(location.search),r=q.get("ref");if(r&&/^[a-z0-9_]{3,20}$/i.test(r)){localStorage.setItem("msl_ref",r.toLowerCase());if(!q.get("code")){q.delete("ref");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}}}catch(e){}})();
 function say(id,t){$(id).textContent=t}
 function cleanName(v){return (v||"").trim()}
+function ACT(){return CATS.filter(function(c){return !c.soon})}
 function renderCards(){
   var n=0;
   var qc=$("qclosed");if(qc)qc.classList.toggle("hide",QUIZ_OPEN);
   var lock=V2&&!READY;
-  CATS.forEach(function(c){var p=!!PLAYED[c.id],g=!p&&PROG[c.id];if(p)n++;c.btn.disabled=p||!QUIZ_OPEN;c.btn.textContent=p?"\u2713 Played":!QUIZ_OPEN?"Closed":lock?"Locked":g?"Continue":"Play";c.btn.classList.toggle("lk",lock&&!p&&QUIZ_OPEN);c.btn.setAttribute("aria-label",p?c.name+", already played":(g?"Continue ":"Play ")+c.name);
+  CATS.forEach(function(c){if(c.soon){c.btn.disabled=true;c.btn.textContent="Coming soon";c.btn.classList.remove("lk");c.btn.setAttribute("aria-label",c.name+", coming soon");var sq=c.row.querySelector(".qs");sq.textContent="";return}var p=!!PLAYED[c.id],g=!p&&PROG[c.id];if(p)n++;c.btn.disabled=p||!QUIZ_OPEN;c.btn.textContent=p?"\u2713 Played":!QUIZ_OPEN?"Closed":lock?"Locked":g?"Continue":"Play";c.btn.classList.toggle("lk",lock&&!p&&QUIZ_OPEN);c.btn.setAttribute("aria-label",p?c.name+", already played":(g?"Continue ":"Play ")+c.name);
     var q=c.row.querySelector(".qs");q.classList.remove("upto","full");if(p&&SCORES[c.id]!=null){q.classList.remove("mute");q.classList.add("upto");setUpto(q,SCORES[c.id],MAXQ)}else if(g){q.textContent="from Q"+g.next+" of "+g.total;q.classList.add("mute")}else if(p){q.textContent="";q.classList.remove("mute")}else{q.classList.remove("mute");q.classList.add("upto");setUpto(q,0,MAXQ)}});
-  $("qCount").textContent=n+"/"+CATS.length;renderStats()
+  $("qCount").textContent=n+"/"+ACT().length;renderStats()
 }
 function renderStats(){
-  var unplayed=CATS.filter(function(c){return !PLAYED[c.id]}).length;
+  var unplayed=ACT().filter(function(c){return !PLAYED[c.id]}).length;
   var qLeft=unplayed*MAXQ,cLeft=0,cMax=0;
   POSTS.forEach(function(p){KINDS.forEach(function(k){var v=p["pts_"+k];if(v!=null){cMax+=v;if(!CLAIMED[p.id+":"+k])cLeft+=v}})});
   cLeft+=INVLEFT;cMax+=INVMAX;
   $("qEarn").textContent=ST.quiz;$("qLeft").textContent=qLeft;
-  setUpto($("qTot"),ST.quiz,CATS.length*MAXQ);
-  $("qProg").style.width=Math.min(100,ST.quiz/(CATS.length*MAXQ)*100)+"%";
+  setUpto($("qTot"),ST.quiz,ACT().length*MAXQ);
+  $("qProg").style.width=Math.min(100,ST.quiz/(ACT().length*MAXQ)*100)+"%";
   $("cEarn").textContent=ST.community;$("cLeft").textContent=cLeft;
   $("cProg").style.width=(cMax?Math.min(100,(cMax-cLeft)/cMax*100):0)+"%";
   var tot=ST.quiz+ST.community,left=qLeft+cLeft;
@@ -964,7 +980,7 @@ async function loadPosts(){
 }
 function renderTasks(){
   var box=$("xtasks");box.innerHTML="";
-  if(!POSTS.length){box.innerHTML="<p class='mute'>No tasks right now. Check back soon.</p>";renderStats();return}
+  if(!POSTS.length){box.innerHTML="";for(var z=0;z<2;z++){var cs=document.createElement("div");cs.className="csoon";cs.innerHTML="<div class='cb'><i></i><i></i><i></i></div><div class='lockb'><em>\uD83D\uDD12 Coming soon</em></div>";cs.setAttribute("aria-label","Community task, coming soon");box.appendChild(cs)}var cn=document.createElement("p");cn.className="mute";cn.textContent="New community tasks open with the real quiz. Check back soon.";box.appendChild(cn);renderStats();return}
   POSTS.forEach(function(p){
     var kinds=KINDS.filter(function(k){return p["pts_"+k]!=null});
     var done=kinds.filter(function(k){return CLAIMED[p.id+":"+k]}).length;
@@ -1033,7 +1049,7 @@ function renderTasks(){
 
 /* ---- quiz: questions, answers and scoring all live on the server ---- */
 async function start(c){
-  if(!USER||PLAYED[c.id]||S.busy)return;
+  if(!USER||c.soon||PLAYED[c.id]||S.busy)return;
   if(V2&&!READY){focusReq("Finish the steps above to unlock the quiz.");return}
   S.busy=true;say("lbmsg","");
   var r=await sb.rpc("start_quiz",{p_category:c.id});
