@@ -141,7 +141,7 @@
   var LOCAL="/blog/posts/index.json",LOCALCACHE=null;
   function fromBlogger(e){var t=e["media$thumbnail"]&&e["media$thumbnail"].url;return{id:pid(e),title:(e.title&&e.title.$t)||"Untitled",date:e.published&&e.published.$t,thumb:t?bigImg(t):"",text:plain((e.content||e.summary||{}).$t)}}
   function fromLocal(x){return{id:x.slug,local:true,title:x.title,date:x.date,thumb:x.cover,text:x.summary||"",tag:x.tag||""}}
-  function loadLocal(cb){if(LOCALCACHE)return cb(LOCALCACHE);fetch(LOCAL,{cache:"no-cache"}).then(function(r){return r.ok?r.json():[]}).then(function(d){LOCALCACHE=Array.isArray(d)?d:[];cb(LOCALCACHE)},function(){cb([])})}
+  function loadLocal(cb){if(LOCALCACHE)return cb(LOCALCACHE);fetch(LOCAL,{cache:"no-cache"}).then(function(r){return r.ok?r.json():[]}).then(function(d){LOCALCACHE=(Array.isArray(d)?d:[]).filter(function(i){return !(i.slug==="quiz-series-guide"&&Date.now()<Date.parse("2026-12-11T19:30:00+05:30"))});cb(LOCALCACHE)},function(){cb([])})}
   function allPosts(n,cb){loadLocal(function(L){var loc=L.map(fromLocal);
     jsonp(BLOG+"/feeds/posts/default?max-results="+n,function(d){var b=((d.feed&&d.feed.entry)||[]).map(fromBlogger);cb(sortP(loc.concat(b)),true)},function(){cb(sortP(loc),false)})})}
   function sortP(a){return a.sort(function(x,y){return new Date(y.date)-new Date(x.date)})}
