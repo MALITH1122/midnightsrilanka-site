@@ -230,7 +230,7 @@
     document.querySelectorAll("#pbody h2").forEach(function(h){var m=/^(.*\S)\s+\((\+\d+ to \+\d+|Rules|FAQ)\)$/.exec(h.textContent);if(m&&!h.children.length){h.textContent=m[1];h.classList.add("stephd");var q=document.createElement("span");q.className="bpill";q.textContent=(m[2].charAt(0)==="+"?"Bonus ":"")+m[2];h.appendChild(q)}});
     var ok='<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="none" stroke="#7fe3a0" stroke-width="1.6"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#7fe3a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',no='<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="none" stroke="#ff9a9a" stroke-width="1.6"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" fill="none" stroke="#ff9a9a" stroke-width="1.8" stroke-linecap="round"/></svg>';
     var pb=$("pbody");pb.innerHTML=pb.innerHTML.replace(/<b>Namal_S<\/b> \(\u0dc4\u0dbb\u0dd2\), "Namal S" \(\u0dc0\u0dd0\u0dbb\u0daf\u0dd2\)/,'<span class="gdbad">'+ok+'<b>Namal_S</b></span><span class="gdbad">'+no+'<b>Namal S</b></span>');
-    var url=location.origin+"/blog/?p="+id;
+    var url=location.origin+(cover?"/blog/"+id+"/":"/blog/?p="+id);
     $("sharex").href="https://x.com/intent/post?text="+encodeURIComponent(title)+"&url="+encodeURIComponent(url);
     $("sharetg").href="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(title);
     $("copylink").onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){b.textContent="Copied ✓"},function(){b.textContent="Copy failed"});setTimeout(function(){b.textContent="Copy link"},1600)};
