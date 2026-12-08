@@ -1,0 +1,46 @@
+<p>අනාගතයේ හදන quantum computers වලට අද පාවිච්චි වෙන ගොඩක් encryption කඩන්න පුළුවන් වෙයි. Midnight කියන්නේ තමන්ගේ architecture එක මුල ඉඳන්ම මේකට සූදානම් විදිහට හදපු එකක් කියලා. Midnight Foundation ලිපියක් මේ ගැන විස්තර කරනවා.</p>
+
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="#9aa6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6L7 10H4z"/><path d="M17.5 9.5a4 4 0 010 5"/><path d="M20 7a7.5 7.5 0 010 10"/></svg>NSA අනතුරු ඇඟවීම</h2>
+<p>දෙසැම්බර් 2 වෙනිදා ඇමරිකාවේ NSA එක, ජාතික ආරක්ෂාවට අදාළ පද්ධති පවත්වාගෙන යන ආයතනවලට කිව්වා post-quantum cryptography එකට මාරු වෙන වේගය වැඩි කරන්න කියලා. ප්‍රධාන කරුණු තුනක් තිබුණා:</p>
+<ul>
+<li><b>අනතුර quantum computers විතරක් නෙවෙයි:</b> AI පාවිච්චි කරලා දැනට තියෙන cryptography වල දුර්වලතා හොයන එකත් අනතුරක්.</li>
+<li><b>"Harvest now, decrypt later":</b> අද encrypt කරපු data එකතු කරගෙන, අනාගතයේ කඩන්න පුළුවන් වුණාම decrypt කරන එක.</li>
+<li><b>Cryptographic agility:</b> live services කඩන්නේ නැතුව algorithms මාරු කරන්න පුළුවන් විදිහට පද්ධති හදන්න ඕන.</li>
+</ul>
+
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="#9aa6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6z"/><path d="M9 11V8a3 3 0 016 0v3"/><path d="M12 14.5v2"/></svg>Cryptography දැන් තියෙන තත්වය</h2>
+<ul>
+<li>Web services සහ blockchains පාවිච්චි කරන <b>elliptic-curve</b> public-key cryptography, අනාගත quantum computers වලට අවදානම්.</li>
+<li>NIST ආයතනය 2024 අගෝස්තුවේ ප්‍රථම post-quantum standards නිම කළා.</li>
+<li>මාරු වීමේ කාල සීමා දාලා තියෙනවා: 2030න් පස්සේ deprecate කරනවා, 2035න් පස්සේ ඒවා පාවිච්චි කරන්න දෙන්නේ නැහැ.</li>
+<li>Hash functions සහ ශක්තිමත් symmetric ciphers වලට මේකෙන් බලපෑමක් වෙන්නේ නැතිය කියලා බලාපොරොත්තු වෙනවා.</li>
+</ul>
+
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="#9aa6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>Midnight එකේ දැනට තියෙන design එක</h2>
+<ul>
+<li><b>Shielded ledger:</b> asset ownership, coin commitments සහ spending authorization සඳහා hash-based structures පාවිච්චි කරනවා. ඒ නිසා මේ කොටස quantum attacks වලට හොඳට ඔරොත්තු දෙන බව Midnight කියනවා.</li>
+<li><b>Nightstream:</b> Linux Foundation Decentralized Trust යටතේ තියෙන post-quantum proof-system project එකක්. Midnight එහි සහභාගී වෙනවා.</li>
+<li><b>Versioned signatures සහ proof systems:</b> network history එක reset නොකර අලුත් algorithms එකතු කරන්න පුළුවන් වෙනවා.</li>
+</ul>
+
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="#9aa6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0113-5l2 2"/><path d="M19.5 4v5h-5"/><path d="M19.5 12a7.5 7.5 0 01-13 5l-2-2"/><path d="M4.5 20v-5h5"/></svg>දැන් කරගෙන යන වැඩ</h2>
+<ul>
+<li><b>MPS-0050:</b> shielded note encryption එකට post-quantum confidentiality. මේක ඉතාම හදිසි එක විදිහට සලකනවා.</li>
+<li><b>MPS-0051:</b> unshielded spending සඳහා post-quantum authorization.</li>
+<li>Signatures, consensus keys සහ migration ගැන තවත් proposals review සඳහා විවෘතව තියෙනවා.</li>
+<li>Nightstream තවමත් research software එකක්, production සඳහා සූදානම් නැහැ.</li>
+<li>Ledger, node, wallets සහ Compact language පුරා තියෙන cryptographic dependencies ටික Midnight review කරනවා.</li>
+</ul>
+
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="#9aa6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>ප්‍රායෝගික උපදෙස්</h2>
+<ul>
+<li><b>Developers:</b> Compact වල elliptic-curve signature checks circuit එක ඇතුළේ කරනවාට වඩා hash-based patterns වලට මුල් තැන දෙන්න. Contracts upgrade කරන්න පුළුවන් වෙන්න maintenance authority එකක් එක්ක deploy කරන්න.</li>
+<li><b>Asset holders:</b> unshielded addresses නැවත නැවත පාවිච්චි කරන්න එපා. වියදම් නොකරපු address එකකින් පේන්නේ key එකේ hash එක විතරයි.</li>
+<li><b>Community:</b> public proposals කියවලා comment කරන්න පුළුවන්.</li>
+</ul>
+
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="#9aa6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="#9aa6ff"/></svg>නිගමනය</h2>
+<p>Post-quantum වෙත මාරු වීම කල් දාන්න බැහැ කියලා ලිපිය කියනවා. Midnight කියන්නේ තමන්ගේ foundations මේ මාරුවට ගැළපෙනවා, මේ සැලසුම NSA නිවේදනයට කලින්ම තිබුණා, වැඩ දැන් ගෙනියනවා, ඉදිරියටත් update දෙනවා කියලා.</p>
+
+<p>📖 සම්පූර්ණ ලිපිය (English): <a href="https://midnight.network/blog/the-post-quantum-clock-and-midnights-path">The Post-Quantum Clock and Midnight's Path</a> (Benjamin Beckmann, Midnight Foundation, 2026 දෙසැම්බර් 4)</p>
+<p><i>Source: Midnight Foundation. Midnight Sri Lanka community එකේ සිංහල සාරාංශයක්. අපි community-run Nightforce Ambassadors, නිල Midnight Foundation කණ්ඩායමක් නෙවෙයි.</i></p>

@@ -1,5 +1,13 @@
 [
   {
+    "slug": "post-quantum-clock",
+    "title": "The Post-Quantum Clock: Midnight ක්වොන්ටම් යුගයට සූදානම් වන හැටි",
+    "date": "2026-12-07T23:00:00+05:30",
+    "cover": "/blog/posts/img/post-quantum-clock-v1.jpg",
+    "summary": "අනාගත quantum computers වලට අද encryption කඩන්න පුළුවන් වෙයි. NSA දෙසැම්බර් 2 දුන්න අනතුරු ඇඟවීම, Midnight එකේ hash-based design එක, දැන් කරගෙන යන වැඩ සහ developers ලට උපදෙස් සරලව.",
+    "tag": "New"
+  },
+  {
     "slug": "quiz-series-guide",
     "title": "How to join the Midnight Sri Lanka Quiz Series: full step-by-step guide",
     "date": "2026-12-04T12:00:00+05:30",
