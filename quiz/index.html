@@ -121,6 +121,36 @@
 .pnote{font-size:.82rem;color:var(--mute);margin:2px 0 6px!important}.pmsg{font-size:.85rem;min-height:1.3em;margin:0 0 12px!important;color:#9b9bff}
 .mdl .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 main .mdl .btn{margin:0}
+
+/* ---- language: English / Sinhala / both ---- */
+.lang-en .ls,.lang-si .le{display:none}
+.lang-en .nol .ls{display:none}.lang-si .nol .le{display:inline!important}
+.ls{display:block}
+.lang-both .ls{margin-top:4px;color:#c9c9ff;font-size:.82em;line-height:1.5}
+.lang-both .q .ls{font-size:.72em;margin-top:8px}
+.lang-si .ls{margin:0;color:inherit;font-size:1em;line-height:1.5}
+.lsw{display:inline-flex;margin-left:auto;border:1px solid var(--line2);border-radius:999px;padding:3px;gap:2px}
+.lsw button{background:transparent;border:0;color:var(--mute);font:inherit;font-size:.78rem;padding:5px 11px;border-radius:999px;cursor:pointer}
+.lsw button[aria-pressed=true]{background:var(--acc);color:#fff}
+.lsw button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#play .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mdl .box.lgbox{max-width:660px}
+.mdl .lgbox p{margin:0 0 16px}
+.lg2{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;align-items:start;margin-bottom:18px}
+.lgl{display:grid;gap:10px}
+.lgo{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border:1px solid var(--line2);border-radius:10px;padding:14px;color:#fff;font:inherit;font-size:.98rem;cursor:pointer}
+.lgo:hover{border-color:#fff}
+.lgo .rd{flex:none;position:relative;width:22px;height:22px;border-radius:50%;border:2px solid #7d7da8}
+.lgo.sel{border:2px solid var(--acc);background:rgba(0,0,255,.16);padding:13px;font-weight:600}
+.lgo.sel .rd{border-color:var(--acc);background:var(--acc)}
+.lgo.sel .rd:after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.lgo:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lgr .el{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.lgx{border:1px dashed var(--acc);border-radius:10px;padding:12px;min-height:170px}
+.lgx .xq{font-weight:600;line-height:1.4}
+.lgx .xo{margin-top:8px;padding:8px 10px;border:1px solid var(--line2);border-radius:6px;font-size:.9rem}
+.lgx.lang-both .xq .ls{font-weight:400}
+@media(max-width:560px){.lg2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.qbody{transition:none}}
 .opt{background:transparent;border:1px solid var(--line2);border-radius:6px;padding:15px 18px;color:#fff;font:inherit;font-weight:400;text-align:left;cursor:pointer}
 .opt:hover:not(:disabled){border-color:#fff}
@@ -516,7 +546,7 @@ body.cs #soon{padding-top:76px!important}
 </section>
 <section id="play" class="hide card panel">
   <button class="back" id="quit">← Back to topics</button>
-  <div class="mono top"><span id="prog"></span></div>
+  <div class="mono top"><span id="prog"></span><span class="lsw" id="lsw" role="group" aria-label="Language"><button type="button" data-m="both">English + සිංහල</button><button type="button" data-m="en">English</button><button type="button" data-m="si">සිංහල</button></span></div>
   <div class="clock" id="clock" aria-hidden="true"></div>
   <div class="bar" id="bar"><i id="fill"></i></div>
   <div class="qbody">
@@ -526,6 +556,25 @@ body.cs #soon{padding-top:76px!important}
   <button class="btn inv" id="next">Next question</button>
   </div>
 </section>
+<div class="mdl" id="lgm" role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="box lgbox">
+  <h3 id="lgT">Choose your language / භාෂාව තෝරන්න</h3>
+  <p>Tap an option on the left. The example on the right shows how your questions will look. You can change it at any time during the quiz.</p>
+  <div class="lg2">
+    <div class="lgl" role="radiogroup" aria-label="Language">
+      <button type="button" class="lgo" role="radio" data-m="both"><i class="rd"></i><span>English + සිංහල</span></button>
+      <button type="button" class="lgo" role="radio" data-m="en"><i class="rd"></i><span>English</span></button>
+      <button type="button" class="lgo" role="radio" data-m="si"><i class="rd"></i><span>සිංහල</span></button>
+    </div>
+    <div class="lgr"><div class="el">Example question</div>
+      <div class="lgx" id="lgx" aria-live="polite">
+        <div class="xq"><span class="le">Which technology protects sensitive data on Midnight?</span><span class="ls">Midnight හි සංවේදී දත්ත ආරක්ෂා කරන්නේ කුමන තාක්ෂණයෙන්ද?</span></div>
+        <div class="xo"><span class="le">Zero-knowledge proofs</span><span class="ls">Zero-knowledge proofs</span></div>
+        <div class="xo"><span class="le">Proof of work alone</span><span class="ls">Proof of work පමණක්</span></div>
+      </div></div>
+  </div>
+  <div class="acts"><button type="button" class="btn alt" id="lgC">Cancel</button><button type="button" class="btn" id="lgS">Start quiz · ආරම්භ කරන්න</button></div>
+  <p class="mute" style="margin:14px 0 0;font-size:.82rem">The timer and points are the same in every language.</p>
+</div></div>
 <div class="mdl" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmT"><div class="box pbox">
   <div class="phead"><span class="pav" id="pmAv"></span><div><h3 id="pmT"></h3><small id="pmMail"></small></div></div>
   <div class="pbody">
@@ -1136,7 +1185,25 @@ function renderTasks(){
 }
 
 /* ---- quiz: questions, answers and scoring all live on the server ---- */
-async function start(c){
+var LANG="both";try{var _l=localStorage.getItem("msl_lang");if(_l==="en"||_l==="si"||_l==="both")LANG=_l}catch(e){}
+var LGC=null;
+function applyLang(){["play","lgx"].forEach(function(i){var e=$(i);if(!e)return;e.classList.remove("lang-both","lang-en","lang-si");e.classList.add("lang-"+LANG)});
+  var b=$("lsw").children;for(var j=0;j<b.length;j++)b[j].setAttribute("aria-pressed",b[j].dataset.m===LANG?"true":"false");
+  var o=$("lgm").querySelectorAll(".lgo");for(var k=0;k<o.length;k++){var on=o[k].dataset.m===LANG;o[k].classList.toggle("sel",on);o[k].setAttribute("aria-checked",on?"true":"false")}}
+function setLang(m){LANG=m;try{localStorage.setItem("msl_lang",m)}catch(e){}applyLang()}
+function openLang(c){LGC=c;applyLang();$("lgm").classList.add("on");var s=$("lgm").querySelector(".lgo.sel");if(s)s.focus()}
+$("lsw").onclick=function(e){var m=e.target&&e.target.dataset&&e.target.dataset.m;if(m)setLang(m)};
+$("lgm").querySelector(".lgl").onclick=function(e){var b=e.target.closest?e.target.closest(".lgo"):null;if(b)setLang(b.dataset.m)};
+$("lgC").onclick=function(){$("lgm").classList.remove("on");LGC=null};
+applyLang();
+$("lgS").onclick=function(){var c=LGC;$("lgm").classList.remove("on");LGC=null;if(c)begin(c)};
+function start(c){
+  if(!USER||c.soon||PLAYED[c.id]||S.busy)return;
+  if(V2&&!READY){focusReq("Finish the steps above to unlock the quiz.");return}
+  if(QSET==="midnight"){openLang(c);return}
+  begin(c)
+}
+async function begin(c){
   if(!USER||c.soon||PLAYED[c.id]||S.busy)return;
   if(V2&&!READY){focusReq("Finish the steps above to unlock the quiz.");return}
   S.busy=true;say("lbmsg","");
@@ -1146,7 +1213,13 @@ async function start(c){
     var em=r.error.message||"";say("lbmsg",r.error.code==="23505"?"You have already played this topic.":/quiz closed/.test(em)?"The quiz is closed right now. Check back soon!":/not active/.test(em)?"This quiz changed. Refresh the page to see the new topics.":/banned/.test(em)?"Your account can\u2019t play the quiz.":/need discord/.test(em)?"Connect Discord and join the Midnight server first.":/need telegram/.test(em)?"Join Midnight Sri Lanka on Telegram and connect it first.":"Could not start the quiz. Try again.");if(/need (discord|telegram)/.test(em)){READY=false;renderCards();focusReq("")}if(/quiz closed/.test(em)){QUIZ_OPEN=false;renderCards()}
     loadPlayed();return
   }
-  S.cat=c;S.attempt=r.data;S.answered=!!PROG[c.id];$("play").classList.add("loading");say("q","");$("opts").innerHTML="";say("fb","");say("prog","");$("clock").textContent="";show("play");nextQ()
+  applyLang();S.cat=c;S.attempt=r.data;S.answered=!!PROG[c.id];$("play").classList.add("loading");say("q","");$("opts").innerHTML="";say("fb","");say("prog","");$("clock").textContent="";show("play");nextQ()
+}
+function lspan(c,t){var e=document.createElement("span");e.className=c;e.textContent=t;return e}
+function buildQ(q){
+  var qe=$("q");qe.textContent="";qe.classList.toggle("nol",!q.q_si);qe.appendChild(lspan("le",q.q));if(q.q_si)qe.appendChild(lspan("ls",q.q_si));
+  var o=$("opts");o.innerHTML="";
+  q.options.forEach(function(t,k){var b=document.createElement("button");b.className="opt";var si=q.options_si&&q.options_si[k];if(!si||!q.q_si)b.classList.add("nol");b.appendChild(lspan("le",t));if(si&&q.q_si)b.appendChild(lspan("ls",si));b.onclick=function(){pick(k)};o.appendChild(b)})
 }
 async function nextQ(){
   S.locked=true;clearInterval(S.timer);
@@ -1159,9 +1232,7 @@ async function nextQ(){
   if(r.error){say("q","Could not load the next question. Go back to the topics and try again.");$("opts").innerHTML="";pl.classList.remove("loading");return}
   var q=r.data;S.total=q.total;S.i=q.index;S.t=SECS;$("bar").style.opacity="";
   say("prog",S.cat.name+" \u00b7 Question "+(q.index+1)+" of "+q.total);
-  say("q",q.q);say("fb","");
-  var o=$("opts");o.innerHTML="";
-  q.options.forEach(function(t,k){var b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=function(){pick(k)};o.appendChild(b)});
+  say("fb","");buildQ(q);
   tick();
   requestAnimationFrame(function(){pl.classList.remove("loading");S.locked=false;
     S.timer=setInterval(function(){S.t=Math.max(0,S.t-0.1);tick();if(S.t<=0){if(S.i===0&&!S.answered)missed();else pick(-1)}},100)})
