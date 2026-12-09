@@ -169,6 +169,17 @@ main .mdl .btn{margin:0}
 #play #next{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:60;margin:0;min-width:min(320px,calc(100vw - 32px));text-align:center;transform:translateX(-50%);box-shadow:0 0 0 6px rgba(0,0,0,.55),0 8px 28px rgba(31,63,209,.55);transition:transform .25s ease,opacity .25s ease}
 #play #next.inv{visibility:hidden;opacity:0;transform:translate(-50%,140%);transition:transform .2s ease,opacity .2s ease,visibility 0s .2s}
 @media (prefers-reduced-motion:reduce){#play #next{transition:none}}
+
+/* ---- question window: dusk line + palm coast ---- */
+#play{position:relative;overflow:hidden}
+#play:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#1f3fd1,#8b45f5 45%,#ff4d8d 75%,#ff9d4d);pointer-events:none}
+#play .clock:not(.low){background:linear-gradient(180deg,#fff 40%,#ffb38a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#play .bar:not(.low) i{background:linear-gradient(90deg,#1f3fd1,#8b45f5 50%,#ff4d8d 80%,#ff9d4d)}
+#play .opt.sel{box-shadow:inset 3px 0 0 #ff4d8d,inset 0 0 0 1px var(--acc)}
+#play .pdeco{position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;z-index:0}
+#play .pdeco svg{display:block;width:100%;height:100%}
+#play>*:not(.pdeco){position:relative;z-index:1}
+#play #next{position:fixed}
 @media (prefers-reduced-motion:reduce){.qbody{transition:none}}
 .opt{background:transparent;border:1px solid var(--line2);border-radius:6px;padding:15px 18px;color:#fff;font:inherit;font-weight:400;text-align:left;cursor:pointer}
 .opt:hover:not(:disabled){border-color:#fff}
@@ -582,6 +593,13 @@ body.cs #soon{padding-top:76px!important}
   <p class="mute" id="fb" aria-live="polite" style="margin-top:14px;min-height:1.5em"></p>
   <button class="btn inv" id="next">Next question</button>
   </div>
+  <div class="pdeco" aria-hidden="true"><svg viewBox="0 0 660 90" preserveAspectRatio="xMidYMax slice">
+    <defs><radialGradient id="pdG" cx=".5" cy="1" r=".7"><stop offset="0" stop-color="#ff4d8d" stop-opacity=".14"/><stop offset="1" stop-color="#ff4d8d" stop-opacity="0"/></radialGradient>
+    <g id="pdP"><path d="M0 0 C4 -50 2 -105 -5 -150" stroke="#221838" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#221838"><path d="M-5 -150 C-35 -160 -68 -145 -82 -122 C-55 -140 -30 -143 -5 -150Z"/><path d="M-5 -150 C-22 -178 -55 -182 -82 -166 C-55 -170 -28 -166 -5 -150Z"/><path d="M-5 -150 C16 -180 50 -182 76 -163 C50 -167 22 -164 -5 -150Z"/><path d="M-5 -150 C28 -158 60 -145 82 -120 C55 -136 28 -140 -5 -150Z"/></g></g>
+    <linearGradient id="pdL" x1="0" x2="1"><stop offset="0" stop-color="#1f3fd1" stop-opacity="0"/><stop offset=".3" stop-color="#8b45f5"/><stop offset=".6" stop-color="#ff4d8d"/><stop offset=".85" stop-color="#ff9d4d"/><stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/></linearGradient></defs>
+    <rect width="660" height="90" fill="url(#pdG)"/>
+    <use href="#pdP" transform="translate(30 88) scale(.36)"/><use href="#pdP" transform="translate(110 88) scale(.24)"/><use href="#pdP" transform="translate(270 88) scale(.2)"/><use href="#pdP" transform="translate(420 88) scale(-.24 .24)"/><use href="#pdP" transform="translate(560 88) scale(-.28 .28)"/><use href="#pdP" transform="translate(635 88) scale(-.38 .38)"/>
+    <rect y="87" width="660" height="3" fill="url(#pdL)"/></svg></div>
 </section>
 <div class="mdl" id="lgm" role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="box lgbox">
   <h3 id="lgT">Choose your language / භාෂාව තෝරන්න</h3>
