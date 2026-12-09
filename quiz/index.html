@@ -210,6 +210,8 @@ body:has(.mdl.on) main{z-index:20}
 /* ---- consistency pass ---- */
 .qrow .qb{border-radius:10px}
 .qrow .qb:hover:not(:disabled){box-shadow:0 4px 16px rgba(110,70,240,.35)}
+.qrow .qb:not(:disabled){border:0;background:linear-gradient(90deg,#1f3fd1,#1f3fd1 35%,#5b45f5 78%,#a84aae);box-shadow:0 6px 20px rgba(31,63,209,.35)}
+.qrow .qb:not(:disabled):hover{background:linear-gradient(90deg,#1f3fd1,#1f3fd1 35%,#5b45f5 78%,#a84aae);filter:brightness(1.12);box-shadow:0 6px 22px rgba(91,69,245,.45)}
 .qrow .qb:disabled:not(.lk){background:transparent;border:1px solid rgba(255,255,255,.16);color:#9aa0b4;font-weight:400}
 .two>.col .mypts>div:first-child b{background:linear-gradient(180deg,#fff 40%,#ffb38a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .two>.col .mypts>div:nth-child(2) b{color:#8f8fb3}
