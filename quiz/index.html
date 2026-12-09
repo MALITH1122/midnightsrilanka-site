@@ -486,7 +486,7 @@ body.cs #soon{padding-top:76px!important}
   <div class="two">
     <div class="col">
       <h2 class="sec2">Quiz tasks</h2>
-      <p class="mute">Answer 10 questions per topic. Faster answers earn more.</p>
+      <p class="mute">Answer <span id="qpt">10</span> questions per topic. Faster answers earn more.</p>
   <p class="qclosed hide" id="qclosed">🔒 The quiz is closed right now. Check back soon!</p>
       <div class="mypts"><div><b id="qEarn">0</b><span>Points earned</span></div><div><b id="qLeft">0</b><span>Still up for grabs</span></div></div>
       <div class="prog"><i id="qProg"></i></div>
@@ -543,8 +543,8 @@ body.cs #soon{padding-top:76px!important}
   <h3 id="ptsT">How points work</h3>
   <div class="pcols"><table class="ptab"><tbody>
   <tr class="h"><td colspan="2">Quiz answers</td></tr>
-  <tr><td>Correct within 10 seconds</td><td>15</td></tr><tr><td>Correct within 10 to 15 seconds</td><td>13</td></tr><tr><td>Correct within 15 to 20 seconds</td><td>11</td></tr><tr><td>Correct within 20 to 30 seconds</td><td>10</td></tr><tr><td>Wrong answer or time out</td><td>0</td></tr><tr><td>Bonus for a perfect topic (10 of 10)</td><td>10</td></tr>
-  <tr class="mx"><td>Maximum: 160 per topic × 6 topics</td><td>960</td></tr>
+  <tr><td>Correct within 10 seconds</td><td>15</td></tr><tr><td>Correct within 10 to 15 seconds</td><td>13</td></tr><tr><td>Correct within 15 to 20 seconds</td><td>11</td></tr><tr><td>Correct within 20 to 30 seconds</td><td>10</td></tr><tr><td>Wrong answer or time out</td><td>0</td></tr><tr><td>Bonus for a perfect topic (<span id="pbn">10</span> of <span id="pbn2">10</span>)</td><td>10</td></tr>
+  <tr class="mx"><td>Maximum: <span id="mxT">160</span> per topic × 6 topics</td><td id="mxA">960</td></tr>
   <tr class="h"><td colspan="2">Join and connect</td></tr>
   <tr><td>Discord (required)</td><td>30</td></tr><tr><td>Midnight Sri Lanka Telegram (required)</td><td>30</td></tr><tr><td>X (Twitter)</td><td>10</td></tr>
   <tr class="mx"><td>Maximum</td><td>70</td></tr>
@@ -618,7 +618,7 @@ crypto:{title:"Warm-up Quiz",lead:"Test your crypto knowledge: Bitcoin, wallets,
 midnight:{title:"Midnight quiz",lead:"Test what you know about Midnight, privacy and blockchain.",cats:[
 {id:"basics",name:"Midnight Basics",desc:"What Midnight is and how it works",tag:"Newcomers"},
 {id:"nightdust",name:"NIGHT and DUST",desc:"The two-part token model",tag:"Holders"},
-{id:"compact",name:"Compact and Building",desc:"Developing private apps",tag:"Developers"},
+{id:"compact",name:"Community, Privacy and Use Cases",desc:"Everyday privacy and real-world uses",tag:"Everyone"},
 {id:"privacy",name:"Privacy and ZK",desc:"Proving without revealing",tag:"Everyone"},
 {id:"crypto",name:"Crypto",desc:"Wallets, keys and habits",tag:"Newcomers"},
 {id:"chain",name:"Blockchain",desc:"How chains and contracts work",tag:"Newcomers"}
@@ -637,7 +637,10 @@ function buildRows(){$("grid").textContent="";CATS.forEach(function(c){
   r.querySelector("span").textContent=c.name;r.querySelector("em").textContent=c.desc;
   c.row=r;c.btn=r.querySelector("button");if(c.soon){r.classList.add('soon');r.setAttribute('aria-disabled','true')}c.btn.setAttribute("aria-label","Play "+c.name);c.btn.onclick=function(){start(c)};$("grid").appendChild(r)
 })}
-function applySet(name){if(!SETS[name])name="crypto";var changed=name!==QSET||!$("grid").children.length;QSET=name;CATS=SETS[name].cats;
+function qlen(){return QSET==="midnight"?5:10}
+function maxq(){return V2?qlen()*15+10:250}
+function syncLen(){LEN=qlen();MAXQ=maxq();["n","qpt","pbn","pbn2"].forEach(function(i){var e=$(i);if(e)e.textContent=LEN});var a=$("mxT"),b=$("mxA");if(a)a.textContent=MAXQ;if(b)b.textContent=MAXQ*6;S.total=LEN}
+function applySet(name){if(!SETS[name])name="crypto";var changed=name!==QSET||!$("grid").children.length;QSET=name;CATS=SETS[name].cats;syncLen();
   $("qTitle").textContent=SETS[name].title;var wn=$("wnote");if(wn)wn.classList.toggle("hide",name!=="crypto");$("qLead").textContent=SETS[name].lead;if(changed){buildRows();if(typeof renderCards==="function"&&USER)renderCards()}}
 buildRows();
 var SB_URL="https://pesyetsbbjmprpwpdvze.supabase.co",SB_KEY="sb_publishable_aMZJN7rKW2or4of-FdoV_g_hu8Zi3hK";
@@ -954,7 +957,7 @@ sb.auth.onAuthStateChange(function(ev,session){
 function setUpto(el,got,tot){el.textContent="";var r=document.createElement("span");r.className="r";r.style.setProperty("--p",(tot?Math.round(got/tot*100):0)+"%");
   var t=document.createElement("span");var b=document.createElement("b");b.textContent=got;t.appendChild(b);t.appendChild(document.createTextNode(" / "+tot+" pts"));
   el.appendChild(r);el.appendChild(t);el.classList.toggle("full",tot>0&&got>=tot)}
-function setV2(on){if(on===V2)return;V2=on;MAXQ=V2?160:250;READY=!V2;$("req").classList.toggle("hide",!V2);$("inv").classList.toggle("hide",!V2);$("pinfo").parentNode.classList.toggle("hide",!V2);
+function setV2(on){if(on===V2)return;V2=on;syncLen();READY=!V2;$("req").classList.toggle("hide",!V2);$("inv").classList.toggle("hide",!V2);$("pinfo").parentNode.classList.toggle("hide",!V2);
   if(V2&&USER&&NAME){loadRefs();if(CONTACTS)onContacts(CONTACTS);communityCheck(true)}else if(CONTACTS)renderConnect(CONTACTS);renderCards()}
 function focusReq(m){var q=$("req");say("reqMsg",m||"");q.classList.remove("flash");void q.offsetWidth;q.classList.add("flash");q.scrollIntoView({behavior:"smooth",block:"center"})}
 var RN={alpha:"Alpha",bravo:"Bravo",charlie:"Charlie",leader:"Leader"};
