@@ -163,6 +163,12 @@ main .mdl .btn{margin:0}
 .scard:after{content:"";position:absolute;right:-50px;bottom:-70px;width:220px;height:150px;border-radius:50%;background:radial-gradient(rgba(255,106,77,.32),rgba(255,106,77,0) 70%);pointer-events:none}
 .scard>*{position:relative;z-index:1}
 @media (max-width:900px){.wbar .scard{margin-top:4px}}
+
+/* ---- Next question button stays at the bottom of the screen ---- */
+#play{padding-bottom:96px}
+#play #next{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:60;margin:0;min-width:min(320px,calc(100vw - 32px));text-align:center;transform:translateX(-50%);box-shadow:0 0 0 6px rgba(0,0,0,.55),0 8px 28px rgba(31,63,209,.55);transition:transform .25s ease,opacity .25s ease}
+#play #next.inv{visibility:hidden;opacity:0;transform:translate(-50%,140%);transition:transform .2s ease,opacity .2s ease,visibility 0s .2s}
+@media (prefers-reduced-motion:reduce){#play #next{transition:none}}
 @media (prefers-reduced-motion:reduce){.qbody{transition:none}}
 .opt{background:transparent;border:1px solid var(--line2);border-radius:6px;padding:15px 18px;color:#fff;font:inherit;font-weight:400;text-align:left;cursor:pointer}
 .opt:hover:not(:disabled){border-color:#fff}
