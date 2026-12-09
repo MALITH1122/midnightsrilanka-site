@@ -151,6 +151,18 @@ main .mdl .btn{margin:0}
 .lgx .xo{margin-top:8px;padding:8px 10px;border:1px solid var(--line2);border-radius:6px;font-size:.9rem}
 .lgx.lang-both .xq .ls{font-weight:400}
 @media(max-width:560px){.lg2{grid-template-columns:1fr}}
+
+/* ---- 3A dusk line: thin sunset accents (quiz home only) ---- */
+.wbar,.scard{position:relative;overflow:hidden}
+.wbar:before,.scard:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#1f3fd1,#8b45f5 45%,#ff4d8d 75%,#ff9d4d);pointer-events:none}
+.scard .sbig b{background:linear-gradient(180deg,#fff 40%,#ffb38a)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.qb:hover:not(:disabled){box-shadow:0 4px 16px rgba(255,77,141,.28)}
+#home{position:relative}
+.dusk{position:relative;height:190px;margin-top:30px;overflow:hidden;pointer-events:none}
+.dusk svg{position:absolute;inset:0;width:100%;height:100%}
+.scard:after{content:"";position:absolute;right:-50px;bottom:-70px;width:220px;height:150px;border-radius:50%;background:radial-gradient(rgba(255,106,77,.32),rgba(255,106,77,0) 70%);pointer-events:none}
+.scard>*{position:relative;z-index:1}
+@media (max-width:900px){.wbar .scard{margin-top:4px}}
 @media (prefers-reduced-motion:reduce){.qbody{transition:none}}
 .opt{background:transparent;border:1px solid var(--line2);border-radius:6px;padding:15px 18px;color:#fff;font:inherit;font-weight:400;text-align:left;cursor:pointer}
 .opt:hover:not(:disabled){border-color:#fff}
@@ -543,6 +555,15 @@ body.cs #soon{padding-top:76px!important}
     <table class="lbt"><thead><tr><th>#</th><th>Name</th><th class="lo">Quiz</th><th class="lo">Community</th><th>Total points</th></tr></thead><tbody id="lblist"></tbody></table>
   </div>
   </div>
+  <div class="dusk" aria-hidden="true"><svg viewBox="0 0 1000 190" preserveAspectRatio="xMidYMax slice">
+    <defs><radialGradient id="dkG" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#ff4d8d" stop-opacity=".16"/><stop offset=".5" stop-color="#8b45f5" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="dkL" x1="0" x2="1"><stop offset="0" stop-color="#1f3fd1" stop-opacity="0"/><stop offset=".3" stop-color="#8b45f5"/><stop offset=".6" stop-color="#ff4d8d"/><stop offset=".85" stop-color="#ff9d4d"/><stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/></linearGradient>
+    <g id="dkP"><path d="M0 0 C4 -50 2 -105 -5 -150" stroke="#120c22" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#120c22"><path d="M-5 -150 C-35 -160 -68 -145 -82 -122 C-55 -140 -30 -143 -5 -150Z"/><path d="M-5 -150 C-22 -178 -55 -182 -82 -166 C-55 -170 -28 -166 -5 -150Z"/><path d="M-5 -150 C16 -180 50 -182 76 -163 C50 -167 22 -164 -5 -150Z"/><path d="M-5 -150 C28 -158 60 -145 82 -120 C55 -136 28 -140 -5 -150Z"/></g></g></defs>
+    <rect width="1000" height="190" fill="url(#dkG)"/>
+    <path d="M0 180 Q250 170 500 176 T1000 172 V190 H0Z" fill="#0d0919"/>
+    <use href="#dkP" transform="translate(35 180) scale(.42)"/><use href="#dkP" transform="translate(140 178) scale(.3)"/><use href="#dkP" transform="translate(275 180) scale(.36)"/><use href="#dkP" transform="translate(430 178) scale(.26)"/><use href="#dkP" transform="translate(585 178) scale(-.3 .3)"/><use href="#dkP" transform="translate(740 180) scale(-.38 .38)"/><use href="#dkP" transform="translate(880 178) scale(-.32 .32)"/><use href="#dkP" transform="translate(970 180) scale(-.44 .44)"/>
+    <rect y="187" width="1000" height="3" fill="url(#dkL)"/>
+  </svg></div>
 </section>
 <section id="play" class="hide card panel">
   <button class="back" id="quit">← Back to topics</button>
