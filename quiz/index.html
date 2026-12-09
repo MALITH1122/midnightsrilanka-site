@@ -166,7 +166,9 @@ main .mdl .btn{margin:0}
 
 /* ---- Next question button stays at the bottom of the screen ---- */
 #play{padding-bottom:96px}
-#play #next{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:60;margin:0;min-width:min(320px,calc(100vw - 32px));text-align:center;transform:translateX(-50%);box-shadow:0 0 0 6px rgba(0,0,0,.55),0 8px 28px rgba(31,63,209,.55);transition:transform .25s ease,opacity .25s ease}
+#play #next{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:60;margin:0;min-width:min(320px,calc(100vw - 32px));text-align:center;transform:translateX(-50%);border:0;border-radius:10px;background:linear-gradient(90deg,#1f3fd1,#8b45f5 55%,#ff4d8d);box-shadow:0 8px 28px rgba(255,77,141,.35);transition:transform .25s ease,opacity .25s ease}
+#play #next:hover{filter:brightness(1.1);background:linear-gradient(90deg,#1f3fd1,#8b45f5 55%,#ff4d8d)}
+#play #next:after{content:"\2192";display:inline-block;margin-left:8px;transition:transform .2s}#play #next:hover:after{transform:translateX(3px)}
 #play #next.inv{visibility:hidden;opacity:0;transform:translate(-50%,140%);transition:transform .2s ease,opacity .2s ease,visibility 0s .2s}
 @media (prefers-reduced-motion:reduce){#play #next{transition:none}}
 
@@ -180,6 +182,20 @@ main .mdl .btn{margin:0}
 #play .pdeco svg{display:block;width:100%;height:100%}
 #play>*:not(.pdeco){position:relative;z-index:1}
 #play #next{position:fixed}
+
+/* ---- language chooser: dusk line + palm coast ---- */
+#lgm .lgbox{position:relative;overflow:hidden;padding-bottom:84px}
+#lgm .lgbox:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#1f3fd1,#8b45f5 45%,#ff4d8d 75%,#ff9d4d);pointer-events:none}
+#lgm .lgbox>*:not(.pdeco){position:relative;z-index:1}
+#lgm .pdeco{position:absolute;left:0;right:0;bottom:0;height:80px;pointer-events:none;z-index:0}#lgm .pdeco svg{display:block;width:100%;height:100%}
+#lgm .lgo.sel{box-shadow:inset 3px 0 0 #ff4d8d}
+#lgm .lgx{border-color:transparent;background:linear-gradient(#141414,#141414) padding-box,linear-gradient(135deg,#1f3fd1,#8b45f5 50%,#ff4d8d) border-box;border:1px solid transparent}
+#lgm #lgS{border:0;border-radius:10px;background:linear-gradient(90deg,#1f3fd1,#8b45f5 55%,#ff4d8d);box-shadow:0 8px 28px rgba(255,77,141,.3)}
+#lgm #lgS:hover{filter:brightness(1.1)}
+#lgm #lgC{border-radius:10px}
+#lgm{z-index:100000;overflow-y:auto}
+body:has(.mdl.on) main{z-index:20}
+@media (max-width:560px),(max-height:760px){#lgm{place-items:start center;padding:12px}#lgm .lgbox{margin:auto 0}}
 @media (prefers-reduced-motion:reduce){.qbody{transition:none}}
 .opt{background:transparent;border:1px solid var(--line2);border-radius:6px;padding:15px 18px;color:#fff;font:inherit;font-weight:400;text-align:left;cursor:pointer}
 .opt:hover:not(:disabled){border-color:#fff}
@@ -619,6 +635,7 @@ body.cs #soon{padding-top:76px!important}
   </div>
   <div class="acts"><button type="button" class="btn alt" id="lgC">Cancel</button><button type="button" class="btn" id="lgS">Start quiz · ආරම්භ කරන්න</button></div>
   <p class="mute" style="margin:14px 0 0;font-size:.82rem">The timer and points are the same in every language.</p>
+  <div class="pdeco" aria-hidden="true"><svg viewBox="0 0 660 80" preserveAspectRatio="xMidYMax slice"><use href="#pdP" transform="translate(30 78) scale(.32)"/><use href="#pdP" transform="translate(110 78) scale(.22)"/><use href="#pdP" transform="translate(560 78) scale(-.26 .26)"/><use href="#pdP" transform="translate(635 78) scale(-.34 .34)"/><rect width="660" height="80" fill="url(#pdG)"/><rect y="77" width="660" height="3" fill="url(#pdL)"/></svg></div>
 </div></div>
 <div class="mdl" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmT"><div class="box pbox">
   <div class="phead"><span class="pav" id="pmAv"></span><div><h3 id="pmT"></h3><small id="pmMail"></small></div></div>
