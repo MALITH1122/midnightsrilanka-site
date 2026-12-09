@@ -506,7 +506,9 @@ body.cs #soon{padding-top:76px!important}
 
 /* ---- smooth screen changes ---- */
 @keyframes vIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-#home:not(.hide),#play:not(.hide),#end:not(.hide),#missed:not(.hide){animation:vIn .32s ease both}
+@keyframes vFade{from{opacity:0}to{opacity:1}}
+#home:not(.hide),#end:not(.hide),#missed:not(.hide){animation:vIn .32s ease}
+#play:not(.hide){animation:vFade .3s ease}
 #play{min-height:min(660px,calc(100vh - 140px))}
 #play.loading .qbody{transition:opacity .18s ease,transform .18s ease}
 #lgS[aria-busy=true]{opacity:.85;cursor:progress}
