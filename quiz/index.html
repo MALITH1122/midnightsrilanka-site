@@ -503,6 +503,14 @@ body.cs #soon{padding-top:76px!important}
 .cpb .ic{background:linear-gradient(135deg,#2d50ea,#8b45f5)}
 .cpb .go{border-radius:10px}
 .cpb .bar i{background:linear-gradient(90deg,#2d50ea,#8b45f5)}
+
+/* ---- smooth screen changes ---- */
+@keyframes vIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#home:not(.hide),#play:not(.hide),#end:not(.hide),#missed:not(.hide){animation:vIn .32s ease both}
+#play{min-height:min(660px,calc(100vh - 140px))}
+#play.loading .qbody{transition:opacity .18s ease,transform .18s ease}
+#lgS[aria-busy=true]{opacity:.85;cursor:progress}
+@media (prefers-reduced-motion:reduce){#home,#play,#end,#missed{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1287,7 +1295,10 @@ $("lsw").onclick=function(e){var m=e.target&&e.target.dataset&&e.target.dataset.
 $("lgm").querySelector(".lgl").onclick=function(e){var b=e.target.closest?e.target.closest(".lgo"):null;if(b)setLang(b.dataset.m)};
 $("lgC").onclick=function(){$("lgm").classList.remove("on");LGC=null};
 applyLang();
-$("lgS").onclick=function(){var c=LGC;$("lgm").classList.remove("on");LGC=null;if(c)begin(c)};
+function closeLang(){var b=$("lgS");$("lgm").classList.remove("on");LGC=null;b.removeAttribute("aria-busy");b.disabled=false;b.textContent=b.dataset.t||b.textContent}
+$("lgS").onclick=function(){var c=LGC,b=$("lgS");if(!c||b.disabled)return;b.dataset.t=b.dataset.t||b.textContent;b.disabled=true;b.setAttribute("aria-busy","true");b.textContent="Starting\u2026";
+  Promise.resolve(begin(c)).then(function(){setTimeout(function(){if(curView!=="play"||$("opts").children.length)closeLang()},60)},closeLang);
+  setTimeout(function(){if($("lgm").classList.contains("on"))closeLang()},6000)};
 function start(c){
   if(!USER||c.soon||PLAYED[c.id]||S.busy)return;
   if(V2&&!READY){focusReq("Finish the steps above to unlock the quiz.");return}
@@ -1307,7 +1318,7 @@ async function begin(c){
   applyLang();S.cat=c;S.attempt=r.data;S.answered=!!PROG[c.id];$("play").classList.add("loading");say("q","");$("opts").innerHTML="";say("fb","");say("prog","");$("clock").textContent="";show("play");nextQ()
 }
 function lspan(c,t){var e=document.createElement("span");e.className=c;e.textContent=t;return e}
-function buildQ(q){
+function buildQ(q){if($("lgm").classList.contains("on"))setTimeout(closeLang,0);
   var qe=$("q");qe.textContent="";qe.classList.toggle("nol",!q.q_si);qe.appendChild(lspan("le",q.q));if(q.q_si)qe.appendChild(lspan("ls",q.q_si));
   var o=$("opts");o.innerHTML="";
   q.options.forEach(function(t,k){var b=document.createElement("button");b.className="opt";var si=q.options_si&&q.options_si[k];if(!si||!q.q_si)b.classList.add("nol");b.appendChild(lspan("le",t));if(si&&q.q_si)b.appendChild(lspan("ls",si));b.onclick=function(){pick(k)};o.appendChild(b)})
