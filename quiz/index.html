@@ -585,6 +585,12 @@ body.cs #soon{padding-top:76px!important}
 #play .opt.bad{border-color:#ff5c7a!important;background:rgba(255,92,122,.12)!important;box-shadow:inset 3px 0 0 #ff5c7a!important}
 #fb.pg{color:#7fe0b0}#fb.pb{color:#ff9fb2}
 .invc #invCopy{border-radius:10px!important}
+.qey{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#8f9bff;margin:0 0 8px}
+.qlive{width:8px;height:8px;border-radius:50%;background:#3fd28b;box-shadow:0 0 0 0 rgba(63,210,139,.6);animation:qlv 2s infinite}
+@keyframes qlv{0%{box-shadow:0 0 0 0 rgba(63,210,139,.55)}70%{box-shadow:0 0 0 8px rgba(63,210,139,0)}100%{box-shadow:0 0 0 0 rgba(63,210,139,0)}}
+@media (prefers-reduced-motion:reduce){.qlive{animation:none}}
+.qgr{display:inline-block;font-size:2.4rem!important;line-height:1.1;font-weight:600;background:linear-gradient(90deg,#fff 0%,#c9b8ff 45%,#ff9ec4 75%,#ffc59a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (max-width:560px){.qgr{font-size:1.95rem!important}.qey{font-size:.66rem;letter-spacing:.12em}}
 .wside{flex:none;width:330px;display:flex;flex-direction:column;gap:14px}
 .wside .scard{width:auto}
 .wside .invc{margin:0;padding:16px 18px}
@@ -845,7 +851,7 @@ crypto:{title:"Warm-up Quiz",lead:"Test your crypto knowledge: Bitcoin, wallets,
 {id:"g_safety",soon:1,name:"Staying Safe",desc:"Spot scams and protect your crypto",tag:"Everyone"},
 {id:"g_defi",soon:1,name:"Tokens and DeFi",desc:"NFTs, staking and decentralized apps",tag:"Holders"}
 ]},
-midnight:{title:"Midnight quiz",lead:"Test what you know about Midnight, privacy and blockchain.",cats:[
+midnight:{title:"Midnight Quiz Series",lead:"Test what you know about Midnight, privacy and blockchain.",cats:[
 {id:"basics",name:"Midnight Basics",desc:"What Midnight is and how it works",tag:"Newcomers"},
 {id:"nightdust",name:"NIGHT and DUST",desc:"The two-part token model",tag:"Holders"},
 {id:"compact",name:"Community, Privacy and Use Cases",desc:"Everyday privacy and real-world uses",tag:"Everyone"},
@@ -893,7 +899,7 @@ function qlen(){return QSET==="midnight"?5:10}
 function maxq(){return V2?qlen()*25+10:250}
 function syncLen(){LEN=qlen();MAXQ=maxq();["n","qpt","pbn","pbn2"].forEach(function(i){var e=$(i);if(e)e.textContent=LEN});var a=$("mxT"),b=$("mxA");if(a)a.textContent=MAXQ;if(b)b.textContent=MAXQ*6;S.total=LEN}
 function applySet(name){if(!SETS[name])name="crypto";var changed=name!==QSET||!$("grid").children.length;QSET=name;CATS=SETS[name].cats;syncLen();
-  $("qTitle").textContent=SETS[name].title;var wn=$("wnote");if(wn)wn.classList.toggle("hide",name!=="crypto");$("qLead").textContent=SETS[name].lead;if(changed){buildRows();if(typeof renderCards==="function"&&USER)renderCards()}}
+  var qt=$("qTitle");if(name==="midnight"){qt.innerHTML='<span class="qey"><i class="qlive"></i>Midnight Sri Lanka \u00b7 Season 1</span><span class="qgr">Midnight Quiz Series</span>'}else qt.textContent=SETS[name].title;var wn=$("wnote");if(wn)wn.classList.toggle("hide",name!=="crypto");$("qLead").textContent=SETS[name].lead;if(changed){buildRows();if(typeof renderCards==="function"&&USER)renderCards()}}
 buildRows();
 var SB_URL="https://pesyetsbbjmprpwpdvze.supabase.co",SB_KEY="sb_publishable_aMZJN7rKW2or4of-FdoV_g_hu8Zi3hK";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
