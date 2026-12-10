@@ -93,7 +93,7 @@ function pick(k){if(locked)return;locked=true;clearInterval(tm);
   if(ok){score+=pts;right++}
   var f=$("fb");f.className="fb "+(ok?"g":"b");f.textContent=k<0?"Time is up. 0 points.":ok?"Right! +"+pts+" points":"Sorry, wrong answer!";
   var n=$("next");n.textContent=i+1>=Q.length?"See results":"Next question";n.classList.remove("hide");sz()}
-function end(){$("score").textContent=score+" practice pts";$("detail").textContent=right+" of "+Q.length+" correct. Practice points don’t count. In the real quiz, faster right answers earn 25, 23, 21 or 20 points.";view("end")}
+function end(){$("score").textContent=score+" practice points";$("detail").textContent=right+" of "+Q.length+" correct. Practice points don’t count. In the real quiz, faster right answers earn 25, 23, 21 or 20 points.";view("end")}
 $("go").onclick=start;$("again").onclick=start;$("next").onclick=next;
 lang();view("intro");addEventListener("resize",sz);addEventListener("load",sz);
 })();

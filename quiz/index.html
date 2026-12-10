@@ -1524,14 +1524,14 @@ async function pick(k){
 $("next").onclick=function(){if(S.i+1>=S.total)finish();else nextQ()};
 async function finish(){
   show("end");$("retry").classList.add("hide");
-  if(S.prac){endPrac();S.prac=true;say("etitle","Practice complete");say("escore",S.pscore+" practice pts");
+  if(S.prac){endPrac();S.prac=true;say("etitle","Practice complete");say("escore",S.pscore+" practice points");
     say("edetail",S.pright+" of "+S.total+" correct. Practice points don\u2019t count. When you\u2019re ready, pick a topic and play the real quiz.");
     $("nextq").textContent="Start the real quiz";$("nextq").classList.remove("hide");return}
   $("nextq").textContent="Go to the next quiz";
   say("etitle",S.cat.name+" complete");say("escore","\u2026");say("edetail","");
   var r=await sb.rpc("finish_quiz",{p_attempt:S.attempt});
   if(r.error){say("escore","");say("edetail","Could not finalize your score. Your answers are saved. Check your connection and try again.");$("retry").classList.remove("hide");return}
-  say("escore",r.data.score+" pts");
+  say("escore",r.data.score+" points");
   if(V2)say("edetail",r.data["right"]+" of "+S.total+" correct."+(r.data.perfect?" Includes a "+r.data.perfect+" point bonus for a perfect topic!":"")+" Faster correct answers earn more: 25, 23, 21 or 20 points.");
   else say("edetail",r.data["right"]+" of "+S.total+" correct. Each correct answer earns 10 points plus up to 15 bonus points for speed.");
   loadPlayed();loadLB();loadStats();
