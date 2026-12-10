@@ -584,6 +584,11 @@ body.cs #soon{padding-top:76px!important}
 #play .opt.ok{border-color:#2fbf7f!important;background:rgba(47,191,127,.14)!important;box-shadow:inset 3px 0 0 #2fbf7f!important}
 #play .opt.bad{border-color:#ff5c7a!important;background:rgba(255,92,122,.12)!important;box-shadow:inset 3px 0 0 #ff5c7a!important}
 #fb.pg{color:#7fe0b0}#fb.pb{color:#ff9fb2}
+.wside{flex:none;width:330px;display:flex;flex-direction:column;gap:14px}
+.wside .scard{width:auto}
+.wside .invc{margin:0;padding:16px 18px}
+.wside .invc p{font-size:.86rem;line-height:1.5}
+@media (max-width:900px){.wside{width:auto}}
 </style>
 <script src="/assets/practice-q.js"></script>
 </head>
@@ -667,7 +672,12 @@ body.cs #soon{padding-top:76px!important}
       <div class="cpb hide" id="cpb"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div><b>Complete your profile</b><span class="ct" id="cpbT"></span><div class="bar"><i id="cpbBar"></i></div></div><button type="button" class="go" id="cpbGo">Open my profile →</button></div>
       <p style="margin:12px 0 0"><button type="button" class="pinfo" id="pinfo">How points work</button></p>
     </div>
+    <div class="wside">
     <div class="scard" aria-live="polite"><div class="st1"><span class="sl">Your score</span><span class="srk" id="sRank">Play to get ranked</span></div><div class="sbig"><b id="sTot">0</b><small>points</small></div><div class="sbar"><i id="sBar"></i></div><div class="ss"><b id="sLeft">0</b> more points waiting for you</div></div>
+<div class="invc hide" id="inv"><div class="ih"><h3>Invite friends</h3><span class="upto" id="invUp"></span></div><p>Get <b id="invEach">10</b> points for each friend who joins and finishes a topic, up to <span id="invMax">10</span> friends. Your friend gets <b id="invFr">5</b> points too.</p>
+        <div class="ln"><input id="invLink" readonly aria-label="Your invite link"><button type="button" class="rbtn" id="invCopy">Copy link</button></div>
+        <div class="cnt"><span class="dots" id="invDots"></span><span id="invTxt">0 of 10 friends</span></div></div>
+    </div>
   </div>
   <div class="wnote hide" id="wnote"><div class="wi">🌙</div><div><b>Warm-up round: practice only</b><span>Try the first 2 topics to get ready. No rewards are paid for the warm-up, and all warm-up points are reset before the real quiz opens on Friday, December 11. Invite your friends now, so they are ready too.</span></div></div>
   <div class="two">
@@ -687,9 +697,6 @@ body.cs #soon{padding-top:76px!important}
       <p class="mute">Support Midnight Sri Lanka on X. Each task counts once.</p>
       <div class="mypts"><div><b id="cEarn">0</b><span>Points earned</span></div><div><b id="cLeft">0</b><span>Still up for grabs</span></div></div>
       <div class="prog"><i id="cProg"></i></div>
-      <div class="invc hide" id="inv"><div class="ih"><h3>Invite friends</h3><span class="upto" id="invUp"></span></div><p>Get <b id="invEach">10</b> points for each friend who joins and finishes a topic, up to <span id="invMax">5</span> friends. Your friend gets <b id="invFr">5</b> points too.</p>
-        <div class="ln"><input id="invLink" readonly aria-label="Your invite link"><button type="button" class="rbtn" id="invCopy">Copy link</button></div>
-        <div class="cnt"><span class="dots" id="invDots"></span><span id="invTxt">0 of 5 friends</span></div></div>
       <div class="tasks" id="xtasks"><p class="mute">Loading tasks…</p></div>
     </div>
   </div>
@@ -778,7 +785,7 @@ body.cs #soon{padding-top:76px!important}
   <tr><td>Like</td><td>5</td></tr><tr><td>Repost</td><td>10</td></tr><tr><td>Reply</td><td>15</td></tr><tr><td>Follow</td><td>20</td></tr>
   <tr class="mx"><td>Maximum per X post</td><td>50</td></tr>
   <tr class="h"><td colspan="2">Referrals</td></tr>
-  <tr><td>Invite a friend to the quiz (up to 5)</td><td>10</td></tr><tr><td>Join using an invite link</td><td>5</td></tr><tr><td>Telegram group invite, per new member (up to 100)</td><td>1</td></tr>
+  <tr><td>Invite a friend to the quiz (up to 10)</td><td>10</td></tr><tr><td>Join using an invite link</td><td>5</td></tr><tr><td>Telegram group invite, per new member (up to 100)</td><td>1</td></tr>
   <tr class="mx"><td>Maximum (referrals 55 + Telegram invites 100)</td><td>155</td></tr>
   </tbody></table></div>
   <p class="mute" style="font-size:.86rem;margin:14px 0 0">Discord and the Midnight Sri Lanka Telegram are required to play. The role bonus is given once per season.</p>
