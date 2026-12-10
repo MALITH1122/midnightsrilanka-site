@@ -599,12 +599,13 @@ body.cs #soon{padding-top:76px!important}
 html.inapp .authcard{margin-top:10px;padding:18px 18px 16px}html.inapp .authcard .logo,html.inapp .asub{display:none}html.inapp .authcard h1{font-size:1.55rem;margin:0 0 14px}html.inapp .authcard .sbtn,html.inapp .apr,html.inapp .ain{min-height:46px}html.inapp body{padding-bottom:170px}
 #iabar{position:fixed;left:10px;right:10px;bottom:10px;z-index:200000;background:#14141c;border:1px solid #3a3a52;border-radius:14px;padding:12px 12px 12px;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.6);max-width:520px;margin:0 auto}
 #iabar:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#1f3fd1,#8b45f5 60%,#ff7aa8,#ffb38a)}
-#iabar b{display:block;font-weight:500;font-size:.95rem;margin:0 26px 2px 0}
+#iabar b{display:block;font-weight:500;font-size:.95rem;margin:0 26px 8px 0}
 #iabar p{margin:0 0 4px;font-size:.84rem;line-height:1.45;color:#b9bdd0}
 #iabar .si{color:#c8bfff}
 #iabar .row{display:flex;gap:8px;margin-top:10px}
 #iabar .row a,#iabar .row button{flex:1;min-width:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 8px;font:inherit;font-size:.88rem;font-weight:500;text-decoration:none;cursor:pointer;border:0}
 #iabar .go{background:linear-gradient(90deg,#1f3fd1,#1f3fd1 35%,#5b45f5 78%,#a84aae);color:#fff}
+#iabar p.si{margin-top:8px}
 #iabar .row svg{width:19px;height:19px;flex:none;margin-right:6px}
 #iabar .gc{position:relative;overflow:hidden;background:#fff!important;color:#1a1a1a!important;box-shadow:inset 0 0 0 1px #e8e8e8}
 #iabar .gc:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#db3236 0 25%,#fbbc05 25% 50%,#1e8e3e 50% 75%,#1a73e8 75% 100%)}
@@ -1560,7 +1561,7 @@ var T=Date.parse("2026-12-11T19:30:00+05:30"),w=document.getElementById("cdw");f
   d.innerHTML="<button class='x' aria-label='Close'>\u00d7</button><b>Open in your browser for the smoothest sign-in</b><p></p><p class='si'></p><div class='row'><a class='go gc'></a><a class='go gs'></a><button class='cp'>Copy link</button></div>";
   var ps=d.querySelectorAll("p");
   if(IS_ANDROID){ps[0].textContent="Tap Chrome or Other below to open the quiz in your browser.";ps[1].textContent="Chrome හෝ වෙන browser එකකින් open කරන්න පහළ button එකක් ඔබන්න."}
-  else{ps[0].textContent="Tap Chrome or Safari below to open the quiz there. If it doesn’t open, tap ⋯ in the top-right corner and choose Open in Safari.";ps[1].textContent="Chrome හෝ Safari එකෙන් open කරන්න පහළ button එකක් ඔබන්න. Button එකෙන් open වුණේ නැත්නම් උඩ දකුණු කෙළවරේ තියෙන ⋯ ඔබලා Open in Safari තෝරන්න."}
+  else{ps[0].textContent="Tap Chrome or Safari below to open the quiz there. If it doesn\u2019t open, tap \u22ef in the top right corner and choose Open in Safari.";ps[1].textContent="Chrome හෝ Safari එකෙන් open කරන්න පහළ button එකක් click කරන්න. Button එකෙන් open වුණේ නැත්නම් උඩ දකුණු කෙළවරේ තියෙන \u22ef click කරලා Open in Safari තෝරන්න."}
   var gc=d.querySelector(".gc"),gs=d.querySelector(".gs"),rest=location.host+location.pathname+location.search;
   var IG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
     IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
