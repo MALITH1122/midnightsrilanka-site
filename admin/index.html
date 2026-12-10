@@ -48,6 +48,8 @@ tr.isban td{opacity:.55}tr.isban td:last-child{opacity:1}
 .mbox h3{margin:0 0 8px;font-weight:500;font-size:1.25rem}.mbox p{color:#cfcfcf;margin:0 0 14px}.mbox input{width:100%;margin-bottom:12px}
 .mbox .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}.mbox .err{color:#ff8a8a;font-size:.88rem;min-height:1.2em;margin:0 0 10px}
 @media (max-width:700px){.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr 1fr}}
+.newb{display:inline-block;margin-left:6px;font-size:.72rem;font-weight:500;color:#ff9fb2;border:1px solid rgba(255,107,138,.5);background:rgba(255,107,138,.1);border-radius:6px;padding:1px 6px}
+td .sub{font-size:.72rem;color:#8a8a9a;margin-top:2px}
 </style>
 </head>
 <body>
@@ -57,9 +59,9 @@ tr.isban td{opacity:.55}tr.isban td:last-child{opacity:1}
   <div id="msg" class="msg">Loading…</div>
   <div id="app" hidden>
     <div class="cards"><div><span>Players</span><b id="cP">0</b></div><div><span>Played at least 1 topic</span><b id="cA">0</b></div><div><span>Added Telegram</span><b id="cT">0</b></div><div><span>Total points given</span><b id="cS">0</b></div></div>
-    <div class="bar"><input id="q" type="search" placeholder="Search name, X, Telegram or Discord…" aria-label="Search players"><label><input type="checkbox" id="onlyPts"> Only players with points</label><button class="b alt" id="copyTg">Copy Telegram list</button><button class="b" id="csv">Download CSV</button></div>
+    <div class="bar"><input id="q" type="search" placeholder="Search name, X, Telegram or Discord…" aria-label="Search players"><label><input type="checkbox" id="onlyPts"> Only players with points</label><label><input type="checkbox" id="onlyNew"> Only new Discord accounts</label><button class="b alt" id="copyTg">Copy Telegram list</button><button class="b" id="csv">Download CSV</button></div>
     <div class="topact"><h2>Players</h2><button class="b danger" id="resetAll">Reset ALL points</button></div>
-    <div class="tw"><table><thead><tr><th>#</th><th>Name</th><th>Signed up with</th><th class="n">Quiz</th><th class="n">Community</th><th class="n">Bonus</th><th class="n">Total</th><th class="n">Topics done</th><th>X</th><th>Telegram</th><th>Discord</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>#</th><th>Name</th><th>Signed up with</th><th class="n">Quiz</th><th class="n">Community</th><th class="n">Bonus</th><th class="n">Total</th><th class="n">Topics done</th><th>X</th><th>Telegram</th><th>Discord</th><th>Discord age</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
     <div class="sec">
       <h2>Community tasks (X posts)</h2>
       <p class="d">Tweets players can reply to, repost, like and follow for points.</p>
@@ -99,10 +101,12 @@ function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTime
 function cell(tr,txt,cls){var td=document.createElement("td");if(cls)td.className=cls;if(txt instanceof Node)td.appendChild(txt);else td.textContent=txt;tr.appendChild(td);return td}
 function handle(v,url){if(!v){var s=document.createElement("span");s.className="no";s.textContent="—";return s}
   if(!url){return document.createTextNode(v)}var a=document.createElement("a");a.href=url+encodeURIComponent(v);a.target="_blank";a.rel="noopener";a.textContent="@"+v;return a}
+function fd(d){return new Date(d).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"})}
+function ago(d){if(!d)return "\u2013";var days=Math.floor((Date.now()-new Date(d))/864e5);if(days<1)return "today";if(days<60)return days+(days===1?" day":" days");var m=Math.floor(days/30.44);if(m<24)return m+" months";return Math.floor(days/365.25)+" years"}
 function render(){
   var q=$("q").value.trim().toLowerCase(),only=$("onlyPts").checked,tb=$("rows");tb.textContent="";var rank=0;
   ALL.filter(function(r){return r.is_admin}).concat(ALL.filter(function(r){return !r.is_admin})).forEach(function(r){
-    if(only&&!r.total&&!r.is_admin)return;
+    if(only&&!r.total&&!r.is_admin)return;if($("onlyNew")&&$("onlyNew").checked&&!r.discord_new)return;
     var hay=[r.name,r.x,r.telegram,r.discord].join(" ").toLowerCase();if(q&&hay.indexOf(q)<0)return;
     if(!r.is_admin)rank++;var tr=document.createElement("tr");
     cell(tr,r.is_admin?"–":String(rank),"rk");
@@ -113,6 +117,10 @@ function render(){
     if(r.telegram&&r.telegram_verified){var tk=document.createElement("span");tk.textContent=" \u2713";tk.title="Connected (verified by Telegram)";tk.style.color="#4ade80";tg.appendChild(tk)}
     if(r.telegram){var b=document.createElement("button");b.className="cp";b.textContent="copy";b.onclick=function(){navigator.clipboard.writeText("@"+r.telegram).then(function(){toast("Copied @"+r.telegram)})};tg.appendChild(b)}
     var dc=cell(tr,handle(r.discord,null));if(r.discord&&r.discord_verified){var ok=document.createElement("span");ok.textContent=" \u2713";ok.title="Connected (verified by Discord)";ok.style.color="#4ade80";dc.appendChild(ok)}
+    var da=cell(tr,ago(r.discord_created));
+    if(r.discord_new){var nb=document.createElement("span");nb.className="newb";nb.textContent="New account";da.appendChild(nb)}
+    da.title=(r.discord_created?"Discord account created "+fd(r.discord_created):"No Discord account linked")+(r.discord_joined?"\nJoined Midnight Discord "+fd(r.discord_joined):"");
+    if(r.discord_joined){var sj=document.createElement("div");sj.className="sub";sj.textContent="in server since "+fd(r.discord_joined);da.appendChild(sj)}
     cell(tr,new Date(r.joined).toLocaleDateString("en-US",{month:"short",day:"numeric"}));
     var ac=document.createElement("div");ac.className="ra";
     if(!r.is_admin){
@@ -123,15 +131,15 @@ function render(){
     cell(tr,ac);
     tb.appendChild(tr)
   });
-  if(!rank){var tr=document.createElement("tr");var td=cell(tr,"No players match.");td.colSpan=13;td.className="no";tb.appendChild(tr)}
+  if(!rank){var tr=document.createElement("tr");var td=cell(tr,"No players match.");td.colSpan=14;td.className="no";tb.appendChild(tr)}
 }
 function visible(){var q=$("q").value.trim().toLowerCase(),only=$("onlyPts").checked;return ALL.filter(function(r){return !(only&&!r.total)&&(!q||[r.name,r.x,r.telegram,r.discord].join(" ").toLowerCase().indexOf(q)>=0)})}
-$("q").oninput=render;$("onlyPts").onchange=render;
+$("q").oninput=render;$("onlyPts").onchange=render;$("onlyNew").onchange=render;
 $("copyTg").onclick=function(){var l=visible().filter(function(r){return r.telegram}).map(function(r){return "@"+r.telegram});if(!l.length){toast("No Telegram usernames");return}navigator.clipboard.writeText(l.join("\n")).then(function(){toast("Copied "+l.length+" usernames")})};
 $("csv").onclick=function(){
   function esc(v){v=v==null?"":String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
-  var rows=[["Rank","Name","Quiz","Community","Bonus","Total","Topics","X","Telegram","Discord","Joined"]];
-  visible().forEach(function(r,i){rows.push([i+1,r.name,r.quiz,r.community,r.bonus||0,r.total,r.topics,r.x?"@"+r.x:"",r.telegram?"@"+r.telegram:"",r.discord||"",String(r.joined).slice(0,10)])});
+  var rows=[["Rank","Name","Quiz","Community","Bonus","Total","Topics","X","Telegram","Discord","Discord created","Joined Midnight Discord","New Discord account","Joined"]];
+  visible().forEach(function(r,i){rows.push([i+1,r.name,r.quiz,r.community,r.bonus||0,r.total,r.topics,r.x?"@"+r.x:"",r.telegram?"@"+r.telegram:"",r.discord||"",r.discord_created?String(r.discord_created).slice(0,10):"",r.discord_joined?String(r.discord_joined).slice(0,10):"",r.discord_new?"yes":"",String(r.joined).slice(0,10)])});
   var blob=new Blob([rows.map(function(x){return x.map(esc).join(",")}).join("\n")],{type:"text/csv"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="midnight-quiz-players-"+new Date().toISOString().slice(0,10)+".csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)
 };
