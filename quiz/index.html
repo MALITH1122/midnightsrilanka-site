@@ -557,6 +557,11 @@ body.cs #soon{padding-top:76px!important}
  #play .opt .ls{font-size:.82rem!important;margin-top:2px!important}
  #play #fb{margin-top:8px!important;font-size:.85rem}
 }
+
+/* ---- highlight the next topic after "Go to the next quiz" ---- */
+@keyframes nxtGlow{0%{box-shadow:inset 0 0 0 1px rgba(139,69,245,0);background:transparent}25%{box-shadow:inset 0 0 0 1px rgba(139,69,245,.9);background:rgba(91,69,245,.14)}100%{box-shadow:inset 0 0 0 1px rgba(139,69,245,0);background:transparent}}
+.qrow.nxthl{animation:nxtGlow 2.2s ease;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.qrow.nxthl{animation:none;background:rgba(91,69,245,.14)}}
 </style>
 </head>
 <body>
@@ -1418,7 +1423,12 @@ async function finish(){
   $("nextq").classList.toggle("hide",!CATS.some(function(c){return !PLAYED[c.id]}))
 }
 $("retry").onclick=finish;
-$("nextq").onclick=function(){show("home");window.scrollTo(0,0)};
+$("nextq").onclick=function(){show("home");
+  var L=ACT(),i=Math.max(0,L.findIndex(function(c){return S.cat&&c.id===S.cat.id})),nx=null;
+  for(var k=1;k<=L.length&&!nx;k++){var c=L[(i+k)%L.length];if(!PLAYED[c.id]&&!c.soon)nx=c}
+  setTimeout(function(){var row=nx?nx.row:$("grid"),r=row.getBoundingClientRect(),y=r.top+scrollY-Math.max(12,(innerHeight-r.height)/2);
+    try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(e){window.scrollTo(0,y)}
+    if(nx){nx.row.classList.remove("nxthl");void nx.row.offsetWidth;nx.row.classList.add("nxthl");setTimeout(function(){nx.row.classList.remove("nxthl")},2400);try{nx.btn.focus({preventScroll:true})}catch(e){}}},60)};
 $("toLB").onclick=function(){show("home");loadLB();$("lb").scrollIntoView()};
 function missed(){
   S.locked=true;clearInterval(S.timer);show("missed");$("tohome").focus()
