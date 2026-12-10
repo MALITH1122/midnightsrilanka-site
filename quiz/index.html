@@ -1517,7 +1517,7 @@ async function pick(k){
   var r=await sb.rpc("submit_answer",{p_attempt:S.attempt,p_index:S.i,p_choice:k});
   if(r.error){say("fb","Could not save your answer. Check your connection and refresh.");return}
   if(!S.answered){S.answered=true}
-  say("fb",k<0?"Time is up.":"Answer locked in.");
+  say("fb",k<0?"Time is up.":"Submitted!");$("fb").className=k<0?"mute":"mute pg";
   $("next").textContent=S.i+1>=S.total?"See results":"Next question";
   $("next").classList.remove("inv");$("next").focus({preventScroll:true})
 }
