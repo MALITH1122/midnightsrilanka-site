@@ -572,6 +572,16 @@ body.cs #soon{padding-top:76px!important}
  #grid .qrow .qs{grid-column:1;grid-row:2;margin:0;justify-self:start;border:0!important;padding:0!important;background:none!important;box-shadow:none!important;font-size:.8rem;color:#9aa3c7;gap:6px}
  #grid .qrow .qb{grid-column:2;grid-row:1/3;padding:8px 14px;min-width:84px;font-size:.92rem}
 }
+
+.qrow.prac{margin:0 0 8px;padding:12px 12px!important;border:1px solid rgba(139,69,245,.55)!important;border-radius:12px;background:rgba(139,69,245,.10)}
+.qrow.prac .qt span:after{content:"No points";margin-left:8px;font-size:.7rem;font-weight:500;letter-spacing:.02em;color:#f7c873;border:1px solid rgba(247,200,115,.45);border-radius:6px;padding:1px 6px;vertical-align:2px}
+.qrow.prac .qb:not(:disabled){background:linear-gradient(90deg,#5b45f5,#8b45f5 60%,#a84aae)}
+.qrow.prac .qs{color:#c8bfff}
+.ptag{display:none;margin-right:8px;font-size:.72rem;font-weight:500;color:#f7c873;border:1px solid rgba(247,200,115,.5);border-radius:6px;padding:1px 7px;vertical-align:1px}
+#play.prac .ptag{display:inline-block}
+#play .opt.ok{border-color:#2fbf7f!important;background:rgba(47,191,127,.14)!important;box-shadow:inset 3px 0 0 #2fbf7f!important}
+#play .opt.bad{border-color:#ff5c7a!important;background:rgba(255,92,122,.12)!important;box-shadow:inset 3px 0 0 #ff5c7a!important}
+#fb.pg{color:#7fe0b0}#fb.pb{color:#ff9fb2}
 </style>
 </head>
 <body>
@@ -699,7 +709,7 @@ body.cs #soon{padding-top:76px!important}
 </section>
 <section id="play" class="hide card panel">
   <button class="back" id="quit">← Back to topics</button>
-  <div class="mono top"><span id="prog"></span><span class="lsw" id="lsw" role="group" aria-label="Language"><button type="button" data-m="both">English + සිංහල</button><button type="button" data-m="en">English</button><button type="button" data-m="si">සිංහල</button></span></div>
+  <div class="mono top"><span><span class="ptag">Practice</span><span id="prog"></span></span><span class="lsw" id="lsw" role="group" aria-label="Language"><button type="button" data-m="both">English + සිංහල</button><button type="button" data-m="en">English</button><button type="button" data-m="si">සිංහල</button></span></div>
   <div class="clock" id="clock" aria-hidden="true"></div>
   <div class="bar" id="bar"><i id="fill"></i></div>
   <div class="qbody">
@@ -840,7 +850,33 @@ function show(id){setTimeout(function(){if(id==="auth")initGsi()},0);$("boot").c
 $("n").textContent = LEN;
 function setSecs(v){v=parseInt(v,10);if(!(v>=5&&v<=60))return;SECS=v;$("sc").textContent=SECS;document.querySelectorAll(".secs").forEach(function(e){e.textContent=SECS})}
 setSecs(SECS);
-function buildRows(){$("grid").textContent="";CATS.forEach(function(c){
+var PRAC={id:"practice",name:"Practice round",practice:true};
+function pracQs(){var o=[10,60,5].filter(function(v){return v!==SECS});while(o.length<3)o.push(o.length*15+45);
+  return [
+  {q:"What time is midnight?",q_si:"Midnight \u0d9a\u0dd2\u0dba\u0db1\u0dca\u0db1\u0dda \u0d9a\u0dd3\u0dba\u0da7\u0daf?",options:["12:00 at night","12:00 noon","6:00 in the morning","6:00 in the evening"],options_si:["\u0dbb\u0dd1 12:00\u0da7","\u0daf\u0dc4\u0dc0\u0dbd\u0dca 12:00\u0da7","\u0d8b\u0daf\u0dda 6:00\u0da7","\u0dc4\u0dc0\u0dc3 6:00\u0da7"]},
+  {q:"How many seconds do you have to answer each question?",q_si:"\u0d91\u0d9a \u0db4\u0dca\u200d\u0dbb\u0dc1\u0dca\u0db1\u0dba\u0d9a\u0da7 \u0d8b\u0dad\u0dca\u0dad\u0dbb \u0daf\u0dd9\u0db1\u0dca\u0db1 \u0dad\u0dad\u0dca\u0db4\u0dbb \u0d9a\u0dd3\u0dba\u0d9a\u0dca \u0dad\u0dd2\u0dba\u0dd9\u0db1\u0dc0\u0daf?",options:[SECS+" seconds",o[0]+" seconds",o[1]+" seconds",o[2]+" seconds"],options_si:["\u0dad\u0dad\u0dca\u0db4\u0dbb "+SECS,"\u0dad\u0dad\u0dca\u0db4\u0dbb "+o[0],"\u0dad\u0dad\u0dca\u0db4\u0dbb "+o[1],"\u0dad\u0dad\u0dca\u0db4\u0dbb "+o[2]]},
+  {q:"How do you earn the most points for one question?",q_si:"\u0d91\u0d9a \u0db4\u0dca\u200d\u0dbb\u0dc1\u0dca\u0db1\u0dba\u0d9a\u0dd2\u0db1\u0dca \u0dc0\u0dd0\u0da9\u0dd2\u0db8 points \u0d9c\u0db1\u0dca\u0db1 \u0db4\u0dd4\u0dbd\u0dd4\u0dc0\u0db1\u0dca \u0d9a\u0ddc\u0dc4\u0ddc\u0db8\u0daf?",options:["Answer correctly within 10 seconds","Answer after 25 seconds","Skip the question","Refresh the page"],options_si:["\u0dad\u0dad\u0dca\u0db4\u0dbb 10 \u0d87\u0dad\u0dd4\u0dc5\u0dad \u0dc4\u0dbb\u0dd2 \u0d8b\u0dad\u0dca\u0dad\u0dbb\u0dba \u0daf\u0dd3\u0dbd\u0dcf","\u0dad\u0dad\u0dca\u0db4\u0dbb 25\u0d9a\u0da7 \u0db4\u0dc3\u0dca\u0dc3\u0dda \u0d8b\u0dad\u0dca\u0dad\u0dbb \u0daf\u0dd3\u0dbd\u0dcf","\u0db4\u0dca\u200d\u0dbb\u0dc1\u0dca\u0db1\u0dba skip \u0d9a\u0dbb\u0dbd\u0dcf","Page \u0d91\u0d9a refresh \u0d9a\u0dbb\u0dbd\u0dcf"]}]}
+function pracRow(){var r=document.createElement("div");r.className="qrow prac";
+  r.innerHTML="<div class='qt'><span></span><em></em></div><div class='qs'></div><button class='qb'>Try</button>";
+  r.querySelector("span").textContent="Practice round";r.querySelector("em").textContent="See how the timer and points work before you start.";r.querySelector(".qs").textContent="3 questions";
+  var b=r.querySelector("button");b.setAttribute("aria-label","Try the practice round");b.onclick=function(){if(S.busy)return;if(QSET==="midnight")openLang(PRAC);else startPrac()};PRAC.row=r;PRAC.btn=b;return r}
+function startPrac(){clearInterval(S.timer);S.prac=true;S.cat=PRAC;S.attempt=null;S.answered=true;S.pi=-1;S.pscore=0;S.pright=0;S.PQ=pracQs();S.total=S.PQ.length;
+  applyLang();$("play").classList.add("prac","loading");say("q","");$("opts").innerHTML="";say("fb","");say("prog","");$("clock").textContent="";show("play");nextQ()}
+function pracNext(){var pl=$("play");S.pi++;
+  if(S.pi>=S.PQ.length){pl.classList.remove("loading");finish();return}
+  var b=S.PQ[S.pi],ord=[0,1,2,3].sort(function(){return Math.random()-.5}),q={q:b.q,q_si:b.q_si,options:ord.map(function(k){return b.options[k]}),options_si:ord.map(function(k){return b.options_si[k]})};
+  S.pans=ord.indexOf(0);S.i=S.pi;S.t=SECS;$("bar").style.opacity="";
+  setTimeout(function(){say("prog","Question "+(S.pi+1)+" of "+S.total);say("fb","");$("fb").className="mute";buildQ(q);tick();
+    requestAnimationFrame(function(){pl.classList.remove("loading");S.locked=false;
+      S.timer=setInterval(function(){S.t=Math.max(0,S.t-0.1);tick();if(S.t<=0)pick(-1)},100)})},220)}
+function pracPick(k){var kids=$("opts").children,el=SECS-S.t,ok=k===S.pans,pts=!ok?0:el<=10?25:el<=15?23:el<=20?21:20;
+  kids[S.pans].classList.add("ok");if(k>=0&&!ok)kids[k].classList.add("bad");
+  if(ok){S.pscore+=pts;S.pright++}
+  var fb=$("fb");fb.className="mute "+(ok?"pg":"pb");
+  fb.textContent=k<0?"Time is up.":ok?"Right! +"+pts+" points":"Not quite.";
+  $("next").textContent=S.i+1>=S.total?"See results":"Next question";$("next").classList.remove("inv");$("next").focus({preventScroll:true})}
+function endPrac(){S.prac=false;$("play").classList.remove("prac")}
+function buildRows(){$("grid").textContent="";if(QSET==="midnight")$("grid").appendChild(pracRow());CATS.forEach(function(c){
   var r=document.createElement("div");r.className="qrow";
   r.innerHTML="<div class='qt'><span></span><em></em></div><div class='qs'></div><button class='qb'>Play</button>";
   r.querySelector("span").textContent=c.name;r.querySelector("em").textContent=c.desc;
@@ -1361,12 +1397,14 @@ $("lgS").onclick=function(){var c=LGC,b=$("lgS");if(!c||b.disabled)return;b.data
   Promise.resolve(begin(c)).then(function(){setTimeout(function(){if(curView!=="play"||$("opts").children.length)closeLang()},60)},closeLang);
   setTimeout(function(){if($("lgm").classList.contains("on"))closeLang()},6000)};
 function start(c){
+  endPrac();
   if(!USER||c.soon||PLAYED[c.id]||S.busy)return;
   if(V2&&!READY){focusReq("Finish the steps above to unlock the quiz.");return}
   if(QSET==="midnight"){openLang(c);return}
   begin(c)
 }
 async function begin(c){
+  if(c&&c.practice){startPrac();return}
   if(!USER||c.soon||PLAYED[c.id]||S.busy)return;
   if(V2&&!READY){focusReq("Finish the steps above to unlock the quiz.");return}
   S.busy=true;say("lbmsg","");
@@ -1389,6 +1427,7 @@ async function nextQ(){
   S.locked=true;clearInterval(S.timer);
   var pl=$("play");
   pl.classList.add("loading");$("next").classList.add("inv");
+  if(S.prac){pracNext();return}
   var t0=Date.now();
   var r=await sb.rpc("get_question",{p_attempt:S.attempt});
   var wait=220-(Date.now()-t0);if(wait>0)await new Promise(function(res){setTimeout(res,wait)});
@@ -1412,6 +1451,7 @@ async function pick(k){
   var kids=$("opts").children;
   for(var j=0;j<kids.length;j++)kids[j].disabled=true;
   if(k>=0)kids[k].classList.add("sel");$("bar").classList.remove("low");$("clock").classList.remove("low");$("bar").style.opacity=".4";
+  if(S.prac){pracPick(k);return}
   say("fb",k<0?"Time is up.":"Saving your answer\u2026");
   var r=await sb.rpc("submit_answer",{p_attempt:S.attempt,p_index:S.i,p_choice:k});
   if(r.error){say("fb","Could not save your answer. Check your connection and refresh.");return}
@@ -1423,6 +1463,10 @@ async function pick(k){
 $("next").onclick=function(){if(S.i+1>=S.total)finish();else nextQ()};
 async function finish(){
   show("end");$("retry").classList.add("hide");
+  if(S.prac){endPrac();S.prac=true;say("etitle","Practice complete");say("escore",S.pscore+" practice pts");
+    say("edetail",S.pright+" of "+S.total+" correct. Practice points don\u2019t count. When you\u2019re ready, pick a topic and play the real quiz.");
+    $("nextq").textContent="Start the real quiz";$("nextq").classList.remove("hide");return}
+  $("nextq").textContent="Go to the next quiz";
   say("etitle",S.cat.name+" complete");say("escore","\u2026");say("edetail","");
   var r=await sb.rpc("finish_quiz",{p_attempt:S.attempt});
   if(r.error){say("escore","");say("edetail","Could not finalize your score. Your answers are saved. Check your connection and try again.");$("retry").classList.remove("hide");return}
@@ -1433,8 +1477,8 @@ async function finish(){
   $("nextq").classList.toggle("hide",!CATS.some(function(c){return !PLAYED[c.id]}))
 }
 $("retry").onclick=finish;
-$("nextq").onclick=function(){show("home");
-  var L=ACT(),i=Math.max(0,L.findIndex(function(c){return S.cat&&c.id===S.cat.id})),nx=null;
+$("nextq").onclick=function(){show("home");var wasP=S.prac;S.prac=false;
+  var L=ACT(),i=Math.max(0,L.findIndex(function(c){return S.cat&&c.id===S.cat.id})),nx=null;if(wasP)i=L.length-1;
   for(var k=1;k<=L.length&&!nx;k++){var c=L[(i+k)%L.length];if(!PLAYED[c.id]&&!c.soon)nx=c}
   setTimeout(function(){var row=nx?nx.row:$("grid"),r=row.getBoundingClientRect(),y=r.top+scrollY-Math.max(12,(innerHeight-r.height)/2);var tr=$("grid").parentNode.querySelector(".tabrow");if(tr&&window.matchMedia("(max-width:560px)").matches){var hd=document.querySelector("header");y=tr.getBoundingClientRect().top+scrollY-((hd&&getComputedStyle(hd).position!=="static")?hd.offsetHeight+8:8)}
     try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(e){window.scrollTo(0,y)}
@@ -1450,6 +1494,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLeave()
 $("goleave").onclick=function(){closeLeave();S.locked=true;clearInterval(S.timer);show("home");loadPlayed()};
 $("tohome").onclick=function(){show("home");loadPlayed()};
 $("quit").onclick=function(){
+  if(S.prac){S.locked=true;clearInterval(S.timer);endPrac();show("home");return}
   if(!S.answered){S.locked=true;clearInterval(S.timer);show("home");loadPlayed();return}
   $("leave").classList.add("on");$("stay").focus()
 };
