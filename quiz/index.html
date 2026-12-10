@@ -513,6 +513,30 @@ body.cs #soon{padding-top:76px!important}
 #play.loading .qbody{transition:opacity .18s ease,transform .18s ease}
 #lgS[aria-busy=true]{opacity:.85;cursor:progress}
 @media (prefers-reduced-motion:reduce){#home,#play,#end,#missed{animation:none!important}}
+
+/* ---- language chooser fits one phone screen ---- */
+#lgm .lgM{display:none}
+@media (max-width:560px){
+ #lgm .lgD{display:none}#lgm .lgM{display:inline}
+ #lgm .lgbox{padding:20px 16px 16px}
+ #lgm .lgbox h3{font-size:1.15rem;margin-bottom:6px}
+ #lgm .lgbox p{font-size:.88rem;margin:0 0 12px;line-height:1.45}
+ #lgm .lg2{gap:10px;margin-bottom:12px}
+ #lgm .lgl{grid-template-columns:repeat(3,1fr);gap:6px}
+ #lgm .lgo{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:10px 6px;font-size:.86rem;line-height:1.25;min-height:76px}
+ #lgm .lgo.sel{padding:9px 5px;box-shadow:inset 0 3px 0 #ff4d8d}
+ #lgm .lgo .rd{width:18px;height:18px}
+ #lgm .lgo.sel .rd:after{left:4px;top:1px;width:5px;height:9px}
+ #lgm .lgr .el{margin-bottom:4px}
+ #lgm .lgx{min-height:0;padding:10px 12px}
+ #lgm .lgx .xq{font-size:.95rem}
+ #lgm .lgx .xo{margin-top:6px;padding:6px 9px;font-size:.84rem}
+ #lgm .lgx .xo+.xo{display:none}
+ #lgm .acts{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin:0}
+ #lgm .acts .btn{width:100%;padding-left:8px;padding-right:8px;text-align:center}
+ #lgm .lgbox>p.mute{display:none}
+ #lgm .pdeco{display:none}
+}
 </style>
 </head>
 <body>
@@ -657,7 +681,7 @@ body.cs #soon{padding-top:76px!important}
 </section>
 <div class="mdl" id="lgm" role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="box lgbox">
   <h3 id="lgT">Choose your language / භාෂාව තෝරන්න</h3>
-  <p>Tap an option on the left. The example on the right shows how your questions will look. You can change it at any time during the quiz.</p>
+  <p><span class="lgD">Tap an option on the left. The example on the right shows how your questions will look. You can change it at any time during the quiz.</span><span class="lgM">Pick one. The example shows how your questions will look. You can change it during the quiz.</span></p>
   <div class="lg2">
     <div class="lgl" role="radiogroup" aria-label="Language">
       <button type="button" class="lgo" role="radio" data-m="both"><i class="rd"></i><span>English + සිංහල</span></button>
