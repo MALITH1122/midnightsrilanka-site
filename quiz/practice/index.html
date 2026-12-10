@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Practice round | Midnight Sri Lanka Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+<script src="/assets/practice-q.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#fff;font-family:Outfit,system-ui,sans-serif}
+.card{position:relative;background:#121212;border:1px solid #262626;border-radius:14px;padding:22px 22px 26px;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#1f3fd1,#8b45f5 60%,#ff7aa8,#ffb38a)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-size:.72rem;font-weight:500;color:#f2c66d;border:1px solid #e0a93a;border-radius:6px;padding:1px 7px}
+.prog{color:#9aa0b4;font-size:.85rem;margin-left:8px}
+.lsw{display:flex;border:1px solid #2c2c3c;border-radius:999px;padding:3px}
+.lsw button{background:none;border:0;color:#9aa0b4;font:inherit;font-size:.78rem;padding:6px 11px;border-radius:999px;cursor:pointer}
+.lsw button[aria-pressed=true]{background:#1f3fd1;color:#fff}
+.clock{font-size:2.6rem;font-weight:300;line-height:1;margin:6px 0 10px;background:linear-gradient(90deg,#fff,#ffb38a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.clock.low{background:none;color:#ff6b8a}
+.bar{height:3px;background:#24243a;border-radius:2px;margin-bottom:16px}.bar i{display:block;height:3px;border-radius:2px;background:linear-gradient(90deg,#1f3fd1,#8b45f5,#ff7aa8)}
+.q{font-size:1.2rem;font-weight:500;margin:0 0 14px;line-height:1.35}
+.ls{display:block;color:#b8b0ff;font-size:.95rem;font-weight:400;margin-top:6px}
+.opt{display:block;width:100%;text-align:left;background:transparent;border:1px solid #2e2e3e;border-radius:8px;padding:12px 14px;color:#fff;font:inherit;margin-bottom:8px;cursor:pointer}
+.opt .ls{font-size:.82rem;color:#c9c9d6;margin-top:3px}
+.opt:hover:not(:disabled){border-color:#fff}.opt:disabled{cursor:default}
+.opt.ok{border-color:#2fbf7f;background:rgba(47,191,127,.14);box-shadow:inset 3px 0 0 #2fbf7f}
+.opt.bad{border-color:#ff5c7a;background:rgba(255,92,122,.12);box-shadow:inset 3px 0 0 #ff5c7a}
+.l-en .ls{display:none}.l-si .le{display:none}.l-si .ls{display:block;margin-top:0;color:#fff;font-size:inherit}.l-si .opt .ls{color:#fff;font-size:inherit}
+.fb{min-height:1.4em;margin:8px 0 14px;font-size:.95rem;color:#9aa0b4}.fb.g{color:#7fe0b0}.fb.b{color:#ff9fb2}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:500;color:#fff;cursor:pointer;text-decoration:none;background:linear-gradient(90deg,#1f3fd1,#1f3fd1 35%,#5b45f5 78%,#a84aae)}
+.btn.alt{background:transparent;border:1px solid #f0b43c;color:#f2c66d}
+.btn.ghost{background:transparent;border:1px solid #3a3a4a}
+.hide{display:none!important}
+.big{font-size:2.4rem;font-weight:300;margin:6px 0;background:linear-gradient(90deg,#fff,#ffb38a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mute{color:#9aa0b4;line-height:1.55}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+h2{margin:6px 0 6px;font-weight:500;font-size:1.35rem}
+</style>
+</head>
+<body>
+<div class="card" id="app">
+  <div id="intro">
+    <span class="tag">Practice</span>
+    <h2>Try the practice round</h2>
+    <p class="mute">5 easy questions about how the quiz works. No points are saved and you can play as many times as you like.<br>Quiz එක වැඩ කරන හැටි ගැන ලේසි ප්‍රශ්න 5ක්. Points save වෙන්නේ නැහැ.</p>
+    <div class="row"><button class="btn alt" id="go">Start practice</button></div>
+  </div>
+  <div id="play" class="hide">
+    <div class="top"><span><span class="tag">Practice</span><span class="prog" id="prog"></span></span>
+      <span class="lsw" id="lsw"><button data-m="both">English + සිංහල</button><button data-m="en">English</button><button data-m="si">සිංහල</button></span></div>
+    <div class="clock" id="clock"></div>
+    <div class="bar"><i id="fill"></i></div>
+    <p class="q" id="q"></p>
+    <div id="opts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <button class="btn hide" id="next">Next question</button>
+  </div>
+  <div id="end" class="hide">
+    <span class="tag">Practice</span>
+    <h2>Practice complete</h2>
+    <p class="big" id="score"></p>
+    <p class="mute" id="detail"></p>
+    <div class="row"><a class="btn" href="/quiz/" target="_top">Go to the quiz</a><button class="btn ghost" id="again">Play again</button></div>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},SECS=30,Q=[],i=-1,t=0,tm=null,ans=0,score=0,right=0,locked=true,LANG="both";
+try{var l=localStorage.getItem("msl_lang");if(l==="en"||l==="si"||l==="both")LANG=l}catch(e){}
+function sz(){try{parent.postMessage({pqh:Math.ceil($("app").getBoundingClientRect().height)+2},location.origin)}catch(e){}}
+function lang(){var a=$("app");a.classList.remove("l-both","l-en","l-si");a.classList.add("l-"+LANG);var b=$("lsw").children;for(var k=0;k<b.length;k++)b[k].setAttribute("aria-pressed",b[k].dataset.m===LANG?"true":"false");sz()}
+$("lsw").onclick=function(e){var m=e.target.dataset&&e.target.dataset.m;if(m){LANG=m;try{localStorage.setItem("msl_lang",m)}catch(x){}lang()}};
+function sp(c,x){var e=document.createElement("span");e.className=c;e.textContent=x;return e}
+function view(id){["intro","play","end"].forEach(function(x){$(x).classList.toggle("hide",x!==id)});sz()}
+function start(){Q=(window.PRACQ||[]).slice();i=-1;score=0;right=0;view("play");next()}
+function tick(){$("fill").style.width=(t/SECS*100)+"%";$("clock").textContent=Math.ceil(t);$("clock").classList.toggle("low",t<=4)}
+function next(){clearInterval(tm);i++;if(i>=Q.length){end();return}
+  var b=Q[i],ord=[0,1,2,3].sort(function(){return Math.random()-.5});ans=ord.indexOf(0);
+  $("prog").textContent="Question "+(i+1)+" of "+Q.length;
+  var q=$("q");q.textContent="";q.appendChild(sp("le",b.q));q.appendChild(sp("ls",b.q_si));
+  var o=$("opts");o.innerHTML="";ord.forEach(function(k,n){var e=document.createElement("button");e.className="opt";e.appendChild(sp("le",b.options[k]));if(b.options_si[k]!==b.options[k])e.appendChild(sp("ls",b.options_si[k]));e.onclick=function(){pick(n)};o.appendChild(e)});
+  $("fb").textContent="";$("fb").className="fb";$("next").classList.add("hide");
+  t=SECS;tick();locked=false;sz();
+  tm=setInterval(function(){t=Math.max(0,t-0.1);tick();if(t<=0)pick(-1)},100)}
+function pick(k){if(locked)return;locked=true;clearInterval(tm);
+  var kids=$("opts").children,el=SECS-t,ok=k===ans,pts=!ok?0:el<=10?25:el<=15?23:el<=20?21:20;
+  for(var j=0;j<kids.length;j++)kids[j].disabled=true;
+  kids[ans].classList.add("ok");if(k>=0&&!ok)kids[k].classList.add("bad");
+  if(ok){score+=pts;right++}
+  var f=$("fb");f.className="fb "+(ok?"g":"b");f.textContent=k<0?"Time is up. 0 points.":ok?"Right! +"+pts+" points":"Not quite. 0 points.";
+  var n=$("next");n.textContent=i+1>=Q.length?"See results":"Next question";n.classList.remove("hide");sz()}
+function end(){$("score").textContent=score+" practice pts";$("detail").textContent=right+" of "+Q.length+" correct. Practice points don’t count. In the real quiz, faster right answers earn 25, 23, 21 or 20 points.";view("end")}
+$("go").onclick=start;$("again").onclick=start;$("next").onclick=next;
+lang();view("intro");addEventListener("resize",sz);addEventListener("load",sz);
+})();
+</script>
+</body>
+</html>

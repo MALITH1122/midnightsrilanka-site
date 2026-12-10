@@ -61,6 +61,7 @@
 .state{color:var(--mute);padding:40px 0}
 @media (prefers-reduced-motion:reduce){.upd .thumb,.upd .more span{transition:none}}
 #pbody h2>svg{width:24px;height:24px;vertical-align:-4px;margin-right:10px;flex:none;stroke:#9aa6ff}
+#pbody iframe[src="/quiz/practice/"]{display:block;width:100%;height:330px;border:0;border-radius:14px;margin:18px 0;background:#000}
 </style>
 </head>
 <body>
@@ -161,7 +162,7 @@
   function clean(html){
     var doc=new DOMParser().parseFromString(html,"text/html"),root=doc.body;
     root.querySelectorAll("script,style,link,meta,form,input,button,object,embed").forEach(function(n){n.remove()});
-    root.querySelectorAll("iframe").forEach(function(f){var s=f.getAttribute("src")||"";if(!/^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com)\//.test(s))f.remove();else{f.removeAttribute("width");f.removeAttribute("height");f.setAttribute("style","width:100%;aspect-ratio:16/9;border:0;border-radius:8px")}});
+    root.querySelectorAll("iframe").forEach(function(f){var s=f.getAttribute("src")||"";if(/^\/quiz\/practice\/$/.test(s)){f.setAttribute("title","Practice round");f.setAttribute("loading","lazy");return}if(!/^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com)\//.test(s))f.remove();else{f.removeAttribute("width");f.removeAttribute("height");f.setAttribute("style","width:100%;aspect-ratio:16/9;border:0;border-radius:8px")}});
     root.querySelectorAll("*").forEach(function(n){
       Array.from(n.attributes).forEach(function(at){var k=at.name.toLowerCase();if(k.indexOf("on")===0||k==="style"||k==="class"||k==="align"||k.indexOf("data-")===0||(n.tagName!=="IFRAME"&&(k==="width"||k==="height")))n.removeAttribute(at.name)});
     });
@@ -236,6 +237,7 @@
     $("copylink").onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){b.textContent="Copied ✓"},function(){b.textContent="Copy failed"});setTimeout(function(){b.textContent="Copy link"},1600)};
     allPosts(6,function(all){var box=$("moreposts");all.filter(function(x){return x.id!==id}).slice(0,3).forEach(function(x){box.appendChild(card(x))});if(!box.children.length)box.parentElement.hidden=true});
   }
+  window.addEventListener("message",function(e){if(e.origin!==location.origin||!e.data||typeof e.data.pqh!=="number")return;document.querySelectorAll('#pbody iframe[src="/quiz/practice/"]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(1400,Math.max(200,e.data.pqh))+"px"})});
   function showLocal(slug){
     $("list").hidden=true;$("post").hidden=false;$("ptitle").textContent="Loading…";
     loadLocal(function(L){

@@ -573,16 +573,19 @@ body.cs #soon{padding-top:76px!important}
  #grid .qrow .qb{grid-column:2;grid-row:1/3;padding:8px 14px;min-width:84px;font-size:.92rem}
 }
 
-.qrow.prac{margin:0 0 8px;padding:12px 12px!important;border:1px solid rgba(139,69,245,.55)!important;border-radius:12px;background:rgba(139,69,245,.10)}
-.qrow.prac .qt span:after{content:"No points";margin-left:8px;font-size:.7rem;font-weight:500;letter-spacing:.02em;color:#f7c873;border:1px solid rgba(247,200,115,.45);border-radius:6px;padding:1px 6px;vertical-align:2px}
-.qrow.prac .qb:not(:disabled){background:linear-gradient(90deg,#5b45f5,#8b45f5 60%,#a84aae)}
-.qrow.prac .qs{color:#c8bfff}
+.qrow.prac{margin:0 0 8px;padding:12px 12px!important;border:1.5px dashed #e0a93a!important;border-radius:12px;background:transparent!important}
+.qrow.prac .qt span:after{content:"No points";margin-left:8px;font-size:.7rem;font-weight:500;letter-spacing:.02em;color:#f2c66d;border:1px solid #e0a93a;border-radius:6px;padding:1px 6px;vertical-align:2px}
+.qrow.prac .qt em{color:#c9c2a8}
+.qrow.prac .qb,.qrow.prac .qb:not(:disabled),.qrow.prac .qb:not(:disabled):hover{background:transparent!important;border:1px solid #f0b43c!important;color:#f2c66d!important;box-shadow:none!important;filter:none}
+.qrow.prac .qb:not(:disabled):hover{background:rgba(240,180,60,.12)!important}
+.qrow.prac .qs,#grid .qrow.prac .qs{color:#f2c66d!important}
 .ptag{display:none;margin-right:8px;font-size:.72rem;font-weight:500;color:#f7c873;border:1px solid rgba(247,200,115,.5);border-radius:6px;padding:1px 7px;vertical-align:1px}
 #play.prac .ptag{display:inline-block}
 #play .opt.ok{border-color:#2fbf7f!important;background:rgba(47,191,127,.14)!important;box-shadow:inset 3px 0 0 #2fbf7f!important}
 #play .opt.bad{border-color:#ff5c7a!important;background:rgba(255,92,122,.12)!important;box-shadow:inset 3px 0 0 #ff5c7a!important}
 #fb.pg{color:#7fe0b0}#fb.pb{color:#ff9fb2}
 </style>
+<script src="/assets/practice-q.js"></script>
 </head>
 <body>
 <script>try{if(!/[?&]early=night7\b/.test(location.search)&&Date.now()<Date.parse("2026-12-11T19:30:00+05:30"))document.body.classList.add("cs")}catch(e){}</script>
@@ -851,14 +854,10 @@ $("n").textContent = LEN;
 function setSecs(v){v=parseInt(v,10);if(!(v>=5&&v<=60))return;SECS=v;$("sc").textContent=SECS;document.querySelectorAll(".secs").forEach(function(e){e.textContent=SECS})}
 setSecs(SECS);
 var PRAC={id:"practice",name:"Practice round",practice:true};
-function pracQs(){var o=[10,60,5].filter(function(v){return v!==SECS});while(o.length<3)o.push(o.length*15+45);
-  return [
-  {q:"What time is midnight?",q_si:"Midnight \u0d9a\u0dd2\u0dba\u0db1\u0dca\u0db1\u0dda \u0d9a\u0dd3\u0dba\u0da7\u0daf?",options:["12:00 at night","12:00 noon","6:00 in the morning","6:00 in the evening"],options_si:["\u0dbb\u0dd1 12:00\u0da7","\u0daf\u0dc4\u0dc0\u0dbd\u0dca 12:00\u0da7","\u0d8b\u0daf\u0dda 6:00\u0da7","\u0dc4\u0dc0\u0dc3 6:00\u0da7"]},
-  {q:"How many seconds do you have to answer each question?",q_si:"\u0d91\u0d9a \u0db4\u0dca\u200d\u0dbb\u0dc1\u0dca\u0db1\u0dba\u0d9a\u0da7 \u0d8b\u0dad\u0dca\u0dad\u0dbb \u0daf\u0dd9\u0db1\u0dca\u0db1 \u0dad\u0dad\u0dca\u0db4\u0dbb \u0d9a\u0dd3\u0dba\u0d9a\u0dca \u0dad\u0dd2\u0dba\u0dd9\u0db1\u0dc0\u0daf?",options:[SECS+" seconds",o[0]+" seconds",o[1]+" seconds",o[2]+" seconds"],options_si:["\u0dad\u0dad\u0dca\u0db4\u0dbb "+SECS,"\u0dad\u0dad\u0dca\u0db4\u0dbb "+o[0],"\u0dad\u0dad\u0dca\u0db4\u0dbb "+o[1],"\u0dad\u0dad\u0dca\u0db4\u0dbb "+o[2]]},
-  {q:"How do you earn the most points for one question?",q_si:"\u0d91\u0d9a \u0db4\u0dca\u200d\u0dbb\u0dc1\u0dca\u0db1\u0dba\u0d9a\u0dd2\u0db1\u0dca \u0dc0\u0dd0\u0da9\u0dd2\u0db8 points \u0d9c\u0db1\u0dca\u0db1 \u0db4\u0dd4\u0dbd\u0dd4\u0dc0\u0db1\u0dca \u0d9a\u0ddc\u0dc4\u0ddc\u0db8\u0daf?",options:["Answer correctly within 10 seconds","Answer after 25 seconds","Skip the question","Refresh the page"],options_si:["\u0dad\u0dad\u0dca\u0db4\u0dbb 10 \u0d87\u0dad\u0dd4\u0dc5\u0dad \u0dc4\u0dbb\u0dd2 \u0d8b\u0dad\u0dca\u0dad\u0dbb\u0dba \u0daf\u0dd3\u0dbd\u0dcf","\u0dad\u0dad\u0dca\u0db4\u0dbb 25\u0d9a\u0da7 \u0db4\u0dc3\u0dca\u0dc3\u0dda \u0d8b\u0dad\u0dca\u0dad\u0dbb \u0daf\u0dd3\u0dbd\u0dcf","\u0db4\u0dca\u200d\u0dbb\u0dc1\u0dca\u0db1\u0dba skip \u0d9a\u0dbb\u0dbd\u0dcf","Page \u0d91\u0d9a refresh \u0d9a\u0dbb\u0dbd\u0dcf"]}]}
+function pracQs(){return (window.PRACQ||[]).slice()}
 function pracRow(){var r=document.createElement("div");r.className="qrow prac";
   r.innerHTML="<div class='qt'><span></span><em></em></div><div class='qs'></div><button class='qb'>Try</button>";
-  r.querySelector("span").textContent="Practice round";r.querySelector("em").textContent="See how the timer and points work before you start.";r.querySelector(".qs").textContent="3 questions";
+  r.querySelector("span").textContent="Practice round";r.querySelector("em").textContent="See how the timer and points work before you start.";r.querySelector(".qs").textContent=(window.PRACQ||[]).length+" questions";
   var b=r.querySelector("button");b.setAttribute("aria-label","Try the practice round");b.onclick=function(){if(S.busy)return;if(QSET==="midnight")openLang(PRAC);else startPrac()};PRAC.row=r;PRAC.btn=b;return r}
 function startPrac(){clearInterval(S.timer);S.prac=true;S.cat=PRAC;S.attempt=null;S.answered=true;S.pi=-1;S.pscore=0;S.pright=0;S.PQ=pracQs();S.total=S.PQ.length;
   applyLang();$("play").classList.add("prac","loading");say("q","");$("opts").innerHTML="";say("fb","");say("prog","");$("clock").textContent="";show("play");nextQ()}
