@@ -12,6 +12,6 @@ window.PRACQ=[
   {q:"How can you get more rewards?",q_si:"වැඩිපුර rewards ගන්න පුලුවන් කොහොමද?",
    options:["Collect more points","Create more accounts","Answer slowly","Ask an admin"],
    options_si:["වැඩිපුර points එකතු කරලා","Accounts කිහිපයක් හදලා","හෙමින් උත්තර දීලා","Admin ගෙන් ඉල්ලලා"]},
-  {q:"If time runs out on a question, how many points do you get?",q_si:"Time ඉවර වුණොත් ඒ ප්‍රශ්නයට points කීයද?",
+  {q:"If time runs out on a question without selecting any answer, how many points do you get?",q_si:"උත්තරයක් තෝරන්නේ නැතුව time ඉවර වුණොත් ඒ ප්‍රශ්නයට points කීයද?",
    options:["0","10","20","25"],options_si:["0","10","20","25"]}
 ];
