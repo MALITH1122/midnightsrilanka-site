@@ -596,8 +596,24 @@ body.cs #soon{padding-top:76px!important}
 .wside .invc{margin:0;padding:16px 18px}
 .wside .invc p{font-size:.86rem;line-height:1.5}
 @media (max-width:900px){.wside{width:auto}}
+#iabar{position:fixed;left:12px;right:12px;bottom:12px;z-index:200000;background:#14141c;border:1px solid #3a3a52;border-radius:14px;padding:14px 14px 12px;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.6);max-width:520px;margin:0 auto}
+#iabar:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#1f3fd1,#8b45f5 60%,#ff7aa8,#ffb38a)}
+#iabar b{display:block;font-weight:500;font-size:.98rem;margin:0 26px 4px 0}
+#iabar p{margin:0 0 4px;font-size:.84rem;line-height:1.45;color:#b9bdd0}
+#iabar .si{color:#c8bfff}
+#iabar .row{display:flex;gap:8px;margin-top:10px}
+#iabar .row a,#iabar .row button{flex:1;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 8px;font:inherit;font-size:.88rem;font-weight:500;text-decoration:none;cursor:pointer;border:0}
+#iabar .go{background:linear-gradient(90deg,#1f3fd1,#1f3fd1 35%,#5b45f5 78%,#a84aae);color:#fff}
+#iabar .cp{background:#fff;color:#000}
+#iabar .x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;background:none;color:#9aa0b4;font-size:20px;line-height:1;cursor:pointer}
 </style>
 <script src="/assets/practice-q.js"></script>
+<script>
+(function(){var u=navigator.userAgent||"",ios=/iPhone|iPad|iPod/i.test(u);
+window.TGAPP=!!(window.TelegramWebviewProxy||window.TelegramWebview||/Telegram/i.test(u));
+window.INAPP=TGAPP||/FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari\//.test(u)&&!/CriOS|FxiOS|EdgiOS/.test(u));
+window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
+</script>
 </head>
 <body>
 <script>try{if(!/[?&]early=night7\b/.test(location.search)&&Date.now()<Date.parse("2026-12-11T19:30:00+05:30"))document.body.classList.add("cs")}catch(e){}</script>
@@ -971,7 +987,7 @@ function oauth(p){
 }
 $("b-discord").onclick=function(){oauth("discord")};
 $("b-x").onclick=function(){oauth("x")};
-$("b-google").onclick=function(){oauth("google")};
+$("b-google").onclick=function(){if(window.INAPP){say("amsg","Google sign-in doesn\u2019t work inside this app\u2019s browser. Use Email or Discord, or open this page in Chrome or Safari.");return}oauth("google")};
 /* Google's own sign-in button: the Google window then says "Sign in to midnightsrilanka.xyz" */
 var GCID="61307890090-o9i329hvgds7n9ncek9kk00vvjd3a47r.apps.googleusercontent.com",GSI_DONE=false;
 async function sha256hex(t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
@@ -1118,9 +1134,19 @@ function setTelegram(v,ok){var i=$("pmTg");
   if(TG_ON||ok){connectOnly(i,v,ok)}else{i.value=v||"";i.placeholder="yourname";i.readOnly=false;i.disabled=false;i.tabIndex=0;i.parentNode.classList.remove("lock","nc")}
   $("pmTgOk").classList.toggle("hide",!ok);$("pmTgConn").classList.toggle("hide",!!ok);$("pmTgConn").disabled=false;if(!ok)loadTgWidget()}
 var TG_BOT_ID=9097591836;
+function tgRedirect(){if(!window.INAPP)return false;
+  location.href="https://oauth.telegram.org/auth?bot_id="+TG_BOT_ID+"&origin="+encodeURIComponent(location.origin)+"&request_access=&return_to="+encodeURIComponent(location.origin+"/quiz/"+location.search);return true}
+(function(){var h=location.hash||"";if(h.indexOf("#tgAuthResult=")!==0)return;
+  var raw=h.slice(14).replace(/-/g,"+").replace(/_/g,"/");while(raw.length%4)raw+="=";
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  var user=null;try{user=JSON.parse(decodeURIComponent(escape(atob(raw))))}catch(e){}
+  if(!user||!user.hash)return;
+  var tries=0;(function go(){tries++;sb.auth.getSession().then(function(r){if(r.data&&r.data.session){onTelegramAuth(user).then(function(){var m=$("pmMsg").textContent;if(m){say("reqMsg",m)}})}else if(tries<20)setTimeout(go,500)})})();
+})();
 function loadTgWidget(){if(window.Telegram&&Telegram.Login||document.getElementById("tgjs"))return;var sc=document.createElement("script");sc.id="tgjs";sc.async=true;sc.onerror=function(){sc.remove()};sc.onload=function(){["pmMsg","reqMsg"].forEach(function(i){var m=$(i);if(m&&/still loading/.test(m.textContent))say(i,"Telegram is ready. Tap Connect again.")})};sc.src="https://telegram.org/js/telegram-widget.js?22";document.head.appendChild(sc)}
 loadTgWidget();
 $("pmTgConn").onclick=function(){
+  if(window.INAPP&&tgRedirect()){say("pmMsg","Opening Telegram\u2026");return}
   if(!(window.Telegram&&Telegram.Login)){say("pmMsg","Telegram is still loading. Try again in a moment.");loadTgWidget();return}
   var b=this;b.disabled=true;say("pmMsg","Opening Telegram\u2026");
   Telegram.Login.auth({bot_id:TG_BOT_ID,request_access:false},function(user){b.disabled=false;if(!user){say("pmMsg","Telegram login was cancelled.");return}onTelegramAuth(user)});
@@ -1257,6 +1283,7 @@ $("rDc").onclick=async function(){var b=this;b.disabled=true;say("reqMsg","Openi
   var r=hasDiscord()?await sb.auth.signInWithOAuth({provider:"discord",options:o}):await sb.auth.linkIdentity({provider:"discord",options:o});
   if(r.error){b.disabled=false;say("reqMsg","Could not open Discord. Try again.")}};
 $("rTg").onclick=function(){if(CONTACTS&&CONTACTS.telegram_verified){communityCheck(false,true);return}
+  if(window.INAPP){say("reqMsg","Opening Telegram\u2026");tgRedirect();return}
   if(!(window.Telegram&&Telegram.Login)){say("reqMsg","Telegram is still loading. Try again in a moment.");loadTgWidget();return}
   say("reqMsg","Opening Telegram\u2026");
   Telegram.Login.auth({bot_id:TG_BOT_ID,request_access:false},function(user){if(!user){say("reqMsg","Telegram login was cancelled.");return}say("reqMsg","");onTelegramAuth(user)})};
@@ -1518,5 +1545,21 @@ $("quit").onclick=function(){
 <script>(function(){var d=document.querySelector("details.mnav");if(!d)return;document.addEventListener("click",function(e){if(d.open&&(!d.contains(e.target)||e.target.closest("a")))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})})();</script>
 <script>(function(){try{var box=document.getElementById("snow");if(box){var h=window.innerHeight||800;for(var i=0;i<60;i++){var f=document.createElement("i"),z=2+Math.random()*3;f.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(6+Math.random()*8)+"s;animation-delay:-"+(Math.random()*12)+"s;--dx:"+(Math.random()*30-15)+"px;--h:"+(h+20)+"px;opacity:"+(.4+Math.random()*.5);box.appendChild(f)}}
 var T=Date.parse("2026-12-11T19:30:00+05:30"),w=document.getElementById("cdw");function p(n){return n<10?"0"+n:""+n}function tick(){var d=T-Date.now();if(d<=0){w.classList.add("hide");if(document.body.classList.contains("cs"))location.reload();return}var s=Math.floor(d/1000);document.getElementById("cdD").textContent=Math.floor(s/86400);document.getElementById("cdH").textContent=p(Math.floor(s%86400/3600));document.getElementById("cdM").textContent=p(Math.floor(s%3600/60));document.getElementById("cdS").textContent=p(s%60)}if(w){tick();setInterval(tick,1000)}}catch(e){}})()</script>
+<script>
+(function(){if(!window.INAPP)return;try{if(sessionStorage.getItem("msl_iab"))return}catch(e){}
+  var url=location.origin+location.pathname+location.search,d=document.createElement("div");d.id="iabar";d.setAttribute("role","dialog");d.setAttribute("aria-label","Open in your browser");
+  var how=IS_IOS?"Tap \u22ef at the top, then Open in Safari.":"Tap \u22ee at the top, then Open in browser.";
+  d.innerHTML="<button class='x' aria-label='Close'>\u00d7</button><b>Open in your browser for the smoothest sign-in</b><p></p><p class='si'>Chrome \u0dc4\u0ddd Safari \u0d91\u0d9a\u0dd9\u0db1\u0dca open \u0d9a\u0dc5\u0ddc\u0dad\u0dca Google, Discord, Telegram, X connect \u0d9a\u0dbb\u0db1\u0dca\u0db1 \u0dbd\u0dda\u0dc3\u0dd2\u0dba\u0dd2.</p><div class='row'><a class='go'></a><button class='cp'>Copy link</button></div>";
+  d.querySelector("p").textContent="Some sign-ins don\u2019t work inside "+(window.TGAPP?"Telegram\u2019s":"this app\u2019s")+" browser. "+how;
+  var go=d.querySelector(".go");
+  if(IS_ANDROID){go.textContent="Open in Chrome";go.href="intent://"+location.host+location.pathname+location.search+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(url)+";end"}
+  else if(IS_IOS){go.textContent="Open in Safari";go.href="x-safari-"+url}
+  else go.remove();
+  d.querySelector(".cp").onclick=function(){var b=this;function ok(){b.textContent="Copied \u2713"}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,function(){prompt("Copy this link",url)});else prompt("Copy this link",url)};
+  d.querySelector(".x").onclick=function(){d.remove();try{sessionStorage.setItem("msl_iab","1")}catch(e){}};
+  document.body.appendChild(d);
+})();
+</script>
 </body>
 </html>
