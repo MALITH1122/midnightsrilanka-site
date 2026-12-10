@@ -863,7 +863,7 @@ function startPrac(){clearInterval(S.timer);S.prac=true;S.cat=PRAC;S.attempt=nul
   applyLang();$("play").classList.add("prac","loading");say("q","");$("opts").innerHTML="";say("fb","");say("prog","");$("clock").textContent="";show("play");nextQ()}
 function pracNext(){var pl=$("play");S.pi++;
   if(S.pi>=S.PQ.length){pl.classList.remove("loading");finish();return}
-  var b=S.PQ[S.pi],ord=[0,1,2,3].sort(function(){return Math.random()-.5}),q={q:b.q,q_si:b.q_si,options:ord.map(function(k){return b.options[k]}),options_si:ord.map(function(k){return b.options_si[k]})};
+  var b=S.PQ[S.pi],ord=[0,1,2,3].sort(function(){return Math.random()-.5}),q={q:b.q,q_si:b.q_si,options:ord.map(function(k){return b.options[k]}),options_si:ord.map(function(k){return b.options_si[k]===b.options[k]?"":b.options_si[k]})};
   S.pans=ord.indexOf(0);S.i=S.pi;S.t=SECS;$("bar").style.opacity="";
   setTimeout(function(){say("prog","Question "+(S.pi+1)+" of "+S.total);say("fb","");$("fb").className="mute";buildQ(q);tick();
     requestAnimationFrame(function(){pl.classList.remove("loading");S.locked=false;
@@ -872,7 +872,7 @@ function pracPick(k){var kids=$("opts").children,el=SECS-S.t,ok=k===S.pans,pts=!
   kids[S.pans].classList.add("ok");if(k>=0&&!ok)kids[k].classList.add("bad");
   if(ok){S.pscore+=pts;S.pright++}
   var fb=$("fb");fb.className="mute "+(ok?"pg":"pb");
-  fb.textContent=k<0?"Time is up.":ok?"Right! +"+pts+" points":"Not quite.";
+  fb.textContent=k<0?"Time is up.":ok?"Right! +"+pts+" points":"Sorry, wrong answer!";
   $("next").textContent=S.i+1>=S.total?"See results":"Next question";$("next").classList.remove("inv");$("next").focus({preventScroll:true})}
 function endPrac(){S.prac=false;$("play").classList.remove("prac")}
 function buildRows(){$("grid").textContent="";if(QSET==="midnight")$("grid").appendChild(pracRow());CATS.forEach(function(c){
