@@ -1513,7 +1513,7 @@ async function pick(k){
   for(var j=0;j<kids.length;j++)kids[j].disabled=true;
   if(k>=0)kids[k].classList.add("sel");$("bar").classList.remove("low");$("clock").classList.remove("low");$("bar").style.opacity=".4";
   if(S.prac){pracPick(k);return}
-  say("fb",k<0?"Time is up.":"Saving your answer\u2026");
+  $("fb").className="mute";say("fb",k<0?"Time is up.":"Saving your answer\u2026");
   var r=await sb.rpc("submit_answer",{p_attempt:S.attempt,p_index:S.i,p_choice:k});
   if(r.error){say("fb","Could not save your answer. Check your connection and refresh.");return}
   if(!S.answered){S.answered=true}
