@@ -27,6 +27,7 @@ html,body{margin:0;background:#000;color:#fff;font-family:Outfit,system-ui,sans-
 .opt{display:block;width:100%;text-align:left;background:transparent;border:1px solid #2e2e3e;border-radius:8px;padding:12px 14px;color:#fff;font:inherit;margin-bottom:8px;cursor:pointer}
 .opt .ls{font-size:.82rem;color:#c9c9d6;margin-top:3px}
 .opt:hover:not(:disabled){border-color:#fff}.opt:disabled{cursor:default}
+.opt.sel{border-color:#3b3cf0;background:rgba(31,63,209,.18);box-shadow:inset 3px 0 0 #8b45f5}
 .opt.ok{border-color:#2fbf7f;background:rgba(47,191,127,.14);box-shadow:inset 3px 0 0 #2fbf7f}
 .opt.bad{border-color:#ff5c7a;background:rgba(255,92,122,.12);box-shadow:inset 3px 0 0 #ff5c7a}
 .l-en .ls{display:none}.l-si .le{display:none}.l-si .ls{display:block;margin-top:0;color:#fff;font-size:inherit}.l-si .opt .ls{color:#fff;font-size:inherit}
@@ -69,7 +70,7 @@ h2{margin:6px 0 6px;font-weight:500;font-size:1.35rem}
 </div>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},SECS=30,Q=[],i=-1,t=0,tm=null,ans=0,score=0,right=0,locked=true,LANG="both";
+var sel=-1,$=function(i){return document.getElementById(i)},SECS=30,Q=[],i=-1,t=0,tm=null,ans=0,score=0,right=0,locked=true,LANG="both";
 try{var l=localStorage.getItem("msl_lang");if(l==="en"||l==="si"||l==="both")LANG=l}catch(e){}
 function sz(){try{parent.postMessage({pqh:Math.ceil($("app").getBoundingClientRect().height)+2},location.origin)}catch(e){}}
 function lang(){var a=$("app");a.classList.remove("l-both","l-en","l-si");a.classList.add("l-"+LANG);var b=$("lsw").children;for(var k=0;k<b.length;k++)b[k].setAttribute("aria-pressed",b[k].dataset.m===LANG?"true":"false");sz()}
@@ -82,10 +83,12 @@ function next(){clearInterval(tm);i++;if(i>=Q.length){end();return}
   var b=Q[i],ord=[0,1,2,3].sort(function(){return Math.random()-.5});ans=ord.indexOf(0);
   $("prog").textContent="Question "+(i+1)+" of "+Q.length;
   var q=$("q");q.textContent="";q.appendChild(sp("le",b.q));q.appendChild(sp("ls",b.q_si));
-  var o=$("opts");o.innerHTML="";ord.forEach(function(k,n){var e=document.createElement("button");e.className="opt";e.appendChild(sp("le",b.options[k]));if(b.options_si[k]!==b.options[k])e.appendChild(sp("ls",b.options_si[k]));e.onclick=function(){pick(n)};o.appendChild(e)});
-  $("fb").textContent="";$("fb").className="fb";$("next").classList.add("hide");
+  var o=$("opts");o.innerHTML="";ord.forEach(function(k,n){var e=document.createElement("button");e.className="opt";e.appendChild(sp("le",b.options[k]));if(b.options_si[k]!==b.options[k])e.appendChild(sp("ls",b.options_si[k]));e.onclick=function(){choose(n)};o.appendChild(e)});
+  $("fb").textContent="";$("fb").className="fb";$("next").classList.add("hide");sel=-1;
   t=SECS;tick();locked=false;sz();
-  tm=setInterval(function(){t=Math.max(0,t-0.1);tick();if(t<=0)pick(-1)},100)}
+  tm=setInterval(function(){t=Math.max(0,t-0.1);tick();if(t<=0)pick(sel>=0?sel:-1)},100)}
+function choose(k){if(locked)return;var kids=$("opts").children;for(var j=0;j<kids.length;j++)kids[j].classList.toggle("sel",j===k);sel=k;
+  var n=$("next");n.textContent="Submit answer";n.classList.remove("hide");$("fb").className="fb";$("fb").textContent="You can change your answer until you submit.";sz()}
 function pick(k){if(locked)return;locked=true;clearInterval(tm);
   var kids=$("opts").children,el=SECS-t,ok=k===ans,pts=!ok?0:el<=10?25:el<=15?23:el<=20?21:20;
   for(var j=0;j<kids.length;j++)kids[j].disabled=true;
@@ -94,7 +97,7 @@ function pick(k){if(locked)return;locked=true;clearInterval(tm);
   var f=$("fb");f.className="fb "+(ok?"g":"b");f.textContent=k<0?"Time is up. 0 points.":ok?"Right! +"+pts+" points":"Sorry, wrong answer!";
   var n=$("next");n.textContent=i+1>=Q.length?"See results":"Next question";n.classList.remove("hide");sz()}
 function end(){$("score").textContent=score+" practice points";$("detail").textContent=right+" of "+Q.length+" correct. Practice points don’t count. In the real quiz, faster right answers earn 25, 23, 21 or 20 points.";view("end")}
-$("go").onclick=start;$("again").onclick=start;$("next").onclick=next;
+$("go").onclick=start;$("again").onclick=start;$("next").onclick=function(){if(!locked){if(sel>=0)pick(sel);return}next()};
 lang();view("intro");addEventListener("resize",sz);addEventListener("load",sz);
 })();
 </script>

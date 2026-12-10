@@ -917,7 +917,7 @@ function pracNext(){var pl=$("play");S.pi++;
   S.pans=ord.indexOf(0);S.i=S.pi;S.t=SECS;$("bar").style.opacity="";
   setTimeout(function(){say("prog","Question "+(S.pi+1)+" of "+S.total);say("fb","");$("fb").className="mute";buildQ(q);tick();
     requestAnimationFrame(function(){pl.classList.remove("loading");S.locked=false;
-      S.timer=setInterval(function(){S.t=Math.max(0,S.t-0.1);tick();if(S.t<=0)pick(-1)},100)})},220)}
+      S.timer=setInterval(function(){S.t=Math.max(0,S.t-0.1);tick();if(S.t<=0)pick(S.sel>=0?S.sel:-1)},100)})},220)}
 function pracPick(k){var kids=$("opts").children,el=SECS-S.t,ok=k===S.pans,pts=!ok?0:el<=10?25:el<=15?23:el<=20?21:20;
   kids[S.pans].classList.add("ok");if(k>=0&&!ok)kids[k].classList.add("bad");
   if(ok){S.pscore+=pts;S.pright++}
@@ -1481,7 +1481,7 @@ function lspan(c,t){var e=document.createElement("span");e.className=c;e.textCon
 function buildQ(q){if($("lgm").classList.contains("on"))setTimeout(closeLang,0);
   var qe=$("q");qe.textContent="";qe.classList.toggle("nol",!q.q_si);qe.appendChild(lspan("le",q.q));if(q.q_si)qe.appendChild(lspan("ls",q.q_si));
   var o=$("opts");o.innerHTML="";
-  q.options.forEach(function(t,k){var b=document.createElement("button");b.className="opt";var si=q.options_si&&q.options_si[k];if(!si||!q.q_si)b.classList.add("nol");b.appendChild(lspan("le",t));if(si&&q.q_si)b.appendChild(lspan("ls",si));b.onclick=function(){pick(k)};o.appendChild(b)})
+  q.options.forEach(function(t,k){var b=document.createElement("button");b.className="opt";var si=q.options_si&&q.options_si[k];if(!si||!q.q_si)b.classList.add("nol");b.appendChild(lspan("le",t));if(si&&q.q_si)b.appendChild(lspan("ls",si));b.onclick=function(){choose(k)};o.appendChild(b)});S.sel=-1;S.sub=false
 ;fitPhone()}
 function fitPhone(){try{if(!window.matchMedia("(max-width:560px)").matches)return;requestAnimationFrame(function(){var o=$("opts").lastElementChild;if(!o)return;var b=o.getBoundingClientRect().bottom,need=b-(innerHeight-8);if(need>0){var top=$("play").getBoundingClientRect().top+scrollY-8;window.scrollTo(0,Math.min(top,scrollY+need))}})}catch(e){}}
 async function nextQ(){
@@ -1499,7 +1499,7 @@ async function nextQ(){
   say("fb","");buildQ(q);
   tick();
   requestAnimationFrame(function(){pl.classList.remove("loading");S.locked=false;
-    S.timer=setInterval(function(){S.t=Math.max(0,S.t-0.1);tick();if(S.t<=0){if(S.i===0&&!S.answered)missed();else pick(-1)}},100)})
+    S.timer=setInterval(function(){S.t=Math.max(0,S.t-0.1);tick();if(S.t<=0){if(S.sel>=0)pick(S.sel);else if(S.i===0&&!S.answered)missed();else pick(-1)}},100)})
 }
 function tick(){
   $("fill").style.width=(S.t/SECS*100)+"%";
@@ -1507,8 +1507,11 @@ function tick(){
   $("clock").textContent=Math.ceil(S.t);
   $("clock").classList.toggle("low",S.t<=4)
 }
+function choose(k){if(S.locked)return;var kids=$("opts").children;for(var j=0;j<kids.length;j++)kids[j].classList.toggle("sel",j===k);
+  S.sel=k;S.sub=true;var n=$("next");n.textContent="Submit answer";n.classList.add("subm");n.classList.remove("inv");
+  $("fb").className="mute";say("fb","You can change your answer until you submit.")}
 async function pick(k){
-  if(S.locked)return;S.locked=true;clearInterval(S.timer);
+  if(S.locked)return;S.locked=true;S.sub=false;$("next").classList.remove("subm");$("next").classList.add("inv");clearInterval(S.timer);
   var kids=$("opts").children;
   for(var j=0;j<kids.length;j++)kids[j].disabled=true;
   if(k>=0)kids[k].classList.add("sel");$("bar").classList.remove("low");$("clock").classList.remove("low");$("bar").style.opacity=".4";
@@ -1521,7 +1524,7 @@ async function pick(k){
   $("next").textContent=S.i+1>=S.total?"See results":"Next question";
   $("next").classList.remove("inv");$("next").focus({preventScroll:true})
 }
-$("next").onclick=function(){if(S.i+1>=S.total)finish();else nextQ()};
+$("next").onclick=function(){if(S.sub&&!S.locked){pick(S.sel);return}if(!S.locked)return;if(S.i+1>=S.total)finish();else nextQ()};
 async function finish(){
   show("end");$("retry").classList.add("hide");
   if(S.prac){endPrac();S.prac=true;say("etitle","Practice complete");say("escore",S.pscore+" practice points");
