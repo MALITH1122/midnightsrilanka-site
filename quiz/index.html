@@ -537,6 +537,26 @@ body.cs #soon{padding-top:76px!important}
  #lgm .lgbox>p.mute{display:none}
  #lgm .pdeco{display:none}
 }
+
+/* ---- question window fits one phone screen (layout A) ---- */
+@media (max-width:560px){
+ #play{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:14px 14px 96px;min-height:0}
+ #play>.top{display:contents}
+ #play .back{grid-column:1;grid-row:1;margin:0;font-size:0;white-space:nowrap}
+ #play .back:before{content:"\2190  Topics";font-size:.85rem}
+ #play #prog{grid-column:2;grid-row:1;justify-self:end;text-align:right;font-size:.8rem;line-height:1.3}
+ #play .clock{grid-column:1;grid-row:2;font-size:2.1rem;margin:10px 0 0;min-width:2.6ch}
+ #play .bar{grid-column:2;grid-row:2;margin-top:10px;align-self:center}
+ #play .lsw{grid-column:1/-1;grid-row:3;margin:10px 0 0;width:100%;justify-content:space-between}
+ #play .lsw button{flex:1;padding:6px 4px;font-size:.76rem}
+ #play .qbody{grid-column:1/-1;grid-row:4}
+ #play .q{font-size:1.15rem;margin:14px 0 12px;line-height:1.3}
+ #play .q .ls{font-size:.82em!important;margin-top:4px!important}
+ #play .opts{gap:8px}
+ #play .opt{padding:10px 12px;font-size:.96rem;line-height:1.3}
+ #play .opt .ls{font-size:.82rem!important;margin-top:2px!important}
+ #play #fb{margin-top:8px!important;font-size:.85rem}
+}
 </style>
 </head>
 <body>
@@ -1348,7 +1368,8 @@ function buildQ(q){if($("lgm").classList.contains("on"))setTimeout(closeLang,0);
   var qe=$("q");qe.textContent="";qe.classList.toggle("nol",!q.q_si);qe.appendChild(lspan("le",q.q));if(q.q_si)qe.appendChild(lspan("ls",q.q_si));
   var o=$("opts");o.innerHTML="";
   q.options.forEach(function(t,k){var b=document.createElement("button");b.className="opt";var si=q.options_si&&q.options_si[k];if(!si||!q.q_si)b.classList.add("nol");b.appendChild(lspan("le",t));if(si&&q.q_si)b.appendChild(lspan("ls",si));b.onclick=function(){pick(k)};o.appendChild(b)})
-}
+;fitPhone()}
+function fitPhone(){try{if(!window.matchMedia("(max-width:560px)").matches)return;requestAnimationFrame(function(){var o=$("opts").lastElementChild;if(!o)return;var b=o.getBoundingClientRect().bottom,need=b-(innerHeight-8);if(need>0){var top=$("play").getBoundingClientRect().top+scrollY-8;window.scrollTo(0,Math.min(top,scrollY+need))}})}catch(e){}}
 async function nextQ(){
   S.locked=true;clearInterval(S.timer);
   var pl=$("play");
