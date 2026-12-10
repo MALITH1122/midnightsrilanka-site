@@ -562,6 +562,16 @@ body.cs #soon{padding-top:76px!important}
 @keyframes nxtGlow{0%{box-shadow:inset 0 0 0 1px rgba(139,69,245,0);background:transparent}25%{box-shadow:inset 0 0 0 1px rgba(139,69,245,.9);background:rgba(91,69,245,.14)}100%{box-shadow:inset 0 0 0 1px rgba(139,69,245,0);background:transparent}}
 .qrow.nxthl{animation:nxtGlow 2.2s ease;border-radius:10px}
 @media (prefers-reduced-motion:reduce){.qrow.nxthl{animation:none;background:rgba(91,69,245,.14)}}
+
+/* ---- phone: all 6 topics in one look (layout B) ---- */
+@media (max-width:560px){
+ #grid .qrow{display:grid;grid-template-columns:1fr auto;column-gap:10px;row-gap:4px;align-items:center;padding:10px 2px}
+ #grid .qrow .qt{grid-column:1;grid-row:1;min-width:0}
+ #grid .qrow .qt span{font-size:.98rem;line-height:1.25}
+ #grid .qrow .qt em{display:none}
+ #grid .qrow .qs{grid-column:1;grid-row:2;margin:0;justify-self:start;border:0!important;padding:0!important;background:none!important;box-shadow:none!important;font-size:.8rem;color:#9aa3c7;gap:6px}
+ #grid .qrow .qb{grid-column:2;grid-row:1/3;padding:8px 14px;min-width:84px;font-size:.92rem}
+}
 </style>
 </head>
 <body>
@@ -1426,7 +1436,7 @@ $("retry").onclick=finish;
 $("nextq").onclick=function(){show("home");
   var L=ACT(),i=Math.max(0,L.findIndex(function(c){return S.cat&&c.id===S.cat.id})),nx=null;
   for(var k=1;k<=L.length&&!nx;k++){var c=L[(i+k)%L.length];if(!PLAYED[c.id]&&!c.soon)nx=c}
-  setTimeout(function(){var row=nx?nx.row:$("grid"),r=row.getBoundingClientRect(),y=r.top+scrollY-Math.max(12,(innerHeight-r.height)/2);
+  setTimeout(function(){var row=nx?nx.row:$("grid"),r=row.getBoundingClientRect(),y=r.top+scrollY-Math.max(12,(innerHeight-r.height)/2);var tr=$("grid").parentNode.querySelector(".tabrow");if(tr&&window.matchMedia("(max-width:560px)").matches){var hd=document.querySelector("header");y=tr.getBoundingClientRect().top+scrollY-((hd&&getComputedStyle(hd).position!=="static")?hd.offsetHeight+8:8)}
     try{window.scrollTo({top:Math.max(0,y),behavior:"smooth"})}catch(e){window.scrollTo(0,y)}
     if(nx){nx.row.classList.remove("nxthl");void nx.row.offsetWidth;nx.row.classList.add("nxthl");setTimeout(function(){nx.row.classList.remove("nxthl")},2400);try{nx.btn.focus({preventScroll:true})}catch(e){}}},60)};
 $("toLB").onclick=function(){show("home");loadLB();$("lb").scrollIntoView()};
