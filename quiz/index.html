@@ -166,11 +166,11 @@ main .mdl .btn{margin:0}
 
 /* ---- Next question button stays at the bottom of the screen ---- */
 #play{padding-bottom:96px}
-#play #next{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:60;margin:0;min-width:min(320px,calc(100vw - 32px));text-align:center;transform:translateX(-50%);border:0;border-radius:10px;background:linear-gradient(90deg,#1f3fd1,#3b3cf0 40%,#8b45f5 78%,#d94b9b);box-shadow:0 8px 28px rgba(110,70,240,.38);transition:transform .25s ease,opacity .25s ease}
-#play #next:hover{filter:brightness(1.1);background:linear-gradient(90deg,#1f3fd1,#3b3cf0 40%,#8b45f5 78%,#d94b9b)}
-#play #next:after{content:"\2192";display:inline-block;margin-left:8px;transition:transform .2s}#play #next:hover:after{transform:translateX(3px)}
-#play #next.inv{visibility:hidden;opacity:0;transform:translate(-50%,140%);transition:transform .2s ease,opacity .2s ease,visibility 0s .2s}
-@media (prefers-reduced-motion:reduce){#play #next{transition:none}}
+body #next{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:60;margin:0;min-width:min(320px,calc(100vw - 32px));text-align:center;transform:translateX(-50%);border:0;border-radius:10px;background:linear-gradient(90deg,#1f3fd1,#3b3cf0 40%,#8b45f5 78%,#d94b9b);box-shadow:0 8px 28px rgba(110,70,240,.38);transition:transform .25s ease,opacity .25s ease}
+body #next:hover{filter:brightness(1.1);background:linear-gradient(90deg,#1f3fd1,#3b3cf0 40%,#8b45f5 78%,#d94b9b)}
+body #next:after{content:"\2192";display:inline-block;margin-left:8px;transition:transform .2s}body #next:hover:after{transform:translateX(3px)}
+body #next.inv{visibility:hidden;opacity:0;transform:translate(-50%,140%);transition:transform .2s ease,opacity .2s ease,visibility 0s .2s}
+@media (prefers-reduced-motion:reduce){body #next{transition:none}}
 
 /* ---- question window: dusk line + palm coast ---- */
 #play{position:relative;overflow:hidden}
@@ -181,7 +181,7 @@ main .mdl .btn{margin:0}
 #play .pdeco{position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;z-index:0}
 #play .pdeco svg{display:block;width:100%;height:100%}
 #play>*:not(.pdeco){position:relative;z-index:1}
-#play #next{position:fixed}
+body #next{position:fixed}
 
 /* ---- language chooser: dusk line + palm coast ---- */
 #lgm .lgbox{position:relative;overflow:hidden;padding-bottom:84px}
@@ -195,7 +195,8 @@ main .mdl .btn{margin:0}
 #lgm #lgC{border-radius:10px}
 #lgm{z-index:100000;overflow-y:auto}
 body:has(.mdl.on) main{z-index:20}
-body:has(#play:not(.hide)) footer{z-index:0}
+body:has(#play:not(.hide)) footer{display:none}
+body:not(:has(#play:not(.hide))) #next{display:none!important}
 @media (max-width:560px),(max-height:760px){#lgm{place-items:start center;padding:12px}#lgm .lgbox{margin:auto 0}}
 
 /* ---- results screen: dusk line + palm coast ---- */
@@ -1151,6 +1152,7 @@ var TG_ON=true;
 function setTelegram(v,ok){var i=$("pmTg");
   if(TG_ON||ok){connectOnly(i,v,ok)}else{i.value=v||"";i.placeholder="yourname";i.readOnly=false;i.disabled=false;i.tabIndex=0;i.parentNode.classList.remove("lock","nc")}
   $("pmTgOk").classList.toggle("hide",!ok);$("pmTgConn").classList.toggle("hide",!!ok);$("pmTgConn").disabled=false;if(!ok)loadTgWidget()}
+try{document.body.appendChild($("next"))}catch(e){}
 var TG_BOT_ID=9097591836;
 function tgRedirect(){if(!window.INAPP)return false;
   location.href="https://oauth.telegram.org/auth?bot_id="+TG_BOT_ID+"&origin="+encodeURIComponent(location.origin)+"&request_access=&return_to="+encodeURIComponent(location.origin+"/quiz/"+location.search);return true}
