@@ -584,8 +584,13 @@ body.cs #soon{padding-top:76px!important}
 .qrow.prac .qs,#grid .qrow.prac .qs{color:#f2c66d!important}
 .ptag{display:none;margin-right:8px;font-size:.72rem;font-weight:500;color:#f7c873;border:1px solid rgba(247,200,115,.5);border-radius:6px;padding:1px 7px;vertical-align:1px}
 #play.prac .ptag{display:inline-block}
-#play .opt.ok{border-color:#2fbf7f!important;background:rgba(47,191,127,.14)!important;box-shadow:inset 3px 0 0 #2fbf7f!important}
-#play .opt.bad{border-color:#ff5c7a!important;background:rgba(255,92,122,.12)!important;box-shadow:inset 3px 0 0 #ff5c7a!important}
+#play .opt.ok,#play .opt.bad{position:relative;padding-right:52px!important;background:transparent!important;box-shadow:none!important;opacity:1}
+#play .opt.ok{border-color:#2fbf7f!important}
+#play .opt.bad{border-color:#ff6b8a!important}
+#play .opt.ok:after,#play .opt.bad:after{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;line-height:1}
+#play .opt.ok:after{content:"\2713";background:#2fbf7f;color:#06281a}
+#play .opt.bad:after{content:"\2715";background:#ff6b8a;color:#3a0a14}
+#play .opt.dim{opacity:.4}
 #fb.pg{color:#7fe0b0}#fb.pb{color:#ff9fb2}
 .invc #invCopy{border-radius:10px!important}
 .qey{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#8f9bff;margin:0 0 8px}
@@ -919,7 +924,7 @@ function pracNext(){var pl=$("play");S.pi++;
     requestAnimationFrame(function(){pl.classList.remove("loading");S.locked=false;
       S.timer=setInterval(function(){S.t=Math.max(0,S.t-0.1);tick();if(S.t<=0)pick(S.sel>=0?S.sel:-1)},100)})},220)}
 function pracPick(k){var kids=$("opts").children,el=SECS-S.t,ok=k===S.pans,pts=!ok?0:el<=10?25:el<=15?23:el<=20?21:20;
-  kids[S.pans].classList.add("ok");if(k>=0&&!ok)kids[k].classList.add("bad");
+  kids[S.pans].classList.add("ok");if(k>=0&&!ok)kids[k].classList.add("bad");for(var j=0;j<kids.length;j++)if(j!==S.pans&&j!==k)kids[j].classList.add("dim");
   if(ok){S.pscore+=pts;S.pright++}
   var fb=$("fb");fb.className="mute "+(ok?"pg":"pb");
   fb.textContent=k<0?"Time is up.":ok?"Right! +"+pts+" points":"Sorry, wrong answer!";

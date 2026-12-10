@@ -28,8 +28,13 @@ html,body{margin:0;background:#000;color:#fff;font-family:Outfit,system-ui,sans-
 .opt .ls{font-size:.82rem;color:#c9c9d6;margin-top:3px}
 .opt:hover:not(:disabled){border-color:#fff}.opt:disabled{cursor:default}
 .opt.sel{border-color:#3b3cf0;background:rgba(31,63,209,.18);box-shadow:inset 3px 0 0 #8b45f5}
-.opt.ok{border-color:#2fbf7f;background:rgba(47,191,127,.14);box-shadow:inset 3px 0 0 #2fbf7f}
-.opt.bad{border-color:#ff5c7a;background:rgba(255,92,122,.12);box-shadow:inset 3px 0 0 #ff5c7a}
+.opt.ok,.opt.bad{position:relative;padding-right:52px!important;background:transparent!important;box-shadow:none!important;opacity:1}
+.opt.ok{border-color:#2fbf7f!important}
+.opt.bad{border-color:#ff6b8a!important}
+.opt.ok:after,.opt.bad:after{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;line-height:1}
+.opt.ok:after{content:"\2713";background:#2fbf7f;color:#06281a}
+.opt.bad:after{content:"\2715";background:#ff6b8a;color:#3a0a14}
+.opt.dim{opacity:.4}
 .l-en .ls{display:none}.l-si .le{display:none}.l-si .ls{display:block;margin-top:0;color:#fff;font-size:inherit}.l-si .opt .ls{color:#fff;font-size:inherit}
 .fb{min-height:1.4em;margin:8px 0 14px;font-size:.95rem;color:#9aa0b4}.fb.g{color:#7fe0b0}.fb.b{color:#ff9fb2}
 .btn{display:inline-block;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:500;color:#fff;cursor:pointer;text-decoration:none;background:linear-gradient(90deg,#1f3fd1,#1f3fd1 35%,#5b45f5 78%,#a84aae)}
@@ -92,7 +97,7 @@ function choose(k){if(locked)return;var kids=$("opts").children;for(var j=0;j<ki
 function pick(k){if(locked)return;locked=true;clearInterval(tm);
   var kids=$("opts").children,el=SECS-t,ok=k===ans,pts=!ok?0:el<=10?25:el<=15?23:el<=20?21:20;
   for(var j=0;j<kids.length;j++)kids[j].disabled=true;
-  kids[ans].classList.add("ok");if(k>=0&&!ok)kids[k].classList.add("bad");
+  kids[ans].classList.add("ok");if(k>=0&&!ok)kids[k].classList.add("bad");for(var j=0;j<kids.length;j++)if(j!==ans&&j!==k)kids[j].classList.add("dim");
   if(ok){score+=pts;right++}
   var f=$("fb");f.className="fb "+(ok?"g":"b");f.textContent=k<0?"Time is up. 0 points.":ok?"Right! +"+pts+" points":"Sorry, wrong answer!";
   var n=$("next");n.textContent=i+1>=Q.length?"See results":"Next question";n.classList.remove("hide");sz()}
