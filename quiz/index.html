@@ -899,7 +899,7 @@ function qlen(){return QSET==="midnight"?5:10}
 function maxq(){return V2?qlen()*25+10:250}
 function syncLen(){LEN=qlen();MAXQ=maxq();["n","qpt","pbn","pbn2"].forEach(function(i){var e=$(i);if(e)e.textContent=LEN});var a=$("mxT"),b=$("mxA");if(a)a.textContent=MAXQ;if(b)b.textContent=MAXQ*6;S.total=LEN}
 function applySet(name){if(!SETS[name])name="crypto";var changed=name!==QSET||!$("grid").children.length;QSET=name;CATS=SETS[name].cats;syncLen();
-  var qt=$("qTitle");if(name==="midnight"){qt.innerHTML='<span class="qey"><i class="qlive"></i>Midnight Sri Lanka \u00b7 Season 1</span><span class="qgr">Midnight Quiz Series</span>'}else qt.textContent=SETS[name].title;var wn=$("wnote");if(wn)wn.classList.toggle("hide",name!=="crypto");$("qLead").textContent=SETS[name].lead;if(changed){buildRows();if(typeof renderCards==="function"&&USER)renderCards()}}
+  var qt=$("qTitle");if(name==="midnight"){qt.innerHTML='<span class="qey">Midnight Sri Lanka \u00b7 Season 1</span><span class="qgr">Midnight Quiz Series</span>'}else qt.textContent=SETS[name].title;var wn=$("wnote");if(wn)wn.classList.toggle("hide",name!=="crypto");$("qLead").textContent=SETS[name].lead;if(changed){buildRows();if(typeof renderCards==="function"&&USER)renderCards()}}
 buildRows();
 var SB_URL="https://pesyetsbbjmprpwpdvze.supabase.co",SB_KEY="sb_publishable_aMZJN7rKW2or4of-FdoV_g_hu8Zi3hK";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
