@@ -632,6 +632,7 @@ html.inapp .authcard h1{font-size:1.4rem!important;margin:0 0 6px!important}html
 #iabar .row+.row{margin-top:8px}
 .iabrow .cp{background:#fff;color:#000}
 #iabar .x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;background:none;color:#9aa0b4;font-size:20px;line-height:1;cursor:pointer}
+#play{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -1500,7 +1501,7 @@ async function nextQ(){
   var wait=220-(Date.now()-t0);if(wait>0)await new Promise(function(res){setTimeout(res,wait)});
   if(r.error&&/no more questions/.test(r.error.message||"")){pl.classList.remove("loading");finish();return}
   if(r.error){say("q","Could not load the next question. Go back to the topics and try again.");$("opts").innerHTML="";pl.classList.remove("loading");return}
-  var q=r.data;S.total=q.total;S.i=q.index;S.t=SECS;$("bar").style.opacity="";
+  var q=r.data;S.total=q.total;S.i=q.index;S.t=SECS;S.lv=0;$("bar").style.opacity="";
   say("prog",S.cat.name+" \u00b7 Question "+(q.index+1)+" of "+q.total);
   say("fb","");buildQ(q);
   tick();
@@ -1523,7 +1524,7 @@ async function pick(k){
   if(k>=0)kids[k].classList.add("sel");$("bar").classList.remove("low");$("clock").classList.remove("low");$("bar").style.opacity=".4";
   if(S.prac){pracPick(k);return}
   $("fb").className="mute";say("fb",k<0?"Time is up.":"Saving your answer\u2026");
-  var r=await sb.rpc("submit_answer",{p_attempt:S.attempt,p_index:S.i,p_choice:k});
+  var r=await sb.rpc("submit_answer",{p_attempt:S.attempt,p_index:S.i,p_choice:k,p_leaves:S.lv||0});
   if(r.error){say("fb","Could not save your answer. Check your connection and refresh.");return}
   if(!S.answered){S.answered=true}
   say("fb",k<0?"Time is up.":"Submitted!");$("fb").className=k<0?"mute":"mute pg";
@@ -1601,6 +1602,13 @@ function tick(){if(isNaN(T))return;var d=T-Date.now();if(d<=0){w.classList.add("
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,function(){prompt("Copy this link",url)});else prompt("Copy this link",url)};
   d.querySelector(".x").onclick=function(){d.remove();try{sessionStorage.setItem("msl_iab","1")}catch(e){}};
   document.documentElement.classList.add("inapp");(function(){var h=document.querySelector("#step1 h1");if(!h)return;var pl=document.createElement("div");pl.className="tgpill";pl.innerHTML="<i></i><span></span>";pl.querySelector("span").textContent=window.TGAPP?"You\u2019re in Telegram\u2019s browser":"You\u2019re in an app\u2019s browser";h.before(pl)})();var rw=d.querySelector(".row");rw.className="row iabrow";var tw=document.getElementById("tgwhy");if(tw){tw.after(rw);var sp=document.createElement("div");sp.className="iabsep";sp.setAttribute("aria-hidden","true");rw.after(sp)}var w=document.getElementById("tgwhy");if(w){w.textContent="";var e1=document.createElement("span");e1.className="en";e1.textContent="Telegram\u2019s browser blocks some sign-ins. Open in Chrome or Safari.";var e2=document.createElement("span");e2.textContent="Telegram app \u0d91\u0d9a\u0dda browser \u0d91\u0d9a \u0dc3\u0db8\u0dc4\u0dbb sign-in block \u0d9a\u0dbb\u0db1 \u0db1\u0dd2\u0dc3\u0dcf quiz \u0d91\u0d9a Chrome \u0dc4\u0ddd Safari \u0d91\u0d9a\u0dd9\u0db1\u0dca open \u0d9a\u0dbb\u0db1\u0dca\u0db1.";w.appendChild(e1);w.appendChild(e2);w.hidden=false}
+})();
+</script>
+<script>
+(function(){var last=0;function onPlay(){var p=document.getElementById("play");return window.S&&p&&!p.classList.contains("hide")&&!S.prac&&!S.locked&&S.attempt}
+  function left(){if(!onPlay())return;var t=Date.now();if(t-last<800)return;last=t;S.lv=(S.lv||0)+1}
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")left()});window.addEventListener("blur",left);
+  ["copy","cut","contextmenu","dragstart"].forEach(function(ev){document.addEventListener(ev,function(e){var p=document.getElementById("play");if(p&&!p.classList.contains("hide")&&p.contains(e.target))e.preventDefault()},true)});
 })();
 </script>
 </body>
