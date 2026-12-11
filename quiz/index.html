@@ -821,8 +821,8 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
   <h3 id="ptsT">How points work</h3>
   <div class="pcols"><table class="ptab"><tbody>
   <tr class="h"><td colspan="2">Quiz answers</td></tr>
-  <tr><td>Correct within 10 seconds</td><td>25</td></tr><tr><td>Correct within 10 to 15 seconds</td><td>23</td></tr><tr><td>Correct within 15 to 20 seconds</td><td>21</td></tr><tr><td>Correct within 20 to 30 seconds</td><td>20</td></tr><tr><td>Wrong answer or time out</td><td>0</td></tr><tr><td>Bonus for a perfect topic (<span id="pbn">10</span> of <span id="pbn2">10</span>)</td><td>10</td></tr>
-  <tr class="mx"><td>Maximum: <span id="mxT">135</span> per topic × 6 topics</td><td id="mxA">810</td></tr>
+  <tr><td>Correct within 10 seconds</td><td>25</td></tr><tr><td>Correct within 10 to 15 seconds</td><td>23</td></tr><tr><td>Correct within 15 to 20 seconds</td><td>21</td></tr><tr><td>Correct within 20 to 30 seconds</td><td>20</td></tr><tr><td>Wrong answer or time out</td><td>0</td></tr>
+  <tr class="mx"><td>Maximum: <span id="mxT">125</span> per topic × 6 topics</td><td id="mxA">750</td></tr>
   <tr class="h"><td colspan="2">Join and connect</td></tr>
   <tr><td>Discord (required)</td><td>30</td></tr><tr><td>Midnight Sri Lanka Telegram (required)</td><td>30</td></tr><tr><td>X (Twitter)</td><td>30</td></tr>
   <tr class="mx"><td>Maximum</td><td>90</td></tr>
@@ -939,7 +939,7 @@ function buildRows(){$("grid").textContent="";if(QSET==="midnight")$("grid").app
   c.row=r;c.btn=r.querySelector("button");if(c.soon){r.classList.add('soon');r.setAttribute('aria-disabled','true')}c.btn.setAttribute("aria-label","Play "+c.name);c.btn.onclick=function(){start(c)};$("grid").appendChild(r)
 })}
 function qlen(){return QSET==="midnight"?5:10}
-function maxq(){return V2?qlen()*25+10:250}
+function maxq(){return V2?qlen()*25:250}
 function syncLen(){LEN=qlen();MAXQ=maxq();["n","qpt","pbn","pbn2"].forEach(function(i){var e=$(i);if(e)e.textContent=LEN});var a=$("mxT"),b=$("mxA");if(a)a.textContent=MAXQ;if(b)b.textContent=MAXQ*6;S.total=LEN}
 function applySet(name){if(!SETS[name])name="crypto";var changed=name!==QSET||!$("grid").children.length;QSET=name;CATS=SETS[name].cats;syncLen();
   var qt=$("qTitle");if(name==="midnight"){qt.innerHTML='<span class="qey">Midnight Sri Lanka \u00b7 Season 1</span><span class="qgr">Midnight Quiz Series</span>'}else qt.textContent=SETS[name].title;var wn=$("wnote");if(wn)wn.classList.toggle("hide",name!=="crypto");$("qLead").textContent=SETS[name].lead;if(changed){buildRows();if(typeof renderCards==="function"&&USER)renderCards()}}
