@@ -48,8 +48,10 @@ tr.isban td{opacity:.55}tr.isban td:last-child{opacity:1}
 .mbox h3{margin:0 0 8px;font-weight:500;font-size:1.25rem}.mbox p{color:#cfcfcf;margin:0 0 14px}.mbox input{width:100%;margin-bottom:12px}
 .mbox .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}.mbox .err{color:#ff8a8a;font-size:.88rem;min-height:1.2em;margin:0 0 10px}
 @media (max-width:700px){.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr 1fr}}
+.perfb{display:inline-block;margin-top:4px;font-size:.7rem;font-weight:500;color:#ffd58a;border:1px solid rgba(255,190,90,.55);background:rgba(255,170,60,.12);border-radius:6px;padding:1px 6px}
 .newb{display:inline-block;margin-left:6px;font-size:.72rem;font-weight:500;color:#ff9fb2;border:1px solid rgba(255,107,138,.5);background:rgba(255,107,138,.1);border-radius:6px;padding:1px 6px}
 td .sub{font-size:.72rem;color:#8a8a9a;margin-top:2px}
+.xtk{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;margin-top:4px}.xch{font-size:.68rem;padding:1px 6px;border-radius:6px;border:1px solid rgba(139,69,245,.45);background:rgba(139,69,245,.12);color:#d8ccff;text-decoration:none;white-space:nowrap}a.xch{border-color:#8b9bff;color:#fff;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -59,7 +61,7 @@ td .sub{font-size:.72rem;color:#8a8a9a;margin-top:2px}
   <div id="msg" class="msg">Loading…</div>
   <div id="app" hidden>
     <div class="cards"><div><span>Players</span><b id="cP">0</b></div><div><span>Played at least 1 topic</span><b id="cA">0</b></div><div><span>Added Telegram</span><b id="cT">0</b></div><div><span>Total points given</span><b id="cS">0</b></div></div>
-    <div class="bar"><input id="q" type="search" placeholder="Search name, X, Telegram or Discord…" aria-label="Search players"><label><input type="checkbox" id="onlyPts"> Only players with points</label><label><input type="checkbox" id="onlyNew"> Only new Discord accounts</label><button class="b alt" id="copyTg">Copy Telegram list</button><button class="b" id="csv">Download CSV</button></div>
+    <div class="bar"><input id="q" type="search" placeholder="Search name, X, Telegram or Discord…" aria-label="Search players"><label><input type="checkbox" id="onlyPts"> Only players with points</label><label><input type="checkbox" id="onlyNew"> Only new Discord accounts</label><label><input type="checkbox" id="onlyPerfect"> Only all 6 topics, all correct</label><button class="b alt" id="copyTg">Copy Telegram list</button><button class="b" id="csv">Download CSV</button></div>
     <div class="topact"><h2>Players</h2><button class="b danger" id="resetAll">Reset ALL points</button></div>
     <div class="tw"><table><thead><tr><th>#</th><th>Name</th><th>Signed up with</th><th class="n">Quiz</th><th class="n">Community</th><th class="n">Bonus</th><th class="n">Total</th><th class="n">Topics done</th><th>X</th><th>Telegram</th><th>Discord</th><th>Discord age</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
     <div class="sec">
@@ -107,12 +109,15 @@ function ago(d){if(!d)return "\u2013";var days=Math.floor((Date.now()-new Date(d
 function render(){
   var q=$("q").value.trim().toLowerCase(),only=$("onlyPts").checked,tb=$("rows");tb.textContent="";var rank=0;
   ALL.filter(function(r){return r.is_admin}).concat(ALL.filter(function(r){return !r.is_admin})).forEach(function(r){
-    if(only&&!r.total&&!r.is_admin)return;if($("onlyNew")&&$("onlyNew").checked&&!r.discord_new)return;
+    if(only&&!r.total&&!r.is_admin)return;if($("onlyNew")&&$("onlyNew").checked&&!r.discord_new)return;var perfect=r.topics>=6&&r.answered>0&&r.correct===r.answered;if($("onlyPerfect")&&$("onlyPerfect").checked&&!perfect)return;
     var hay=[r.name,r.x,r.telegram,r.discord].join(" ").toLowerCase();if(q&&hay.indexOf(q)<0)return;
     if(!r.is_admin)rank++;var tr=document.createElement("tr");
     cell(tr,r.is_admin?"–":String(rank),"rk");
     var w=document.createElement("div");w.className="who";var av=document.createElement("span");av.className="av";av.textContent=(r.name||"?").charAt(0).toUpperCase();var nm=document.createElement("span");nm.textContent=r.name;w.append(av,nm);if(r.banned){var bp=document.createElement("span");bp.className="pill ban";bp.textContent="BANNED";w.appendChild(bp);tr.className="isban"}if(r.is_admin){var ap=document.createElement("span");ap.className="pill adm";ap.textContent="ADMIN";w.appendChild(ap)}cell(tr,w);cell(tr,({google:"Google",email:"Email code",discord:"Discord",twitter:"X",x:"X"})[r.signup]||(r.signup||"\u2013"));
-    cell(tr,fmt(r.quiz),"n");cell(tr,fmt(r.community),"n");cell(tr,r.bonus?(r.bonus>0?"+":"")+fmt(r.bonus):"\u2013","n");cell(tr,fmt(r.total),"n tot");cell(tr,(r.topics||0)+" / 6","n");
+    cell(tr,fmt(r.quiz),"n");var cmc=cell(tr,fmt(r.community),"n");
+    if(r.community){var bd=document.createElement("div");bd.className="sub";var parts=[];if(r.c_connect)parts.push("Connect "+r.c_connect);if(r.c_role)parts.push("Role "+r.c_role);if(r.c_x)parts.push("X "+r.c_x);if(r.c_ref)parts.push("Invites "+r.c_ref);bd.textContent=parts.join(" \u00b7 ");cmc.appendChild(bd)}
+    if(r.x_tasks&&r.x_tasks.length){var xt=document.createElement("div");xt.className="xtk";var KL={follow:"Follow",retweet:"Repost",like:"Like",reply:"Reply"};
+      ["follow","retweet","like","reply"].forEach(function(k){var it=r.x_tasks.filter(function(t){return t.kind===k})[0];if(!it)return;var ch=document.createElement(it.url?"a":"span");ch.className="xch";ch.textContent=KL[k]+" +"+it.pts;if(it.url){ch.href=it.url;ch.target="_blank";ch.rel="noopener";ch.title="Open their reply on X"}ch.title=(ch.title?ch.title+"\n":"")+"Claimed "+fd(it.at);xt.appendChild(ch)});cmc.appendChild(xt)}cell(tr,r.bonus?(r.bonus>0?"+":"")+fmt(r.bonus):"\u2013","n");cell(tr,fmt(r.total),"n tot");var tdc=cell(tr,(r.topics||0)+" / 6","n");if(r.answered){var ca=document.createElement("div");ca.className="sub";ca.textContent=r.correct+" / "+r.answered+" correct";tdc.appendChild(ca)}if(perfect){var pb=document.createElement("span");pb.className="perfb";pb.textContent="All correct";pb.title="Finished all 6 topics with every answer right";tdc.appendChild(pb)}
     cell(tr,handle(r.x,"https://x.com/"));
     var tg=cell(tr,handle(r.telegram,"https://t.me/"));
     if(r.telegram&&r.telegram_verified){var tk=document.createElement("span");tk.textContent=" \u2713";tk.title="Connected (verified by Telegram)";tk.style.color="#4ade80";tg.appendChild(tk)}
@@ -135,7 +140,7 @@ function render(){
   if(!rank){var tr=document.createElement("tr");var td=cell(tr,"No players match.");td.colSpan=14;td.className="no";tb.appendChild(tr)}
 }
 function visible(){var q=$("q").value.trim().toLowerCase(),only=$("onlyPts").checked;return ALL.filter(function(r){return !(only&&!r.total)&&(!q||[r.name,r.x,r.telegram,r.discord].join(" ").toLowerCase().indexOf(q)>=0)})}
-$("q").oninput=render;$("onlyPts").onchange=render;$("onlyNew").onchange=render;
+$("q").oninput=render;$("onlyPts").onchange=render;$("onlyNew").onchange=render;$("onlyPerfect").onchange=render;
 $("copyTg").onclick=function(){var l=visible().filter(function(r){return r.telegram}).map(function(r){return "@"+r.telegram});if(!l.length){toast("No Telegram usernames");return}navigator.clipboard.writeText(l.join("\n")).then(function(){toast("Copied "+l.length+" usernames")})};
 $("csv").onclick=function(){
   function esc(v){v=v==null?"":String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
