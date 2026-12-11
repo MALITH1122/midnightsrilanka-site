@@ -170,6 +170,8 @@ main .mdl .btn{margin:0}
 body #next{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:60;margin:0;min-width:min(320px,calc(100vw - 32px));text-align:center;transform:translateX(-50%);border:0;border-radius:10px;background:linear-gradient(90deg,#1f3fd1,#3b3cf0 40%,#8b45f5 78%,#d94b9b);box-shadow:0 8px 28px rgba(110,70,240,.38);transition:transform .25s ease,opacity .25s ease}
 body #next:hover{filter:brightness(1.1);background:linear-gradient(90deg,#1f3fd1,#3b3cf0 40%,#8b45f5 78%,#d94b9b)}
 body #next:after{content:"\2192";display:inline-block;margin-left:8px;transition:transform .2s}body #next:hover:after{transform:translateX(3px)}
+body #next.now{transition:none!important}
+body #next.busy{opacity:.6;pointer-events:none;filter:none}body #next.busy:after{content:""}
 body #next.inv{visibility:hidden;opacity:0;transform:translate(-50%,140%);transition:transform .2s ease,opacity .2s ease,visibility 0s .2s}
 @media (prefers-reduced-motion:reduce){body #next{transition:none}}
 
@@ -633,6 +635,7 @@ html.inapp .authcard h1{font-size:1.4rem!important;margin:0 0 6px!important}html
 .iabrow .cp{background:#fff;color:#000}
 #iabar .x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;background:none;color:#9aa0b4;font-size:20px;line-height:1;cursor:pointer}
 #play{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wsl{margin:6px 0 0;font-size:.8rem;color:#8a8fa3}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -711,6 +714,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
     <div class="wtxt">
       <h1 id="qTitle">Warm-up Quiz</h1>
       <p class="wlead"><span id="qLead">Test your crypto knowledge: Bitcoin, wallets, blockchain and staying safe.</span> Each quiz has <span id="n"></span> questions and <span id="sc"></span> seconds per question. Faster answers earn bonus points.</p>
+      <p class="wsl">Everyone can play. Season 1 rewards are for Sri Lankan community members only.</p>
       <button type="button" class="wwho" id="who"></button>
       <div class="req hide" id="req"><div class="rh"><b>Before you play</b><span id="reqN">0 of 2 done</span></div>
         <div class="rs" id="rsDc"><span class="n">1</span><div class="tx"><b>Join the Midnight Discord and connect it</b><small>+30 points. Nightforce members also get a role bonus.</small><span class="st" id="stDc"></span></div><div class="bt"><a class="rbtn alt" href="https://discord.com/invite/midnightnetwork" target="_blank" rel="noopener">Join server ↗</a><button type="button" class="rbtn" id="rDc">Connect Discord</button></div></div>
@@ -930,7 +934,7 @@ function pracPick(k){var kids=$("opts").children,el=SECS-S.t,ok=k===S.pans,pts=!
   if(ok){S.pscore+=pts;S.pright++}
   var fb=$("fb");fb.className="mute "+(ok?"pg":"pb");
   fb.textContent=k<0?"Time is up.":ok?"Right! +"+pts+" points":"Sorry, wrong answer!";
-  $("next").textContent=S.i+1>=S.total?"See results":"Next question";$("next").classList.remove("inv");$("next").focus({preventScroll:true})}
+  $("next").textContent=S.i+1>=S.total?"See results":"Next question";$("next").classList.remove("inv","busy","now");$("next").focus({preventScroll:true})}
 function endPrac(){S.prac=false;$("play").classList.remove("prac")}
 function buildRows(){$("grid").textContent="";if(QSET==="midnight")$("grid").appendChild(pracRow());CATS.forEach(function(c){
   var r=document.createElement("div");r.className="qrow";
@@ -1494,7 +1498,7 @@ function fitPhone(){try{if(!window.matchMedia("(max-width:560px)").matches)retur
 async function nextQ(){
   S.locked=true;clearInterval(S.timer);
   var pl=$("play");
-  pl.classList.add("loading");$("next").classList.add("inv");
+  pl.classList.add("loading");$("next").classList.remove("busy");$("next").classList.add("now","inv");
   if(S.prac){pracNext();return}
   var t0=Date.now();
   var r=await sb.rpc("get_question",{p_attempt:S.attempt});
@@ -1515,21 +1519,21 @@ function tick(){
   $("clock").classList.toggle("low",S.t<=4)
 }
 function choose(k){if(S.locked)return;var kids=$("opts").children;for(var j=0;j<kids.length;j++)kids[j].classList.toggle("sel",j===k);
-  S.sel=k;S.sub=true;var n=$("next");n.textContent="Submit answer";n.classList.add("subm");n.classList.remove("inv");
+  S.sel=k;S.sub=true;var n=$("next");n.textContent="Submit answer";n.classList.add("subm");n.classList.remove("now","inv");
   $("fb").className="mute";say("fb","You can change your answer until you submit.")}
 async function pick(k){
-  if(S.locked)return;S.locked=true;S.sub=false;$("next").classList.remove("subm");$("next").classList.add("inv");clearInterval(S.timer);
+  if(S.locked)return;S.locked=true;S.sub=false;var nb=$("next");nb.classList.remove("subm");if(nb.classList.contains("inv")){nb.classList.add("now")}else{nb.classList.add("busy");nb.textContent="Saving\u2026"}clearInterval(S.timer);
   var kids=$("opts").children;
   for(var j=0;j<kids.length;j++)kids[j].disabled=true;
   if(k>=0)kids[k].classList.add("sel");$("bar").classList.remove("low");$("clock").classList.remove("low");$("bar").style.opacity=".4";
   if(S.prac){pracPick(k);return}
   $("fb").className="mute";say("fb",k<0?"Time is up.":"Saving your answer\u2026");
   var r=await sb.rpc("submit_answer",{p_attempt:S.attempt,p_index:S.i,p_choice:k,p_leaves:S.lv||0});
-  if(r.error){say("fb","Could not save your answer. Check your connection and refresh.");return}
+  if(r.error){$("next").classList.remove("busy");say("fb","Could not save your answer. Check your connection and refresh.");return}
   if(!S.answered){S.answered=true}
   say("fb",k<0?"Time is up.":"Submitted!");$("fb").className=k<0?"mute":"mute pg";
   $("next").textContent=S.i+1>=S.total?"See results":"Next question";
-  $("next").classList.remove("inv");$("next").focus({preventScroll:true})
+  $("next").classList.remove("inv","busy","now");$("next").focus({preventScroll:true})
 }
 $("next").onclick=function(){if(S.sub&&!S.locked){pick(S.sel);return}if(!S.locked)return;if(S.i+1>=S.total)finish();else nextQ()};
 async function finish(){
