@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Season Rewards · Midnight Sri Lanka</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:transparent;color-scheme:dark}body{padding-bottom:2px}
+#c{max-width:600px;margin:0 auto;padding:30px 28px 26px;box-sizing:border-box;font-family:Outfit,system-ui,sans-serif;color:#fff;border-radius:16px;border:1px solid rgba(143,155,255,.2);background:radial-gradient(80% 50% at 100% 0%,rgba(31,40,160,.55),transparent 70%),#08080c}
+.lg{display:flex;align-items:center;gap:6px}.lg img{height:20px}.lk{background:#0000ff;font-size:11px;padding:2px 5px;border-radius:2px;font-weight:500}
+h1{font-size:28px;font-weight:600;margin:20px 0 4px}.sub{color:#9aa0b4;font-size:13px;margin-bottom:16px}
+.top{display:flex;align-items:center;border-radius:8px;padding:0 14px 0 14px;margin-bottom:5px;border-left:4px solid}
+.n{width:24px;height:24px;flex:none;border-radius:50%;border:1.5px solid;display:flex;align-items:center;justify-content:center;font-size:12px;margin-right:10px}
+.p{flex:1}.top .p{font-size:17px;font-weight:500}.v{font-weight:600;white-space:nowrap}.v small{font-size:.6em;font-weight:500;opacity:.85;margin-left:4px}
+.r{display:flex;align-items:center;border-bottom:1px solid #1e1f2a;padding:9px 4px}.r .n{border-color:#6b73d6;color:#c4c8ff}.r .p{font-size:15px}.r .v{font-size:15px;font-weight:500}
+.ft{color:#8a8fa3;font-size:11px;margin-top:16px;line-height:1.5}
+.ld{opacity:.35}
+@media (max-width:420px){#c{padding:22px 16px}.top .p{font-size:15px}h1{font-size:24px}}
+</style></head><body><div id="c">
+<div class="lg"><img src="/assets/midnight-logo.svg" alt="midnight"><span class="lk">LK</span></div>
+<h1>Quiz Season Rewards</h1><div class="sub">Season 1 · paid in NIGHT tokens</div>
+<div id="rows" class="ld"></div>
+<div class="ft">Lucky draw: players outside the top 10 who complete all 6 topics.<br>Token amounts are reviewed regularly and fixed at the end of Season 1.</div>
+</div><script>
+var R=document.getElementById("rows"),TOP=[["#ff9a3d","linear-gradient(90deg,rgba(150,80,20,.6),rgba(60,30,20,.5))","#ffc58a",56,26],["#ff5aa5","linear-gradient(90deg,rgba(130,40,80,.55),rgba(50,25,40,.5))","#ffb0d8",46,22],["#3cc4ff","linear-gradient(90deg,rgba(20,80,110,.55),rgba(20,40,55,.5))","#a6e4ff",46,22]],ORD=["1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th"];
+function fmt(a){return a==null?"–":Number(a).toLocaleString("en-US")}
+function v(a){return fmt(a)+"<small>NIGHT</small>"}
+function el(h,c,css){var d=document.createElement("div");d.className=c;if(css)d.style.cssText+=css;d.innerHTML=h;R.appendChild(d);return d}
+function draw(A){R.textContent="";A=A||[];
+ for(var i=0;i<3;i++){var t=TOP[i];el('<span class="n" style="border-color:'+t[0]+';color:'+t[2]+'">'+(i+1)+'</span><span class="p">'+ORD[i]+' place</span><span class="v" style="color:'+t[2]+';font-size:'+t[4]+'px">'+v(A[i])+'</span>',"top",";border-left-color:"+t[0]+";background:"+t[1]+";height:"+t[3]+"px")}
+ el("","",";height:6px");
+ for(i=3;i<10;i++)el('<span class="n">'+(i+1)+'</span><span class="p">'+ORD[i]+' place</span><span class="v">'+v(A[i])+'</span>',"r");
+ el("","",";height:6px");
+ for(i=0;i<2;i++)el('<span class="n" style="border-color:#a78bfa;color:#d8ccff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#d8ccff" stroke-width="2" aria-hidden="true"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg></span><span class="p">Lucky winner '+(i+1)+'</span><span class="v" style="color:#d8ccff;font-size:19px">'+v(A[10+i])+'</span>',"top",";border-left-color:#8b5cf6;background:linear-gradient(90deg,rgba(80,50,150,.55),rgba(40,30,70,.5));height:44px");
+ post()}
+function post(){try{parent.postMessage({rwh:Math.ceil(document.getElementById("c").getBoundingClientRect().height)+4},"*")}catch(e){}}
+draw(null);
+fetch("https://pesyetsbbjmprpwpdvze.supabase.co/functions/v1/reward-amounts").then(function(r){return r.json()}).then(function(d){R.classList.remove("ld");draw(d.amounts)},function(){R.classList.remove("ld")});
+window.addEventListener("resize",post);window.addEventListener("load",post);try{document.fonts.ready.then(post)}catch(e){}setTimeout(post,800);setTimeout(post,2500);if(window.ResizeObserver)new ResizeObserver(post).observe(document.getElementById("c"));
+</script></body></html>
