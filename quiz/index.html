@@ -641,7 +641,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
 </script>
 </head>
 <body>
-<script>try{if(!/[?&]early=night7\b/.test(location.search)&&Date.now()<Date.parse("2026-12-11T19:30:00+05:30"))document.body.classList.add("cs")}catch(e){}</script>
+<script>try{if(!/[?&]early=night7\b/.test(location.search))document.body.classList.add("cs")}catch(e){}</script>
 <canvas id="zk-canvas" aria-hidden="true"></canvas>
 <div class="topbar"><div class="wrap">
   <span><span class="dot" aria-hidden="true"></span><a class="tblink" href="https://midnight.network/" target="_blank" rel="noopener">Midnight is live ↗</a></span>
@@ -944,7 +944,7 @@ function applySet(name){if(!SETS[name])name="crypto";var changed=name!==QSET||!$
 buildRows();
 var SB_URL="https://pesyetsbbjmprpwpdvze.supabase.co",SB_KEY="sb_publishable_aMZJN7rKW2or4of-FdoV_g_hu8Zi3hK";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
-sb.from("app_settings").select("key,value").in("key",["quiz_set","quiz_seconds","rules_v2","points_v2"]).then(function(r){(r.data||[]).forEach(function(x){if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="points_v2"&&x.value)PTS=x.value;if(x.key==="rules_v2")setV2(x.value===true)})},function(){});
+sb.from("app_settings").select("key,value").in("key",["quiz_set","quiz_seconds","rules_v2","points_v2","quiz_open_at"]).then(function(r){var oa=null;(r.data||[]).forEach(function(x){if(x.key==="quiz_open_at")oa=x.value;});if(window.setOpenAt)window.setOpenAt(oa);(r.data||[]).forEach(function(x){if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="points_v2"&&x.value)PTS=x.value;if(x.key==="rules_v2")setV2(x.value===true)})},function(){});
 var USER=null,NAME="",PLAYED={},SCORES={},POSTS=[],CLAIMED={},ST={quiz:0,community:0,total:0,rank:null};var MAXQ=250;
 /* points v2 (server setting rules_v2): Discord + Telegram required, speed tiers, role bonus, referrals */
 var V2=false,READY=true,PTS={discord:30,telegram:30,x:30},CC=null,DC_SCOPE="identify email guilds.members.read";
@@ -1573,7 +1573,13 @@ $("quit").onclick=function(){
 
 <script>(function(){var d=document.querySelector("details.mnav");if(!d)return;document.addEventListener("click",function(e){if(d.open&&(!d.contains(e.target)||e.target.closest("a")))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})})();</script>
 <script>(function(){try{var box=document.getElementById("snow");if(box){var h=window.innerHeight||800;for(var i=0;i<60;i++){var f=document.createElement("i"),z=2+Math.random()*3;f.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(6+Math.random()*8)+"s;animation-delay:-"+(Math.random()*12)+"s;--dx:"+(Math.random()*30-15)+"px;--h:"+(h+20)+"px;opacity:"+(.4+Math.random()*.5);box.appendChild(f)}}
-var T=Date.parse("2026-12-11T19:30:00+05:30"),w=document.getElementById("cdw");function p(n){return n<10?"0"+n:""+n}function tick(){var d=T-Date.now();if(d<=0){w.classList.add("hide");if(document.body.classList.contains("cs"))location.reload();return}var s=Math.floor(d/1000);document.getElementById("cdD").textContent=Math.floor(s/86400);document.getElementById("cdH").textContent=p(Math.floor(s%86400/3600));document.getElementById("cdM").textContent=p(Math.floor(s%3600/60));document.getElementById("cdS").textContent=p(s%60)}if(w){tick();setInterval(tick,1000)}}catch(e){}})()</script>
+var T=NaN,w=document.getElementById("cdw"),CS=function(){return document.body.classList.contains("cs")};function p(n){return n<10?"0"+n:""+n}
+window.setOpenAt=function(v){T=v?Date.parse(v):NaN;var h=document.querySelector("#soon h1"),sd=document.querySelector("#soon .sdate");
+ if(!isNaN(T)&&T<=Date.now()){document.body.classList.remove("cs");if(w)w.classList.add("hide");return}
+ if(isNaN(T)||T-Date.now()>3*86400000){if(h)h.textContent="Opening soon";if(sd)sd.textContent="Watch our Telegram group for the start";if(w)w.classList.add("hide")}
+ else if(w)w.classList.remove("hide")};
+setInterval(function(){if(!CS())return;sb.from("app_settings").select("value").eq("key","quiz_open_at").maybeSingle().then(function(r){if(r&&r.data){var t=Date.parse(r.data.value);if(!isNaN(t)&&t<=Date.now())location.reload();else window.setOpenAt(r.data.value)}})},30000);
+function tick(){if(isNaN(T))return;var d=T-Date.now();if(d<=0){w.classList.add("hide");if(CS())location.reload();return}if(d>3*86400000)return;var s=Math.floor(d/1000);document.getElementById("cdD").textContent=Math.floor(s/86400);document.getElementById("cdH").textContent=p(Math.floor(s%86400/3600));document.getElementById("cdM").textContent=p(Math.floor(s%3600/60));document.getElementById("cdS").textContent=p(s%60)}if(w){tick();setInterval(tick,1000)}}catch(e){}})()</script>
 <script>
 (function(){if(!window.INAPP)return;try{if(sessionStorage.getItem("msl_iab"))return}catch(e){}
   var url=location.origin+location.pathname+location.search,d=document.createElement("div");d.id="iabar";d.setAttribute("role","dialog");d.setAttribute("aria-label","Open in your browser");

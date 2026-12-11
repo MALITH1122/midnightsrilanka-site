@@ -82,6 +82,7 @@ td .sub{font-size:.72rem;color:#8a8a9a;margin-top:2px}
       <div class="trow"><span>Active quiz: <b id="qSetName" style="font-weight:500">…</b><br><small>Players see only the active quiz’s topics. Points from both quizzes stay on the leaderboard.</small></span><div class="seg" id="qSet"><button data-set="crypto">Crypto quiz</button><button data-set="midnight">Midnight quiz</button></div></div>
       <div class="trow"><span>Seconds per question: <b id="qSecName" style="font-weight:500">…</b><br><small>5 to 60 seconds. A right answer gives 25, 23, 21 or 20 points by speed (10, 15, 20 seconds and later), plus 10 for a perfect topic.</small></span><span class="ra"><input id="qSec" type="number" min="5" max="60" style="width:80px;background:#0b0b0b;border:1px solid var(--line2);border-radius:6px;color:#fff;font:inherit;padding:6px 10px"><button class="sm" id="qSecSave">Save</button></span></div>
       <div class="trow"><span>Quiz status: <b id="qState" style="font-weight:500">…</b></span><button class="sm" id="qToggle">…</button></div>
+      <div class="trow"><span>Launch: <b id="lState" style="font-weight:500">…</b></span><button class="sm" id="lBtn">Launch quiz now</button></div>
     </div>
   </div>
 </div>
@@ -180,7 +181,7 @@ $("pAdd").onclick=async function(){var u=$("pUrl").value.trim();$("pMsg").textCo
   if(e){$("pMsg").textContent="Could not add: check the link and points (0\u20131000).";return}$("pUrl").value="";toast("Task added");loadPosts()};
 var QOPEN=true;
 var QSET="crypto",SETNAME={crypto:"Warm-up Quiz",midnight:"Midnight quiz"};
-async function loadQuiz(){var r=await sb.from("app_settings").select("key,value").in("key",["quiz_open","quiz_set","quiz_seconds"]);(r.data||[]).forEach(function(x){if(x.key==="quiz_seconds"){$("qSecName").textContent=x.value+" seconds";$("qSec").value=x.value}if(x.key==="quiz_open")QOPEN=x.value!==false;if(x.key==="quiz_set")QSET=x.value==="midnight"?"midnight":"crypto"});
+async function loadQuiz(){loadLaunch();var r=await sb.from("app_settings").select("key,value").in("key",["quiz_open","quiz_set","quiz_seconds"]);(r.data||[]).forEach(function(x){if(x.key==="quiz_seconds"){$("qSecName").textContent=x.value+" seconds";$("qSec").value=x.value}if(x.key==="quiz_open")QOPEN=x.value!==false;if(x.key==="quiz_set")QSET=x.value==="midnight"?"midnight":"crypto"});
   $("qSetName").textContent=SETNAME[QSET];document.querySelectorAll("#qSet button").forEach(function(b){b.classList.toggle("on",b.dataset.set===QSET)});
   $("qState").textContent=QOPEN?"Open":"Closed";$("qState").style.color=QOPEN?"#4ade80":"#ff8a8a";$("qToggle").textContent=QOPEN?"Close quiz":"Open quiz"}
 document.querySelectorAll("#qSet button").forEach(function(b){b.onclick=function(){var to=b.dataset.set;if(to===QSET)return;
@@ -188,6 +189,9 @@ document.querySelectorAll("#qSet button").forEach(function(b){b.onclick=function
     run:async function(){var e=await call("admin_set_quiz_set",{p_set:to});if(!e)await loadQuiz();return e}})}});
 $("qSecSave").onclick=async function(){var v=parseInt($("qSec").value,10);if(!(v>=5&&v<=60)){toast("Use 5 to 60 seconds");return}this.disabled=true;var e=await call("admin_set_quiz_seconds",{p_seconds:v});this.disabled=false;if(e){toast(e);return}toast("Timer set to "+v+" seconds");loadQuiz()};
 $("qToggle").onclick=function(){var open=!QOPEN;modal({title:open?"Open the quiz?":"Close the quiz?",text:open?"Everyone can play again.":"Nobody can start or continue a topic until you open it again. Points and the leaderboard stay.",ok:open?"Open quiz":"Close quiz",danger:!open,done:open?"Quiz opened":"Quiz closed",run:async function(){var e=await call("admin_set_quiz_open",{p_open:open});if(!e)await loadQuiz();return e}})};
+async function loadLaunch(){var r=await sb.from("app_settings").select("value").eq("key","quiz_open_at").maybeSingle();var t=r.data?Date.parse(r.data.value):NaN,on=!isNaN(t)&&t<=Date.now();
+  $("lState").textContent=on?"Live since "+new Date(t).toLocaleString():"Not launched (players see Opening soon)";$("lState").style.color=on?"#4ade80":"#ffb86b";$("lBtn").classList.toggle("hide",on)}
+$("lBtn").onclick=function(){modal({title:"Launch the quiz now?",text:"Everyone sees the quiz right away, and people waiting on the Opening soon page are moved in automatically. The guide blog post also becomes public.",ok:"Launch quiz",done:"Quiz launched",run:async function(){var e=await call("admin_launch_quiz",{});if(!e)await loadLaunch();return e}})};
 async function reload(){var r=await sb.rpc("admin_players");if(!r.error){ALL=r.data||[];stats();render()}}
 function stats(){$("cP").textContent=fmt(ALL.length);$("cA").textContent=fmt(ALL.filter(function(x){return x.topics>0}).length);$("cT").textContent=fmt(ALL.filter(function(x){return x.telegram}).length);$("cS").textContent=fmt(ALL.reduce(function(a,x){return a+x.total},0))}
 (async function(){
