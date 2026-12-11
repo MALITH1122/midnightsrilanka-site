@@ -243,7 +243,7 @@
       var phone=window.matchMedia("(max-width: 760px), (pointer: coarse)").matches;
       var icP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',icW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
       function set(ph){var v="/assets/video/quiz-guide-"+(ph?"phone":"web");box.className="gvid"+(ph?" ph":"");
-        box.innerHTML='<video controls playsinline preload="none" poster="'+v+'.jpg"><source src="'+v+'.mp4" type="video/mp4"></video><div class="gvsw"><button type="button" data-v="1" aria-pressed="'+ph+'">'+icP+'Phone</button><button type="button" data-v="0" aria-pressed="'+!ph+'">'+icW+'Computer</button></div>';
+        box.innerHTML='<video controls playsinline preload="none" poster="'+v+'.jpg"><source src="'+v+'.mp4?v=2" type="video/mp4"></video><div class="gvsw"><button type="button" data-v="1" aria-pressed="'+ph+'">'+icP+'Phone</button><button type="button" data-v="0" aria-pressed="'+!ph+'">'+icW+'Computer</button></div>';
         box.querySelectorAll(".gvsw button").forEach(function(b){b.onclick=function(){set(b.getAttribute("data-v")==="1")}})}
       set(phone)});
     var url=location.origin+(cover?"/blog/"+id+"/":"/blog/?p="+id);
