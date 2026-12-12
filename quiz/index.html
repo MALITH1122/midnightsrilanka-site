@@ -970,13 +970,12 @@ function renderStats(){
   var unplayed=ACT().filter(function(c){return !PLAYED[c.id]}).length;
   var qLeft=unplayed*MAXQ,cLeft=0,cMax=0;
   POSTS.forEach(function(p){KINDS.forEach(function(k){var v=p["pts_"+k];if(v!=null){cMax+=v;if(!CLAIMED[p.id+":"+k])cLeft+=v}})});
-  cLeft+=INVLEFT;cMax+=INVMAX;
   $("qEarn").textContent=ST.quiz;$("qLeft").textContent=qLeft;
   setUpto($("qTot"),ST.quiz,ACT().length*MAXQ);
   $("qProg").style.width=Math.min(100,ST.quiz/(ACT().length*MAXQ)*100)+"%";
   $("cEarn").textContent=ST.community;$("cLeft").textContent=cLeft;
   $("cProg").style.width=(cMax?Math.min(100,(cMax-cLeft)/cMax*100):0)+"%";
-  var tot=ST.quiz+ST.community,left=qLeft+cLeft;
+  var tot=ST.quiz+ST.community,left=qLeft+cLeft+INVLEFT;
   $("sTot").textContent=tot.toLocaleString("en-US");$("sLeft").textContent=left.toLocaleString("en-US");
   $("sBar").style.width=(tot+left?Math.min(100,tot/(tot+left)*100):0)+"%";
   var rk=$("sRank");if(ST.rank){rk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="rkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7aa8"/><stop offset="1" stop-color="#ffb38a"/></linearGradient></defs><path d="M7 4h10v4a5 5 0 0 1-10 0V4Z" fill="url(#rkG)"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4" stroke="url(#rkG)" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M12 13v4M8.5 20h7" stroke="url(#rkG)" stroke-width="2" stroke-linecap="round"/></svg>';rk.appendChild(document.createTextNode("Rank "+ST.rank))}else rk.textContent="Play to get ranked";rk.classList.toggle("none",!ST.rank)
