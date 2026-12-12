@@ -994,7 +994,7 @@ async function loadPlayed(){
 }
 function lbAv(a){a=String(a||"");if(/^https:\/\//.test(a))return a;var m=a.match(/^a([1-9])$/);return "/assets/avatars/a"+(m?m[1]:"1")+".jpg"}
 async function loadLB(){
-  var r=await sb.from("leaderboard_v3").select("name,quiz,community,total,av").limit(10);
+  var r=await sb.from("leaderboard_v3").select("name,quiz,community,total,av").limit(1000);
   if(r.error){say("lbmsg","The leaderboard can\u2019t be reached right now. Try again in a moment.");return}
   var tb=$("lblist");tb.innerHTML="";
   say("lbmsg",r.data.length?"":"No scores yet. Finish a quiz or a task to be first.");
