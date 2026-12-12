@@ -1156,7 +1156,7 @@ async function afterLink(){
   if(err)history.replaceState(null,"",location.pathname);
   var u=await sb.auth.getUser();if(u.data&&u.data.user)USER=u.data.user;
   await openProfile();
-  if(err)say("pmMsg",/already/i.test(err)?"That Discord account is already used by another player.":/denied|cancel/i.test(err)?"Discord connection cancelled. Nothing was changed.":"Discord was not connected. Try again.");
+  if(err)say("pmMsg",/already/i.test(err)?"That Discord account is already used by another player.":/denied|cancel/i.test(err)?"Discord connection cancelled. Nothing was changed.":/email/i.test(err)?"Discord needs a verified email. Open Discord > Settings > My Account, verify your email, then try again.":"Discord was not connected. Try again.");
   else if(hasDiscord())say("pmMsg","Discord connected \u2713");
 }
 var TG_BOT="MidnightSLAuthBot";
