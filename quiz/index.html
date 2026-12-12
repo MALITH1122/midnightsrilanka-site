@@ -728,7 +728,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
     </div>
     <div class="wside">
     <div class="scard" aria-live="polite"><div class="st1"><span class="sl">Your score</span><span class="srk" id="sRank">Play to get ranked</span></div><div class="sbig"><b id="sTot">0</b><small>points</small></div><div class="sbar"><i id="sBar"></i></div><div class="ss"><b id="sLeft">0</b> more points waiting for you</div></div>
-<div class="invc hide" id="inv"><div class="ih"><h3>Invite friends</h3><span class="upto" id="invUp"></span></div><p>Get <b id="invEach">10</b> points for each friend who joins and finishes a topic, up to <span id="invMax">10</span> friends. Your friend gets <b id="invFr">5</b> points too.</p>
+<div class="invc hide" id="inv"><div class="ih"><h3>Invite friends</h3><span class="upto" id="invUp"></span></div><p>Get <b id="invEach">10</b> points for each friend who joins and finishes 3 topics, up to <span id="invMax">10</span> friends. Your friend gets <b id="invFr">10</b> points too.</p>
         <div class="ln"><input id="invLink" readonly aria-label="Your invite link"><button type="button" class="rbtn" id="invCopy">Copy link</button></div>
         <div class="cnt"><span class="dots" id="invDots"></span><span id="invTxt">0 of 10 friends</span></div></div>
     </div>
@@ -839,7 +839,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
   <tr><td>Like</td><td>5</td></tr><tr><td>Repost</td><td>10</td></tr><tr><td>Reply</td><td>15</td></tr><tr><td>Follow</td><td>20</td></tr>
   <tr class="mx"><td>Maximum per X post</td><td>50</td></tr>
   <tr class="h"><td colspan="2">Referrals</td></tr>
-  <tr><td>Invite a friend to the quiz (up to 10)</td><td>10</td></tr><tr><td>Join using an invite link</td><td>10</td></tr><tr><td>Telegram group invite, per new member (up to 100)<small style="display:block;margin-top:4px;font-size:.82em;color:#9aa0b4">Ask <a href="https://t.me/MALITH123" target="_blank" rel="noopener" style="color:#c4c8ff">@MALITH123</a> on Telegram for your personal link</small></td><td>1</td></tr>
+  <tr><td>Invite a friend who finishes 3 topics (up to 10)</td><td>10</td></tr><tr><td>Join with an invite link and finish 3 topics</td><td>10</td></tr><tr><td>Telegram group invite, per new member (up to 100)<small style="display:block;margin-top:4px;font-size:.82em;color:#9aa0b4">Ask <a href="https://t.me/MALITH123" target="_blank" rel="noopener" style="color:#c4c8ff">@MALITH123</a> on Telegram for your personal link</small></td><td>1</td></tr>
   <tr class="mx"><td>Maximum (referrals 110 + Telegram invites 100)</td><td>210</td></tr>
   </tbody></table></div>
   <p class="mute" style="font-size:.86rem;margin:14px 0 0">Discord and the Midnight Sri Lanka Telegram are required to play. The role bonus is given once per season.</p>
@@ -1346,7 +1346,7 @@ async function loadRefs(){if(!V2||!USER)return;var r=await sb.rpc("my_referrals"
   $("invLink").value=location.origin+"/join/?ref="+d.code;say("invEach",d.each);say("invMax",d.max);say("invFr",d.friend);
   var dots=$("invDots");dots.textContent="";for(var i=0;i<d.max;i++){var e=document.createElement("i");if(i<d.credited)e.className="on";dots.appendChild(e)}
   setUpto($("invUp"),Math.min(d.credited,d.max)*d.each,d.max*d.each);INVMAX=d.max*d.each;INVLEFT=(d.max-Math.min(d.credited,d.max))*d.each;renderStats();
-  say("invTxt",d.credited+" of "+d.max+" friends"+(d.pending?" \u00b7 "+d.pending+" waiting to finish a topic":""))}
+  say("invTxt",d.credited+" of "+d.max+" friends"+(d.pending?" \u00b7 "+d.pending+" waiting to finish 3 topics":""))}
 $("invCopy").onclick=function(){var i=$("invLink"),b=this;var done=function(){b.textContent="Copied \u2713";setTimeout(function(){b.textContent="Copy link"},1600)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(i.value).then(done,function(){i.select();document.execCommand("copy");done()});else{i.select();document.execCommand("copy");done()}};
 $("pinfo").onclick=function(){$("ptsm").classList.add("on")};
