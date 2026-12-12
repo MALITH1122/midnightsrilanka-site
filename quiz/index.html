@@ -969,11 +969,11 @@ function renderCards(){
 function renderStats(){
   var unplayed=ACT().filter(function(c){return !PLAYED[c.id]}).length;
   var qLeft=unplayed*MAXQ,cLeft=0,cMax=0;
-  POSTS.forEach(function(p){KINDS.forEach(function(k){var v=p["pts_"+k];if(v!=null){cMax+=v;if(!CLAIMED[p.id+":"+k])cLeft+=v}})});
+  var cGot=0;POSTS.forEach(function(p){KINDS.forEach(function(k){var v=p["pts_"+k];if(v!=null){cMax+=v;if(!CLAIMED[p.id+":"+k])cLeft+=v;else cGot+=v}})});
   $("qEarn").textContent=ST.quiz;$("qLeft").textContent=qLeft;
   setUpto($("qTot"),ST.quiz,ACT().length*MAXQ);
   $("qProg").style.width=Math.min(100,ST.quiz/(ACT().length*MAXQ)*100)+"%";
-  $("cEarn").textContent=ST.community;$("cLeft").textContent=cLeft;
+  $("cEarn").textContent=cGot;$("cLeft").textContent=cLeft;
   $("cProg").style.width=(cMax?Math.min(100,(cMax-cLeft)/cMax*100):0)+"%";
   var tot=ST.quiz+ST.community,left=qLeft+cLeft+INVLEFT;
   $("sTot").textContent=tot.toLocaleString("en-US");$("sLeft").textContent=left.toLocaleString("en-US");
