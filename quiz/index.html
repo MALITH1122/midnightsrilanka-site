@@ -649,7 +649,7 @@ body.guest .wside,body.guest #who,body.guest #req,body.guest #inv,body.guest #cp
 <script>
 (function(){var u=navigator.userAgent||"",ios=/iPhone|iPad|iPod/i.test(u);
 window.TGAPP=!!(window.TelegramWebviewProxy||window.TelegramWebview||/Telegram/i.test(u));
-window.INAPP=TGAPP||/FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari\//.test(u)&&!/CriOS|FxiOS|EdgiOS/.test(u));
+window.INAPP=TGAPP||/FBAN|FBAV|Instagram|Line\/|MicroMessenger|Twitter|TwitterAndroid|; wv\)/i.test(u)||(ios&&!/Safari\//.test(u)&&!/CriOS|FxiOS|EdgiOS/.test(u));
 window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
 </script>
 </head>
@@ -1627,7 +1627,7 @@ function tick(){if(isNaN(T))return;var d=T-Date.now();if(d<=0){w.classList.add("
   d.querySelector(".cp").onclick=function(){var b=this;function ok(){b.querySelector("span").textContent="Copied \u2713"}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,function(){prompt("Copy this link",url)});else prompt("Copy this link",url)};
   d.querySelector(".x").onclick=function(){d.remove();try{sessionStorage.setItem("msl_iab","1")}catch(e){}};
-  document.documentElement.classList.add("inapp");(function(){var h=document.querySelector("#step1 h1");if(!h)return;var pl=document.createElement("div");pl.className="tgpill";pl.innerHTML="<i></i><span></span>";pl.querySelector("span").textContent=window.TGAPP?"You\u2019re in Telegram\u2019s browser":"You\u2019re in an app\u2019s browser";h.before(pl)})();var rw=d.querySelector(".row");rw.className="row iabrow";var tw=document.getElementById("tgwhy");if(tw){tw.after(rw);var sp=document.createElement("div");sp.className="iabsep";sp.setAttribute("aria-hidden","true");rw.after(sp)}var w=document.getElementById("tgwhy");if(w){w.textContent="";var e1=document.createElement("span");e1.className="en";e1.textContent="Telegram\u2019s browser blocks some sign-ins. Open in Chrome or Safari.";var e2=document.createElement("span");e2.textContent="Telegram app \u0d91\u0d9a\u0dda browser \u0d91\u0d9a \u0dc3\u0db8\u0dc4\u0dbb sign-in block \u0d9a\u0dbb\u0db1 \u0db1\u0dd2\u0dc3\u0dcf quiz \u0d91\u0d9a Chrome \u0dc4\u0ddd Safari \u0d91\u0d9a\u0dd9\u0db1\u0dca open \u0d9a\u0dbb\u0db1\u0dca\u0db1.";w.appendChild(e1);w.appendChild(e2);w.hidden=false}
+  document.documentElement.classList.add("inapp");(function(){var h=document.querySelector("#step1 h1");if(!h)return;var pl=document.createElement("div");pl.className="tgpill";pl.innerHTML="<i></i><span></span>";pl.querySelector("span").textContent=window.TGAPP?"You\u2019re in Telegram\u2019s browser":"You\u2019re in an app\u2019s browser";h.before(pl)})();var rw=d.querySelector(".row");rw.className="row iabrow";var tw=document.getElementById("tgwhy");if(tw){tw.after(rw);var sp=document.createElement("div");sp.className="iabsep";sp.setAttribute("aria-hidden","true");rw.after(sp)}var w=document.getElementById("tgwhy");if(w){w.textContent="";var e1=document.createElement("span");e1.className="en";e1.textContent=(window.TGAPP?"Telegram\u2019s":"This app\u2019s")+" browser blocks some sign-ins. Open in Chrome or Safari.";var e2=document.createElement("span");e2.textContent=(window.TGAPP?"Telegram app":"\u0db8\u0dda app")+" \u0d91\u0d9a\u0dda browser \u0d91\u0d9a \u0dc3\u0db8\u0dc4\u0dbb sign-in block \u0d9a\u0dbb\u0db1 \u0db1\u0dd2\u0dc3\u0dcf quiz \u0d91\u0d9a Chrome \u0dc4\u0ddd Safari \u0d91\u0d9a\u0dd9\u0db1\u0dca open \u0d9a\u0dbb\u0db1\u0dca\u0db1.";w.appendChild(e1);w.appendChild(e2);w.hidden=false}
 })();
 </script>
 <script>
