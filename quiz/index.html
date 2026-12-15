@@ -671,6 +671,18 @@ body.guest .wside>:not(#gside){display:none!important}body:not(.guest) #gside{di
 .stk .skc span.nx{border-color:#8b9bff;color:#fff;box-shadow:0 0 14px rgba(139,155,255,.35)}
 .stk .skm{margin:8px 0 0;color:#aab0c8;font-size:.86rem;min-height:0}
 .stk .skm:empty{display:none}
+.stk{position:relative;overflow:hidden}.stk .sk1,.stk .skc,.stk .skm{position:relative;z-index:2}
+.stk .skic{position:relative}
+.stk.xm{border-color:rgba(255,120,120,.5);background:linear-gradient(135deg,rgba(190,40,60,.14),rgba(30,120,80,.14))}
+.stk .gar{position:absolute;left:0;right:0;top:0;height:16px;z-index:3;pointer-events:none}
+.stk .bulb{animation:skTw 1s infinite alternate}
+@keyframes skTw{from{opacity:.35}to{opacity:1}}
+canvas.skfx{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.skplus{position:absolute;z-index:6;font-weight:500;font-size:1.5rem;pointer-events:none;color:#ffd36b;text-shadow:0 0 14px #ffd36b;opacity:0}
+.skring{position:absolute;z-index:4;border-radius:50%;border:2px solid #ff8a96;pointer-events:none;opacity:0;width:20px;height:20px;margin:-10px 0 0 -10px}
+.skpulse{animation:skPl .7s ease-out}
+@keyframes skPl{0%{transform:scale(1)}40%{transform:scale(1.14);box-shadow:0 0 26px rgba(63,210,139,.8)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.stk .bulb{animation:none}}
 
 .ttab .newt{margin-left:8px;font-size:.64rem;font-weight:600;letter-spacing:.08em;padding:2px 7px;border-radius:999px;background:#ffd36b;color:#1a1200}
 .newh{display:inline-block;margin-left:10px;vertical-align:middle;font-size:.68rem;font-weight:600;letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:#ffd36b;color:#1a1200;position:relative;top:-3px}
@@ -1337,18 +1349,40 @@ function setStreak(v){STREAK_ON=v;if(v&&USER&&!GUEST)loadStreak();else renderStr
 async function loadStreak(){if(!USER||!STREAK_ON){renderStreak();return}var r=await sb.rpc("my_streak");if(!r.error&&r.data)STK=r.data;renderStreak()}
 function renderStreak(){var b=$("stk");if(!b)return;if(!STREAK_ON||!QUIZ_OPEN){b.classList.add("hide");return}b.classList.remove("hide");
   var d=STK||{today:false,day:0,next:5},st=Math.max(1,d.day-2),ch="";
-  for(var k=st;k<st+6;k++)ch+="<span class='"+(k<=d.day?"on":(k===d.day+1&&!d.today?"nx":""))+"'><small>Day "+k+"</small>+"+(k*5)+"</span>";
+  for(var k=st;k<st+6;k++)ch+="<span id='skc"+k+"' class='"+(k<=d.day?"on":(k===d.day+1&&!d.today?"nx":""))+"'><small>Day "+k+"</small>+"+(k*5)+"</span>";
   var t,sub,btn;
   if(GUEST||!USER){t="Daily check-in";sub="Day 1 gives +5 points, and each day in a row adds +5 more. Miss a day and it starts again at +5.";btn="<button type='button' class='skb' id='skGo'>Sign in to start your streak</button>"}
-  else if(d.today){t="Day "+d.day+" streak";sub="Checked in for today. Come back tomorrow for +"+d.next+" points.";btn="<button type='button' class='skb done' disabled>Checked in \u2713</button>"}
+  else if(d.today){t="Day "+d.day+" streak";sub=FEST()?"Merry check-in. Come back tomorrow for +"+d.next+" points.":"Checked in for today. Come back tomorrow for +"+d.next+" points.";btn="<button type='button' class='skb done' disabled>Checked in \u2713</button>"}
   else{t=d.day?"Day "+d.day+" streak":"Start your streak";sub="Check in now for +"+d.next+" points. Miss a day and it starts again at +5.";btn="<button type='button' class='skb' id='skGo'>Check in +"+d.next+"</button>"}
-  b.innerHTML="<div class='sk1'><span class='skic'><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/><path d=\"m9 15 2 2 4-4\"/></svg></span><div class='skt'><b>"+t+"</b><small>"+sub+"</small></div>"+btn+"</div><div class='skc'>"+ch+"</div><p class='skm' id='skMsg'></p>";
+  var fest=!!(d.today&&!GUEST&&USER&&FEST());b.classList.toggle('xm',fest);b.innerHTML=(fest?SK_GAR:'')+"<div class='sk1'><span class='skic' id='skIc'>"+(fest?SK_TREE:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/><path d=\"m9 15 2 2 4-4\"/></svg>")+"</span><div class='skt'><b>"+t+"</b><small>"+sub+"</small></div>"+btn+"</div><div class='skc'>"+ch+"</div><p class='skm' id='skMsg'></p><canvas class='skfx' id='skCv'></canvas>";
   var g=$("skGo");if(g)g.onclick=(GUEST||!USER)?goAuth:doCheckin}
+var SK_END=new Date("2026-12-25T19:30:00+05:30").getTime();
+function FEST(){return Date.now()<SK_END}
+var SK_TREE='<svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5 7 11h3l-4 5h12l-4-5h3z"/><path d="M12 16v4"/><path d="m12 2.2.7 1.6 1.7.1-1.3 1.1.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.1 1.7-.1z" fill="#ffd36b" stroke="#ffd36b" stroke-width=".6"/></svg>';
+var SK_GAR=(function(){var s='<svg class="gar" viewBox="0 0 800 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q100 14 200 4T400 4T600 4T800 4" fill="none" stroke="#2d6b4a" stroke-width="1.5"/>',cl=["#ff5a6e","#ffd36b","#6ee7a8","#8b9bff"];for(var i=0;i<16;i++)s+='<circle class="bulb" cx="'+(25+i*50)+'" cy="'+(i%2?11:7)+'" r="3.2" fill="'+cl[i%4]+'" style="animation-delay:'+(i*.13)+'s"/>';return s+"</svg>"})();
+var skParts=[],skRaf=0,skCx=null,skW=0,skH=0;
+function skRel(el){var a=$("stk").getBoundingClientRect(),b=el.getBoundingClientRect();return{x:b.left-a.left+b.width/2,y:b.top-a.top+b.height/2}}
+function skStar(c,x,y,r,rot){c.beginPath();for(var i=0;i<10;i++){var a=rot+i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.closePath();c.fill()}
+function skFlake(c,x,y,r,rot){c.save();c.translate(x,y);c.rotate(rot);c.beginPath();for(var i=0;i<3;i++){c.moveTo(-r,0);c.lineTo(r,0);c.rotate(Math.PI/3)}c.stroke();c.restore()}
+function skLoop(){skCx.clearRect(0,0,skW,skH);skParts=skParts.filter(function(p){p.t++;if(p.t>p.life)return false;p.up(p);p.dr(skCx,p);return true});if(skParts.length)skRaf=requestAnimationFrame(skLoop);else skCx.clearRect(0,0,skW,skH)}
+function skAdd(p){skParts.push(p);if(skParts.length===1)skRaf=requestAnimationFrame(skLoop)}
+function skFx(B,I,pts,chipId){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var st=$("stk"),cv=$("skCv");if(!st||!cv)return;var r=st.getBoundingClientRect();skW=cv.width=r.width*2;skH=cv.height=r.height*2;skCx=cv.getContext("2d");skCx.scale(2,2);skParts=[];
+  var e=document.createElement("div");e.className="skplus";e.textContent="+"+pts;e.style.left=B.x+"px";e.style.top=(B.y-6)+"px";st.appendChild(e);
+  e.animate([{opacity:0,transform:"translate(-50%,0) scale(.5)"},{opacity:1,transform:"translate(-50%,-26px) scale(1.25)",offset:.3},{opacity:1,transform:"translate(-50%,-52px) scale(1)",offset:.7},{opacity:0,transform:"translate(-50%,-78px) scale(1)"}],{duration:1500,easing:"ease-out"}).onfinish=function(){e.remove()};
+  var g=document.createElement("div");g.className="skring";g.style.left=B.x+"px";g.style.top=B.y+"px";st.appendChild(g);
+  g.animate([{opacity:.9,transform:"scale(1)"},{opacity:0,transform:"scale(11)"}],{duration:900,easing:"ease-out"}).onfinish=function(){g.remove()};
+  for(var i=0;i<46;i++)(function(i){setTimeout(function(){var x0=Math.random()*(skW/2),rr=3+Math.random()*4.5;skAdd({t:0,life:120+Math.random()*60,x:x0,y:-8,vy:1.3+Math.random()*1.6,ph:Math.random()*6.3,r:rr,rot:0,up:function(p){p.y+=p.vy;p.x+=Math.sin(p.t*.05+p.ph)*.7;p.rot+=.03},dr:function(c,p){c.strokeStyle="rgba(255,255,255,.9)";c.lineWidth=1.2;c.globalAlpha=Math.min(1,(p.life-p.t)/30);skFlake(c,p.x,p.y,p.r,p.rot);c.globalAlpha=1}})},i*55)})(i);
+  for(var j=0;j<18;j++)(function(){var a=Math.random()*6.3,sp=1+Math.random()*2.6;skAdd({t:0,life:60+Math.random()*25,x:I.x,y:I.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,up:function(p){p.vx*=.96;p.vy*=.96;p.x+=p.vx;p.y+=p.vy},dr:function(c,p){c.globalAlpha=Math.abs(Math.sin(p.t*.25))*(1-p.t/p.life);c.fillStyle=p.t%2?"#ffd36b":"#ff8a96";skStar(c,p.x,p.y,4,p.t*.1);c.globalAlpha=1}})})();
+  var ic=$("skIc");if(ic)ic.animate([{transform:"scale(.4) rotate(-12deg)"},{transform:"scale(1.35) rotate(6deg)",offset:.45},{transform:"scale(1)"}],{duration:800,easing:"ease-out"});
+  var ch=$(chipId);if(ch){ch.classList.add("skpulse");setTimeout(function(){ch.classList.remove("skpulse")},800)}
+}
 async function doCheckin(){var g=$("skGo");if(g){g.disabled=true;g.textContent="Checking in\u2026"}
   var r=await sb.rpc("daily_checkin");
   if(r.error){var m=r.error.message||"";if(/already/.test(m)){await loadStreak();return}
     say("skMsg",/need discord|need telegram/.test(m)?"Connect Discord and Telegram above first, then check in.":/closed|ended/.test(m)?"Check-ins are closed right now.":"Could not check in. Try again.");if(g){g.disabled=false;g.textContent="Check in +"+((STK&&STK.next)||5)}return}
-  STK={today:true,day:r.data.day,next:r.data.next};renderStreak();say("skMsg","+"+r.data.points+" points added.");try{loadStats();loadLB()}catch(e){}}
+  var skB=g?skRel(g):null;STK={today:true,day:r.data.day,next:r.data.next};renderStreak();say("skMsg","+"+r.data.points+" points added.");if(skB&&FEST()){var ii=$("skIc");try{skFx(skB,skRel(ii),r.data.points,"skc"+r.data.day)}catch(e){}}try{loadStats();loadLB()}catch(e){}}
 
 function goAuth(){show("auth")}
 $("gsign").onclick=goAuth;$("gback").onclick=function(){guestHome()};
