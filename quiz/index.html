@@ -643,7 +643,19 @@ body.guest .gbanner{display:flex;gap:14px;align-items:center;justify-content:spa
 .gbtn{border:0;border-radius:10px;padding:11px 18px;color:#fff;font:inherit;font-weight:500;cursor:pointer;background:linear-gradient(90deg,#1f3fd1,#5b45f5 78%,#a84aae)}
 body.guest .gback{display:block;text-align:center;margin:14px 0 0}
 .gback button{background:none;border:0;color:#aab0c8;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-body.guest .wside,body.guest #who,body.guest #req,body.guest #inv,body.guest #cpb,body.guest #rolebar,body.guest #connrow,body.guest #pinfo,body.guest .mypts,body.guest .prog{display:none!important}
+body.guest #who,body.guest #req,body.guest #inv,body.guest #cpb,body.guest #rolebar,body.guest #connrow,body.guest #pinfo,body.guest .mypts,body.guest .prog{display:none!important}
+
+body.guest .wside>:not(#gside){display:none!important}body:not(.guest) #gside{display:none}
+.lkw{position:relative;border-radius:16px;overflow:hidden;margin-bottom:12px}
+.lkw .lki{filter:blur(4px);opacity:.55;pointer-events:none;user-select:none}
+.lkw .lkb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:#fff;font-weight:500;font-size:.95rem}
+.lkw .lkb em{font-style:normal;display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;background:rgba(10,10,24,.82);border:1px solid rgba(139,155,255,.55)}
+.lkw .lkb:hover em{border-color:#8b9bff}
+.lkw .lkb svg{width:15px;height:15px}
+.lkt{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 18px}
+.lkt i{display:block;height:10px;border-radius:6px;background:#2a2a40;margin:9px 0}
+.lkt i:first-child{width:46%;height:12px}.lkt i:nth-child(2){width:92%}.lkt i:nth-child(3){width:70%}
+.lkt .lkr{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.lkt .lkr b{display:block;width:64px;height:22px;border-radius:999px;background:#2a2a40}.lkt .lkr b+b{width:90px;border-radius:8px}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -1244,10 +1256,20 @@ function goAuth(){show("auth")}
 $("gsign").onclick=goAuth;$("gback").onclick=function(){guestHome()};
 function guestLabel(){document.querySelectorAll("#grid .qrow:not(.prac) .qb").forEach(function(b){b.textContent="Sign in to play";b.disabled=false;b.classList.remove("lk");b.onclick=goAuth})}
 var _rc=renderCards;renderCards=function(){_rc();if(GUEST)guestLabel()};
+async function guestLeft(){var e=document.getElementById("gLeft");if(!e)return;
+  try{var r=await sb.from("x_posts").select("pts_reply,pts_retweet,pts_like,pts_follow").eq("active",true);if(r.error||!r.data)return;
+    var x=0;r.data.forEach(function(q){x+=(q.pts_reply||0)+(q.pts_retweet||0)+(q.pts_like||0)+(q.pts_follow||0)});
+    var P=PTS||{};var tot=MAXQ*6+(P.discord||0)+(P.telegram||0)+(P.ref_max||0)*(P.ref_inviter||0)+x;if(tot>0&&GUEST)e.textContent=tot}catch(_){}}
 function guestHome(){
   show("home");
-  var x=$("xtasks");if(x)x.innerHTML="<p class='mute'>Sign in to see and claim community tasks.</p>";
-  loadPlayed().then(function(){if(GUEST){renderCards()}}).catch(function(){});
+  var LK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+  function lk(inner,label){return "<div class='lkw'><div class='lki'>"+inner+"</div>"+(label?"<button type='button' class='lkb'><em>"+LK+label+"</em></button>":"")+"</div>"}
+  var x=$("xtasks");if(x){x.innerHTML="";var t="<div class='lkt'><i></i><i></i><i></i><div class='lkr'><b></b><b></b></div></div>";x.innerHTML=lk(t,"Sign in to unlock")+lk(t,"")+lk(t,"");x.querySelectorAll(".lkw").forEach(function(b){b.style.cursor="pointer";b.onclick=goAuth})}
+  var sd=document.querySelector(".wside");if(sd){var sc="<div class='scard'><div class='st1'><span class='sl'>Your score</span><span class='srk'>Play to get ranked</span></div><div class='sbig'><b>0</b><small>points</small></div><div class='sbar'><i></i></div><div class='ss'><b id='gLeft'>\u2026</b> more points waiting for you</div></div>";
+    var iv="<div class='invc'><div class='ih'><h3>Invite friends</h3></div><p>Get <b>10</b> points for each friend who joins and finishes 3 topics. Your friend gets <b>10</b> points too.</p><div class='ln'><input readonly value='midnightsrilanka.xyz/join/…' aria-label='Invite link'><button type='button' class='rbtn'>Copy link</button></div></div>";
+    var gs=$("gside");if(!gs){gs=document.createElement("div");gs.id="gside";sd.insertBefore(gs,sd.firstChild)}
+    gs.innerHTML=sc+lk(iv,"Sign in to get your invite link");gs.querySelectorAll(".lkb").forEach(function(b){b.onclick=goAuth});guestLeft()}
+  loadPlayed().then(function(){if(GUEST){renderCards();guestLeft()}}).catch(function(){});
   loadLB()
 }
 async function enter(session){
