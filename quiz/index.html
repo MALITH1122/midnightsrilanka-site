@@ -728,6 +728,11 @@ body.guest .wside>:not(#gside){display:none!important}body:not(.guest) #gside{di
 
 #xtasks.xscroll{overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#6b4bd1 transparent;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 36px),transparent);padding-bottom:28px}
 #xtasks.xscroll::-webkit-scrollbar{width:6px}#xtasks.xscroll::-webkit-scrollbar-thumb{background:#6b4bd1;border-radius:6px}
+
+#xtasks .ab.claimed{background:rgba(63,210,139,.14)!important;border:1px solid rgba(63,210,139,.55)!important;color:#7ff0b5!important;box-shadow:none!important}
+#xtasks .ab.claimed svg{color:#7ff0b5}
+#xtasks .task.prt{transition:opacity .2s,filter .2s}
+#xtasks .task.prt:not(.lit):not(:hover):not(:focus-within){opacity:.6;filter:saturate(.6)}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -1545,6 +1550,7 @@ function renderTasks(){setTimeout(markNewHead,0);setTimeout(syncCols,30);
     var t=document.createElement("div");t.className="task";
     t.innerHTML="<div class='ttab'>"+XLOGO+"Tweet reactions<span class='c'></span></div><div class='tbody glowbox'><div class='tweet'><span class='xl'>"+XLOGO+"</span><div class='who2'><div class='avatar'></div><div><b></b><span class='h'></span></div></div><p class='ttext'></p><div class='tlrow'><a class='tlink' target='_blank' rel='noopener'>View the post on X ↗</a><span class='upto'></span></div><div class='acts'></div></div></div>";
     t.querySelector(".c").textContent=done+"/"+kinds.length;
+ if(done>0){t.classList.add("prt");t.addEventListener("click",function(){t.classList.add("lit")})}
  if(done===kinds.length&&kinds.length){t.classList.add("alldone");var dn=document.createElement("span");dn.className="dn";dn.textContent="\u2713 All done";t.querySelector(".tlrow").appendChild(dn)}
  if(isNewPost(p)&&done<kinds.length){var nt=document.createElement("span");nt.className="newt";nt.textContent="NEW";t.querySelector(".ttab").appendChild(nt);t.classList.add("isnew")}
     var tot=kinds.reduce(function(a,k){return a+(p["pts_"+k]||0)},0),got=kinds.reduce(function(a,k){return a+(CLAIMED[p.id+":"+k]?(p["pts_"+k]||0):0)},0);
