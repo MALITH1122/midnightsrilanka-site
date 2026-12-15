@@ -675,6 +675,42 @@ body.guest .wside>:not(#gside){display:none!important}body:not(.guest) #gside{di
 .ttab .newt{margin-left:8px;font-size:.64rem;font-weight:600;letter-spacing:.08em;padding:2px 7px;border-radius:999px;background:#ffd36b;color:#1a1200}
 .newh{display:inline-block;margin-left:10px;vertical-align:middle;font-size:.68rem;font-weight:600;letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:#ffd36b;color:#1a1200;position:relative;top:-3px}
 .newh.hide{display:none}
+
+/* compact X tasks */
+#xtasks{display:flex;flex-direction:column;gap:12px}
+#xtasks .task,#xtasks .tbody{flex:none}
+#xtasks .claim{margin-top:0}
+#xtasks .ttab{padding:5px 12px;font-size:.88rem;border-radius:12px 12px 0 0}
+#xtasks .ttab svg{width:14px;height:14px}
+#xtasks .tbody{padding:10px;border-radius:0 14px 14px 14px}
+#xtasks .tweet{padding:10px 12px;border-radius:12px}
+#xtasks .tweet .xl{display:none}
+#xtasks .who2{gap:8px;padding-right:0}
+#xtasks .avatar{width:28px;height:28px;font-size:.8rem}
+#xtasks .who2 b{font-size:.95rem}
+#xtasks .who2 .h{font-size:.88rem;margin-left:4px}
+#xtasks .ttext{font-size:.9rem;margin:8px 0 2px}
+#xtasks .tlrow{margin-top:6px;align-items:center}
+#xtasks .tlink{font-size:.84rem}
+#xtasks .tlrow .upto{transform:scale(.86);transform-origin:right center}
+#xtasks .acts{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+#xtasks .ab{flex-direction:column;gap:2px;padding:7px 4px;border-radius:10px;font-size:.84rem;line-height:1.2}
+#xtasks .ab svg{width:16px;height:16px}
+#xtasks .ab .ext{display:none}
+#xtasks .ab .pts{font-size:.74rem}
+#xtasks .field{margin-top:10px}
+#xtasks .field.rhide{display:none}
+#xtasks .field label{font-size:.86rem;margin-bottom:5px}
+#xtasks .inp{border-radius:10px;padding:0 10px}
+#xtasks .inp input{padding:8px 2px;font-size:.9rem}
+#xtasks .field .msg{font-size:.8rem;margin:5px 0 0}
+#xtasks .claimwrap{margin-top:10px}
+#xtasks .claim{padding:8px 14px;border-radius:10px;font-size:.92rem}
+#xtasks .claimwrap .msg{font-size:.82rem;margin:6px 0 0;min-height:0}
+#xtasks .claimwrap .msg:empty{display:none}
+#xtasks .task.alldone .acts,#xtasks .task.alldone .field,#xtasks .task.alldone .claimwrap{display:none}
+#xtasks .task.alldone .tbody{opacity:.75}
+#xtasks .dn{color:#7ff0b5;font-size:.84rem;font-weight:500}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -1479,6 +1515,7 @@ function renderTasks(){setTimeout(markNewHead,0);
     var t=document.createElement("div");t.className="task";
     t.innerHTML="<div class='ttab'>"+XLOGO+"Tweet reactions<span class='c'></span></div><div class='tbody glowbox'><div class='tweet'><span class='xl'>"+XLOGO+"</span><div class='who2'><div class='avatar'></div><div><b></b><span class='h'></span></div></div><p class='ttext'></p><div class='tlrow'><a class='tlink' target='_blank' rel='noopener'>View the post on X ↗</a><span class='upto'></span></div><div class='acts'></div></div></div>";
     t.querySelector(".c").textContent=done+"/"+kinds.length;
+ if(done===kinds.length&&kinds.length){t.classList.add("alldone");var dn=document.createElement("span");dn.className="dn";dn.textContent="\u2713 All done";t.querySelector(".tlrow").appendChild(dn)}
  if(isNewPost(p)&&done<kinds.length){var nt=document.createElement("span");nt.className="newt";nt.textContent="NEW";t.querySelector(".ttab").appendChild(nt);t.classList.add("isnew")}
     var tot=kinds.reduce(function(a,k){return a+(p["pts_"+k]||0)},0),got=kinds.reduce(function(a,k){return a+(CLAIMED[p.id+":"+k]?(p["pts_"+k]||0):0)},0);
     setUpto(t.querySelector(".upto"),got,tot);
@@ -1494,7 +1531,7 @@ function renderTasks(){setTimeout(markNewHead,0);
       b.querySelector(".pts").textContent=CLAIMED[key]?"":"+"+p["pts_"+k];
       if(CLAIMED[key]){b.classList.add("claimed");b.disabled=true}
       else if(OPENED[key])b.classList.add("done");
-      b.onclick=function(){if(CLAIMED[key])return;var u=intent(p,k);OPENED[key]=true;lsSet();b.classList.add("done");upd();if(window.matchMedia&&matchMedia("(pointer:coarse)").matches){location.href=u}else{window.open(u,"_blank","noopener")}};
+      b.onclick=function(){if(CLAIMED[key])return;if(k==="reply"){var ff=t.querySelector(".field");if(ff)ff.classList.remove("rhide")}var u=intent(p,k);OPENED[key]=true;lsSet();b.classList.add("done");upd();if(window.matchMedia&&matchMedia("(pointer:coarse)").matches){location.href=u}else{window.open(u,"_blank","noopener")}};
       acts.appendChild(b)
     });
     var inp=null,msg=null,ibox=null;
@@ -1502,7 +1539,7 @@ function renderTasks(){setTimeout(markNewHead,0);
       var f=document.createElement("div");f.className="field";
       f.innerHTML="<label>Reply URL</label><div class='inp'><input placeholder='https://x.com/yourname/status/1234567890' autocomplete='off' inputmode='url'></div><p class='msg'>Paste the link to your reply, not the original post.</p>";
       var id="ru"+p.id;f.querySelector("input").id=id;f.querySelector("label").htmlFor=id;
-      body.appendChild(f);inp=f.querySelector("input");msg=f.querySelector(".msg");ibox=f.querySelector(".inp");
+      if(!OPENED[p.id+":reply"])f.classList.add("rhide");body.appendChild(f);inp=f.querySelector("input");msg=f.querySelector(".msg");ibox=f.querySelector(".inp");
       inp.oninput=function(){
         var v=inp.value.trim();
         if(!v){ibox.className="inp";msg.className="msg";msg.textContent="Paste the link to your reply, not the original post."}
