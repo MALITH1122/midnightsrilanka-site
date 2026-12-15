@@ -636,6 +636,14 @@ html.inapp .authcard h1{font-size:1.4rem!important;margin:0 0 6px!important}html
 #iabar .x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;background:none;color:#9aa0b4;font-size:20px;line-height:1;cursor:pointer}
 #play{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .wsl{margin:6px 0 0;font-size:.8rem;color:#8a8fa3}
+
+.gbanner,.gback{display:none}
+body.guest .gbanner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0 0;padding:14px 16px;border:1px solid rgba(139,155,255,.45);background:rgba(139,155,255,.08);border-radius:14px}
+.gbanner .gtx{flex:1;min-width:220px}.gbanner .gtx b{display:block;color:#fff;font-weight:500}.gbanner .gtx span{display:block;color:#aab0c8;font-size:.92rem;margin-top:3px;line-height:1.45}
+.gbtn{border:0;border-radius:10px;padding:11px 18px;color:#fff;font:inherit;font-weight:500;cursor:pointer;background:linear-gradient(90deg,#1f3fd1,#5b45f5 78%,#a84aae)}
+body.guest .gback{display:block;text-align:center;margin:14px 0 0}
+.gback button{background:none;border:0;color:#aab0c8;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+body.guest .wside,body.guest #who,body.guest #req,body.guest #inv,body.guest #cpb,body.guest #rolebar,body.guest #connrow,body.guest #pinfo,body.guest .mypts,body.guest .prog{display:none!important}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -692,6 +700,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
     <p class="atip">Can&#39;t find it? Check Spam or Promotions.</p>
     </div>
     <p class="mute" id="amsg" aria-live="polite" style="margin:12px 0 0;min-height:1.4em"></p>
+    <p class="gback"><button type="button" id="gback">&larr; Back to the quiz</button></p>
     <p class="legal">By continuing, you agree to our <a href="/privacy.html">privacy policy</a>. One account gets one attempt per topic.</p>
   </div>
 </section>
@@ -714,6 +723,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
     <div class="wtxt">
       <h1 id="qTitle">Warm-up Quiz</h1>
       <p class="wlead"><span id="qLead">Test your crypto knowledge: Bitcoin, wallets, blockchain and staying safe.</span> Each quiz has <span id="n"></span> questions and <span id="sc"></span> seconds per question. Faster answers earn bonus points.</p>
+      <div id="gbanner" class="gbanner"><div class="gtx"><b>Sign in to play and earn points</b><span>Look around first, or try the practice round. It takes 10 seconds to sign in with Google, email or Discord.</span></div><button type="button" class="gbtn" id="gsign">Sign in to play</button></div>
       <p class="wsl">Everyone can play. Season 1 rewards are for Sri Lankan community members only.</p>
       <button type="button" class="wwho" id="who"></button>
       <div class="req hide" id="req"><div class="rh"><b>Before you play</b><span id="reqN">0 of 2 done</span></div>
@@ -910,7 +920,7 @@ var QSET="crypto",CATS=SETS.crypto.cats;
 var $ = function(i){return document.getElementById(i)};
 var S = {cat:null,attempt:null,total:LEN,i:0,t:0,timer:null,locked:true,busy:false};
 var curView="";
-function show(id){setTimeout(function(){if(id==="auth")initGsi()},0);$("boot").classList.add("hide");if(id!==curView){curView=id;try{window.scrollTo({top:0,behavior:"instant"})}catch(e){window.scrollTo(0,0)}}["auth","namepage","home","play","missed","end"].forEach(function(x){$(x).classList.toggle("hide",x!==id)});$("signout").classList.toggle("hide",id==="auth");$("hpf").classList.toggle("hide",id!=="home"&&id!=="end"||!NAME);$("signout2").classList.toggle("hide",id==="auth");}
+function show(id){setTimeout(function(){if(id==="auth")initGsi()},0);$("boot").classList.add("hide");if(id!==curView){curView=id;try{window.scrollTo({top:0,behavior:"instant"})}catch(e){window.scrollTo(0,0)}}["auth","namepage","home","play","missed","end"].forEach(function(x){$(x).classList.toggle("hide",x!==id)});$("signout").classList.toggle("hide",id==="auth"||GUEST);$("hpf").classList.toggle("hide",id!=="home"&&id!=="end"||!NAME);$("signout2").classList.toggle("hide",id==="auth"||GUEST);}
 $("n").textContent = LEN;
 function setSecs(v){v=parseInt(v,10);if(!(v>=5&&v<=60))return;SECS=v;$("sc").textContent=SECS;document.querySelectorAll(".secs").forEach(function(e){e.textContent=SECS})}
 setSecs(SECS);
@@ -983,6 +993,7 @@ function renderStats(){
 var PROG={},QUIZ_OPEN=true,INVLEFT=0,INVMAX=0;
 async function loadPlayed(){
   try{var st=await sb.from("app_settings").select("key,value").in("key",["quiz_open","quiz_set","quiz_seconds","rules_v2","points_v2"]);(st.data||[]).forEach(function(x){if(x.key==="quiz_open")QUIZ_OPEN=x.value!==false;if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="rules_v2")setV2(x.value===true);if(x.key==="points_v2"&&x.value)PTS=x.value})}catch(e){}
+  if(GUEST){renderCards();return}
   var r=await sb.rpc("my_played");
   PLAYED={};
   if(!r.error&&Array.isArray(r.data))r.data.forEach(function(c){PLAYED[c]=true});
@@ -1228,8 +1239,20 @@ $("pmSave").onclick=async function(){
   say("pmMsg","Saved \u2713");setTimeout(closeProfile,700)
 };
 function afterProfile(n){NAME=n;renderWho();CONTACTS=null;fetchContacts().then(function(){communityCheck(true)}).catch(function(){});applyRef();loadRefs();setTimeout(function(){afterX().then(function(h){if(!h)afterLink()})},0);renderCards();show("home");loadPlayed();loadLB();loadPosts()}
+var GUEST=false;
+function goAuth(){show("auth")}
+$("gsign").onclick=goAuth;$("gback").onclick=function(){guestHome()};
+function guestLabel(){document.querySelectorAll("#grid .qrow:not(.prac) .qb").forEach(function(b){b.textContent="Sign in to play";b.disabled=false;b.classList.remove("lk");b.onclick=goAuth})}
+var _rc=renderCards;renderCards=function(){_rc();if(GUEST)guestLabel()};
+function guestHome(){
+  show("home");
+  var x=$("xtasks");if(x)x.innerHTML="<p class='mute'>Sign in to see and claim community tasks.</p>";
+  loadPlayed().then(function(){if(GUEST){renderCards()}}).catch(function(){});
+  loadLB()
+}
 async function enter(session){
-  if(!session){USER=null;NAME="";PLAYED={};SCORES={};CLAIMED={};ST={quiz:0,community:0,total:0,rank:null};show("auth");return}
+  if(!session){USER=null;NAME="";PLAYED={};SCORES={};CLAIMED={};ST={quiz:0,community:0,total:0,rank:null};GUEST=true;document.body.classList.add("guest");guestHome();return}
+  GUEST=false;document.body.classList.remove("guest");
   if(USER&&NAME&&session.user.id===USER.id)return;
   USER=session.user;
   var r=await sb.from("profiles").select("display_name,avatar_url").eq("user_id",USER.id).maybeSingle();
@@ -1538,8 +1561,8 @@ $("next").onclick=function(){if(S.sub&&!S.locked){pick(S.sel);return}if(!S.locke
 async function finish(){
   show("end");$("retry").classList.add("hide");
   if(S.prac){endPrac();S.prac=true;say("etitle","Practice complete");say("escore",S.pscore+" practice points");
-    say("edetail",S.pright+" of "+S.total+" correct. Practice points don\u2019t count. When you\u2019re ready, pick a topic and play the real quiz.");
-    $("nextq").textContent="Start the real quiz";$("nextq").classList.remove("hide");return}
+    say("edetail",S.pright+" of "+S.total+" correct. Practice points don\u2019t count. When you\u2019re ready, "+(GUEST?"sign in and play the real quiz.":"pick a topic and play the real quiz."));
+    $("nextq").textContent=GUEST?"Sign in to play for real":"Start the real quiz";$("nextq").classList.remove("hide");return}
   $("nextq").textContent="Go to the next quiz";
   say("etitle",S.cat.name+" complete");say("escore","\u2026");say("edetail","");
   var r=await sb.rpc("finish_quiz",{p_attempt:S.attempt});
@@ -1551,7 +1574,7 @@ async function finish(){
   $("nextq").classList.toggle("hide",!CATS.some(function(c){return !PLAYED[c.id]}))
 }
 $("retry").onclick=finish;
-$("nextq").onclick=function(){show("home");var wasP=S.prac;S.prac=false;
+$("nextq").onclick=function(){if(GUEST){S.prac=false;goAuth();return}show("home");var wasP=S.prac;S.prac=false;
   var L=ACT(),i=Math.max(0,L.findIndex(function(c){return S.cat&&c.id===S.cat.id})),nx=null;if(wasP)i=L.length-1;
   for(var k=1;k<=L.length&&!nx;k++){var c=L[(i+k)%L.length];if(!PLAYED[c.id]&&!c.soon)nx=c}
   setTimeout(function(){var row=nx?nx.row:$("grid"),r=row.getBoundingClientRect(),y=r.top+scrollY-Math.max(12,(innerHeight-r.height)/2);var tr=$("grid").parentNode.querySelector(".tabrow");if(tr&&window.matchMedia("(max-width:560px)").matches){var hd=document.querySelector("header");y=tr.getBoundingClientRect().top+scrollY-((hd&&getComputedStyle(hd).position!=="static")?hd.offsetHeight+8:8)}
