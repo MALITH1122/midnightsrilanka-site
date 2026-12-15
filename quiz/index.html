@@ -725,6 +725,9 @@ body.guest .wside>:not(#gside){display:none!important}body:not(.guest) #gside{di
 
 .qrow.bfirst{border:1px solid rgba(255,211,107,.55)!important;border-radius:14px;background:rgba(255,211,107,.06);padding-left:12px;padding-right:12px;margin:10px 0;box-shadow:0 0 22px rgba(255,211,107,.12)}
 .qrow.bfirst .qt em::before{content:"New for you \00B7  ";color:#ffd36b;font-style:normal;font-weight:500}
+
+#xtasks.xscroll{overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#6b4bd1 transparent;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 36px),transparent);padding-bottom:28px}
+#xtasks.xscroll::-webkit-scrollbar{width:6px}#xtasks.xscroll::-webkit-scrollbar-thumb{background:#6b4bd1;border-radius:6px}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -1345,7 +1348,16 @@ async function doCheckin(){var g=$("skGo");if(g){g.disabled=true;g.textContent="
 function goAuth(){show("auth")}
 $("gsign").onclick=goAuth;$("gback").onclick=function(){guestHome()};
 function guestLabel(){document.querySelectorAll("#grid .qrow:not(.prac) .qb").forEach(function(b){b.textContent="Sign in to play";b.disabled=false;b.classList.remove("lk");b.onclick=goAuth})}
-var _rc=renderCards;renderCards=function(){_rc();if(GUEST)guestLabel();reorderBonus()};
+var _rc=renderCards;renderCards=function(){_rc();if(GUEST)guestLabel();reorderBonus();markQuizNew();setTimeout(syncCols,30)};
+function syncCols(){var x=$("xtasks"),g=$("grid");if(!x||!g)return;var lb=g.closest(".tbody")||g,wide=window.matchMedia("(min-width:861px)").matches;
+  x.style.maxHeight="";x.classList.remove("xscroll");if(!wide||x.offsetParent===null)return;
+  var h=Math.round(lb.getBoundingClientRect().bottom-x.getBoundingClientRect().top);
+  if(h>160&&x.scrollHeight>h+2){x.style.maxHeight=h+"px";x.classList.add("xscroll")}}
+window.addEventListener("resize",function(){clearTimeout(window._sc);window._sc=setTimeout(syncCols,120)});
+try{new ResizeObserver(function(){syncCols()}).observe(document.getElementById("grid"))}catch(e){}
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#xtasks"))setTimeout(syncCols,60)});
+function markQuizNew(){var h=$("qNewH");if(!h){var hs=document.querySelectorAll("h2.sec2");for(var i=0;i<hs.length;i++)if(/Quiz tasks/.test(hs[i].textContent)){h=document.createElement("span");h.id="qNewH";h.className="newh";h.textContent="NEW TOPIC";hs[i].appendChild(h)}}
+  if(!h)return;var nf=CATS.filter(function(c){return c.bonus})[0];h.classList.toggle("hide",!(nf&&!PLAYED[nf.id]))}
 function reorderBonus(){var g=$("grid");if(!g)return;var nf=CATS.filter(function(c){return c.bonus})[0];if(!nf||!nf.row)return;
   var reg=ACT().filter(function(c){return !c.bonus});var top=!GUEST&&!!USER&&reg.length>0&&reg.every(function(c){return PLAYED[c.id]})&&!PLAYED[nf.id];
   if(top){var pr=g.querySelector(".qrow.prac"),at=pr?pr.nextSibling:g.firstChild;if(at!==nf.row)g.insertBefore(nf.row,at);nf.row.classList.add("bfirst")}
@@ -1524,7 +1536,7 @@ async function loadPosts(){
 function isNewPost(p){var t=Date.parse(p.created_at||"");return !isNaN(t)&&Date.now()-t<3*86400000}
 function markNewHead(){var h=$("cNewH");if(!h){var hs=document.querySelectorAll("h2.sec2");for(var i=0;i<hs.length;i++)if(/Community tasks/.test(hs[i].textContent)){h=document.createElement("span");h.id="cNewH";h.className="newh";h.textContent="NEW TASK";hs[i].appendChild(h)}}
   if(!h)return;var any=!GUEST&&POSTS.some(function(p){if(!isNewPost(p))return false;return KINDS.some(function(k){return p["pts_"+k]!=null&&!CLAIMED[p.id+":"+k]})});h.classList.toggle("hide",!any)}
-function renderTasks(){setTimeout(markNewHead,0);
+function renderTasks(){setTimeout(markNewHead,0);setTimeout(syncCols,30);
   var box=$("xtasks");box.innerHTML="";
   if(!POSTS.length){box.innerHTML="";for(var z=0;z<2;z++){var cs=document.createElement("div");cs.className="csoon";cs.innerHTML="<div class='cb'><i></i><i></i><i></i></div><div class='lockb'><em>\uD83D\uDD12 Coming soon</em></div>";cs.setAttribute("aria-label","Community task, coming soon");box.appendChild(cs)}var cn=document.createElement("p");cn.className="mute";cn.textContent="New community tasks open with the real quiz. Check back soon.";box.appendChild(cn);renderStats();return}
   POSTS.forEach(function(p){
