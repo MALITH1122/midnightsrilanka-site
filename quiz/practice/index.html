@@ -75,7 +75,7 @@ h2{margin:6px 0 6px;font-weight:500;font-size:1.35rem}
 </div>
 <script>
 (function(){
-var sel=-1,$=function(i){return document.getElementById(i)},SECS=30,Q=[],i=-1,t=0,tm=null,ans=0,score=0,right=0,locked=true,LANG="both";
+var sel=-1,$=function(i){return document.getElementById(i)},SECS=30,Q=[],i=-1,t=0,tm=null,ans=0,score=0,right=0,locked=true,LANG="en";
 try{var l=localStorage.getItem("msl_lang");if(l==="en"||l==="si"||l==="both")LANG=l}catch(e){}
 function sz(){try{parent.postMessage({pqh:Math.ceil($("app").getBoundingClientRect().height)+2},location.origin)}catch(e){}}
 function lang(){var a=$("app");a.classList.remove("l-both","l-en","l-si");a.classList.add("l-"+LANG);var b=$("lsw").children;for(var k=0;k<b.length;k++)b[k].setAttribute("aria-pressed",b[k].dataset.m===LANG?"true":"false");sz()}

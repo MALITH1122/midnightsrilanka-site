@@ -1475,7 +1475,7 @@ function renderTasks(){
 }
 
 /* ---- quiz: questions, answers and scoring all live on the server ---- */
-var LANG="both";try{var _l=localStorage.getItem("msl_lang");if(_l==="en"||_l==="si"||_l==="both")LANG=_l}catch(e){}
+var LANG="en";try{var _l=localStorage.getItem("msl_lang");if(_l==="en"||_l==="si"||_l==="both")LANG=_l}catch(e){}
 var LGC=null;
 function applyLang(){["play","lgx"].forEach(function(i){var e=$(i);if(!e)return;e.classList.remove("lang-both","lang-en","lang-si");e.classList.add("lang-"+LANG)});
   var b=$("lsw").children;for(var j=0;j<b.length;j++)b[j].setAttribute("aria-pressed",b[j].dataset.m===LANG?"true":"false");
