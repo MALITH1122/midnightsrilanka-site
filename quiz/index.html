@@ -711,6 +711,20 @@ body.guest .wside>:not(#gside){display:none!important}body:not(.guest) #gside{di
 #xtasks .task.alldone .acts,#xtasks .task.alldone .field,#xtasks .task.alldone .claimwrap{display:none}
 #xtasks .task.alldone .tbody{opacity:.75}
 #xtasks .dn{color:#7ff0b5;font-size:.84rem;font-weight:500}
+
+/* fit: no stretched task boxes; streak as full-width strip */
+.two{align-items:start}
+.two>.col .task,.two>.col .tbody{flex:none}
+#stk{margin:40px 0 -16px}
+@media (min-width:860px){
+ #stk{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:20px;align-items:center;padding:14px 18px}
+ #stk.hide{display:none}
+ #stk .skc{margin-top:0}
+ #stk .skm{grid-column:1/-1;margin:0}
+}
+
+.qrow.bfirst{border:1px solid rgba(255,211,107,.55)!important;border-radius:14px;background:rgba(255,211,107,.06);padding-left:12px;padding-right:12px;margin:10px 0;box-shadow:0 0 22px rgba(255,211,107,.12)}
+.qrow.bfirst .qt em::before{content:"New for you \00B7  ";color:#ffd36b;font-style:normal;font-weight:500}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -811,6 +825,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
     </div>
   </div>
   <div class="wnote hide" id="wnote"><div class="wi">🌙</div><div><b>Warm-up round: practice only</b><span>Try the first 2 topics to get ready. No rewards are paid for the warm-up, and all warm-up points are reset before the real quiz opens on Friday, December 11. Invite your friends now, so they are ready too.</span></div></div>
+  <div class="stk hide" id="stk" aria-live="polite"></div>
   <div class="two">
     <div class="col">
       <h2 class="sec2">Quiz tasks</h2>
@@ -828,7 +843,6 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
       <p class="mute">Support Midnight Sri Lanka on X. Each task counts once.</p>
       <div class="mypts"><div><b id="cEarn">0</b><span>Points earned</span></div><div><b id="cLeft">0</b><span>Still up for grabs</span></div></div>
       <div class="prog"><i id="cProg"></i></div>
-      <div class="stk hide" id="stk" aria-live="polite"></div>
       <div class="tasks" id="xtasks"><p class="mute">Loading tasks…</p></div>
     </div>
   </div>
@@ -1331,7 +1345,11 @@ async function doCheckin(){var g=$("skGo");if(g){g.disabled=true;g.textContent="
 function goAuth(){show("auth")}
 $("gsign").onclick=goAuth;$("gback").onclick=function(){guestHome()};
 function guestLabel(){document.querySelectorAll("#grid .qrow:not(.prac) .qb").forEach(function(b){b.textContent="Sign in to play";b.disabled=false;b.classList.remove("lk");b.onclick=goAuth})}
-var _rc=renderCards;renderCards=function(){_rc();if(GUEST)guestLabel()};
+var _rc=renderCards;renderCards=function(){_rc();if(GUEST)guestLabel();reorderBonus()};
+function reorderBonus(){var g=$("grid");if(!g)return;var nf=CATS.filter(function(c){return c.bonus})[0];if(!nf||!nf.row)return;
+  var reg=ACT().filter(function(c){return !c.bonus});var top=!GUEST&&!!USER&&reg.length>0&&reg.every(function(c){return PLAYED[c.id]})&&!PLAYED[nf.id];
+  if(top){var pr=g.querySelector(".qrow.prac"),at=pr?pr.nextSibling:g.firstChild;if(at!==nf.row)g.insertBefore(nf.row,at);nf.row.classList.add("bfirst")}
+  else if(nf.row.classList.contains("bfirst")){g.appendChild(nf.row);nf.row.classList.remove("bfirst")}}
 async function guestLeft(){var e=document.getElementById("gLeft");if(!e)return;
   try{var r=await sb.from("x_posts").select("pts_reply,pts_retweet,pts_like,pts_follow").eq("active",true);if(r.error||!r.data)return;
     var x=0;r.data.forEach(function(q){x+=(q.pts_reply||0)+(q.pts_retweet||0)+(q.pts_like||0)+(q.pts_follow||0)});
