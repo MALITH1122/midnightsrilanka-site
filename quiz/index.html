@@ -656,6 +656,25 @@ body.guest .wside>:not(#gside){display:none!important}body:not(.guest) #gside{di
 .lkt i{display:block;height:10px;border-radius:6px;background:#2a2a40;margin:9px 0}
 .lkt i:first-child{width:46%;height:12px}.lkt i:nth-child(2){width:92%}.lkt i:nth-child(3){width:70%}
 .lkt .lkr{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.lkt .lkr b{display:block;width:64px;height:22px;border-radius:999px;background:#2a2a40}.lkt .lkr b+b{width:90px;border-radius:8px}
+
+.bonusrow .qt span::after{content:"BONUS";margin-left:8px;font-size:.66rem;letter-spacing:.08em;font-weight:600;padding:2px 7px;border-radius:999px;vertical-align:2px;color:#ffd36b;border:1px solid rgba(255,211,107,.6)}
+.stk{border:1px solid rgba(139,155,255,.45);background:linear-gradient(135deg,rgba(45,80,234,.16),rgba(139,69,245,.10));border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.stk .sk1{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.stk .skic{flex:0 0 38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(139,155,255,.18);color:#b9c3ff}.stk .skic svg{width:22px;height:22px}
+.stk .skt{flex:1;min-width:180px}.stk .skt b{display:block;color:#fff;font-weight:500;font-size:1.02rem}.stk .skt small{display:block;color:#aab0c8;font-size:.86rem;line-height:1.45;margin-top:2px}
+.stk .skb{border:0;border-radius:10px;padding:10px 16px;color:#fff;font:inherit;font-weight:500;cursor:pointer;background:linear-gradient(90deg,#1f3fd1,#5b45f5 78%,#a84aae)}
+.stk .skb.done{background:transparent;border:1px solid rgba(63,210,139,.6);color:#7ff0b5;cursor:default}
+.stk .skc{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
+.stk .skc span{text-align:center;border:1px solid var(--line);border-radius:10px;padding:6px 2px;color:#9aa0b4;font-size:.9rem;font-weight:500}
+.stk .skc span small{display:block;font-size:.66rem;font-weight:400;opacity:.8}
+.stk .skc span.on{border-color:rgba(63,210,139,.55);background:rgba(63,210,139,.10);color:#7ff0b5}
+.stk .skc span.nx{border-color:#8b9bff;color:#fff;box-shadow:0 0 14px rgba(139,155,255,.35)}
+.stk .skm{margin:8px 0 0;color:#aab0c8;font-size:.86rem;min-height:0}
+.stk .skm:empty{display:none}
+
+.ttab .newt{margin-left:8px;font-size:.64rem;font-weight:600;letter-spacing:.08em;padding:2px 7px;border-radius:999px;background:#ffd36b;color:#1a1200}
+.newh{display:inline-block;margin-left:10px;vertical-align:middle;font-size:.68rem;font-weight:600;letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:#ffd36b;color:#1a1200;position:relative;top:-3px}
+.newh.hide{display:none}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -773,6 +792,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
       <p class="mute">Support Midnight Sri Lanka on X. Each task counts once.</p>
       <div class="mypts"><div><b id="cEarn">0</b><span>Points earned</span></div><div><b id="cLeft">0</b><span>Still up for grabs</span></div></div>
       <div class="prog"><i id="cProg"></i></div>
+      <div class="stk hide" id="stk" aria-live="polite"></div>
       <div class="tasks" id="xtasks"><p class="mute">Loading tasks…</p></div>
     </div>
   </div>
@@ -926,9 +946,11 @@ midnight:{title:"Midnight Quiz Series",lead:"Test what you know about Midnight, 
 {id:"compact",name:"Community, Privacy and Use Cases",desc:"Everyday privacy and real-world uses",tag:"Everyone"},
 {id:"privacy",name:"Privacy and ZK",desc:"Proving without revealing",tag:"Everyone"},
 {id:"crypto",name:"Crypto",desc:"Wallets, keys and habits",tag:"Newcomers"},
-{id:"chain",name:"Blockchain",desc:"How chains and contracts work",tag:"Newcomers"}
+{id:"chain",name:"Blockchain",desc:"How chains and contracts work",tag:"Newcomers"},
+{id:"nightforce",bonus:1,name:"Nightforce Program",desc:"How Midnight\u2019s global community works",tag:"Bonus"}
 ]}};
-var QSET="crypto",CATS=SETS.crypto.cats;
+var QSET="crypto",CATS=SETS.crypto.cats,BONUS_ON=false,STREAK_ON=false,STK=null;
+function curCats(n){return SETS[n].cats.filter(function(c){return !c.bonus||BONUS_ON})}
 var $ = function(i){return document.getElementById(i)};
 var S = {cat:null,attempt:null,total:LEN,i:0,t:0,timer:null,locked:true,busy:false};
 var curView="";
@@ -959,20 +981,20 @@ function pracPick(k){var kids=$("opts").children,el=SECS-S.t,ok=k===S.pans,pts=!
   $("next").textContent=S.i+1>=S.total?"See results":"Next question";$("next").classList.remove("inv","busy","now");$("next").focus({preventScroll:true})}
 function endPrac(){S.prac=false;$("play").classList.remove("prac")}
 function buildRows(){$("grid").textContent="";if(QSET==="midnight")$("grid").appendChild(pracRow());CATS.forEach(function(c){
-  var r=document.createElement("div");r.className="qrow";
+  var r=document.createElement("div");r.className="qrow"+(c.bonus?" bonusrow":"");
   r.innerHTML="<div class='qt'><span></span><em></em></div><div class='qs'></div><button class='qb'>Play</button>";
   r.querySelector("span").textContent=c.name;r.querySelector("em").textContent=c.desc;
   c.row=r;c.btn=r.querySelector("button");if(c.soon){r.classList.add('soon');r.setAttribute('aria-disabled','true')}c.btn.setAttribute("aria-label","Play "+c.name);c.btn.onclick=function(){start(c)};$("grid").appendChild(r)
 })}
 function qlen(){return QSET==="midnight"?5:10}
 function maxq(){return V2?qlen()*25:250}
-function syncLen(){LEN=qlen();MAXQ=maxq();["n","qpt","pbn","pbn2"].forEach(function(i){var e=$(i);if(e)e.textContent=LEN});var a=$("mxT"),b=$("mxA");if(a)a.textContent=MAXQ;if(b)b.textContent=MAXQ*6;S.total=LEN}
-function applySet(name){if(!SETS[name])name="crypto";var changed=name!==QSET||!$("grid").children.length;QSET=name;CATS=SETS[name].cats;syncLen();
+function syncLen(){LEN=qlen();MAXQ=maxq();["n","qpt","pbn","pbn2"].forEach(function(i){var e=$(i);if(e)e.textContent=LEN});var a=$("mxT"),b=$("mxA");if(a)a.textContent=MAXQ;if(b)b.textContent=MAXQ*ACT().length;S.total=LEN}
+function applySet(name){if(!SETS[name])name="crypto";var changed=name!==QSET||!$("grid").children.length;QSET=name;CATS=curCats(name);syncLen();
   var qt=$("qTitle");if(name==="midnight"){qt.innerHTML='<span class="qey">Midnight Sri Lanka \u00b7 Season 1</span><span class="qgr">Midnight Quiz Series</span>'}else qt.textContent=SETS[name].title;var wn=$("wnote");if(wn)wn.classList.toggle("hide",name!=="crypto");$("qLead").textContent=SETS[name].lead;if(changed){buildRows();if(typeof renderCards==="function"&&USER)renderCards()}}
 buildRows();
 var SB_URL="https://pesyetsbbjmprpwpdvze.supabase.co",SB_KEY="sb_publishable_aMZJN7rKW2or4of-FdoV_g_hu8Zi3hK";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
-sb.from("app_settings").select("key,value").in("key",["quiz_set","quiz_seconds","rules_v2","points_v2","quiz_open_at"]).then(function(r){var oa=null;(r.data||[]).forEach(function(x){if(x.key==="quiz_open_at")oa=x.value;});if(window.setOpenAt)window.setOpenAt(oa);(r.data||[]).forEach(function(x){if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="points_v2"&&x.value)PTS=x.value;if(x.key==="rules_v2")setV2(x.value===true)})},function(){});
+sb.from("app_settings").select("key,value").in("key",["quiz_set","quiz_seconds","rules_v2","points_v2","quiz_open_at","bonus_on","streak_on"]).then(function(r){var oa=null;(r.data||[]).forEach(function(x){if(x.key==="quiz_open_at")oa=x.value;});if(window.setOpenAt)window.setOpenAt(oa);(r.data||[]).forEach(function(x){if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="points_v2"&&x.value)PTS=x.value;if(x.key==="rules_v2")setV2(x.value===true);if(x.key==="bonus_on")setBonus(x.value===true);if(x.key==="streak_on")setStreak(x.value===true)})},function(){});
 var USER=null,NAME="",PLAYED={},SCORES={},POSTS=[],CLAIMED={},ST={quiz:0,community:0,total:0,rank:null};var MAXQ=250;
 /* points v2 (server setting rules_v2): Discord + Telegram required, speed tiers, role bonus, referrals */
 var V2=false,READY=true,PTS={discord:30,telegram:30,x:30},CC=null,DC_SCOPE="identify email guilds.members.read";
@@ -1004,7 +1026,7 @@ function renderStats(){
 }
 var PROG={},QUIZ_OPEN=true,INVLEFT=0,INVMAX=0;
 async function loadPlayed(){
-  try{var st=await sb.from("app_settings").select("key,value").in("key",["quiz_open","quiz_set","quiz_seconds","rules_v2","points_v2"]);(st.data||[]).forEach(function(x){if(x.key==="quiz_open")QUIZ_OPEN=x.value!==false;if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="rules_v2")setV2(x.value===true);if(x.key==="points_v2"&&x.value)PTS=x.value})}catch(e){}
+  try{var st=await sb.from("app_settings").select("key,value").in("key",["quiz_open","quiz_set","quiz_seconds","rules_v2","points_v2","bonus_on","streak_on"]);(st.data||[]).forEach(function(x){if(x.key==="quiz_open")QUIZ_OPEN=x.value!==false;if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="rules_v2")setV2(x.value===true);if(x.key==="points_v2"&&x.value)PTS=x.value;if(x.key==="bonus_on")setBonus(x.value===true);if(x.key==="streak_on")setStreak(x.value===true)})}catch(e){}
   if(GUEST){renderCards();return}
   var r=await sb.rpc("my_played");
   PLAYED={};
@@ -1250,8 +1272,26 @@ $("pmSave").onclick=async function(){
   if(CONTACTS&&!CONTACTS.x_verified){CONTACTS.x_handle=x||null;setX(x,false)}
   say("pmMsg","Saved \u2713");setTimeout(closeProfile,700)
 };
-function afterProfile(n){NAME=n;renderWho();CONTACTS=null;fetchContacts().then(function(){communityCheck(true)}).catch(function(){});applyRef();loadRefs();setTimeout(function(){afterX().then(function(h){if(!h)afterLink()})},0);renderCards();show("home");loadPlayed();loadLB();loadPosts()}
+function afterProfile(n){NAME=n;renderWho();CONTACTS=null;fetchContacts().then(function(){communityCheck(true)}).catch(function(){});applyRef();loadRefs();setTimeout(function(){afterX().then(function(h){if(!h)afterLink()})},0);renderCards();show("home");loadPlayed();loadLB();loadPosts();loadStreak()}
 var GUEST=false;
+function setBonus(v){if(v===BONUS_ON)return;BONUS_ON=v;if(!SETS[QSET])return;CATS=curCats(QSET);buildRows();try{renderCards()}catch(e){}}
+function setStreak(v){STREAK_ON=v;if(v&&USER&&!GUEST)loadStreak();else renderStreak()}
+async function loadStreak(){if(!USER||!STREAK_ON){renderStreak();return}var r=await sb.rpc("my_streak");if(!r.error&&r.data)STK=r.data;renderStreak()}
+function renderStreak(){var b=$("stk");if(!b)return;if(!STREAK_ON||!QUIZ_OPEN){b.classList.add("hide");return}b.classList.remove("hide");
+  var d=STK||{today:false,day:0,next:5},st=Math.max(1,d.day-2),ch="";
+  for(var k=st;k<st+6;k++)ch+="<span class='"+(k<=d.day?"on":(k===d.day+1&&!d.today?"nx":""))+"'><small>Day "+k+"</small>+"+(k*5)+"</span>";
+  var t,sub,btn;
+  if(GUEST||!USER){t="Daily check-in";sub="Day 1 gives +5 points, and each day in a row adds +5 more. Miss a day and it starts again at +5.";btn="<button type='button' class='skb' id='skGo'>Sign in to start your streak</button>"}
+  else if(d.today){t="Day "+d.day+" streak";sub="Checked in for today. Come back tomorrow for +"+d.next+" points.";btn="<button type='button' class='skb done' disabled>Checked in \u2713</button>"}
+  else{t=d.day?"Day "+d.day+" streak":"Start your streak";sub="Check in now for +"+d.next+" points. Miss a day and it starts again at +5.";btn="<button type='button' class='skb' id='skGo'>Check in +"+d.next+"</button>"}
+  b.innerHTML="<div class='sk1'><span class='skic'><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/><path d=\"m9 15 2 2 4-4\"/></svg></span><div class='skt'><b>"+t+"</b><small>"+sub+"</small></div>"+btn+"</div><div class='skc'>"+ch+"</div><p class='skm' id='skMsg'></p>";
+  var g=$("skGo");if(g)g.onclick=(GUEST||!USER)?goAuth:doCheckin}
+async function doCheckin(){var g=$("skGo");if(g){g.disabled=true;g.textContent="Checking in\u2026"}
+  var r=await sb.rpc("daily_checkin");
+  if(r.error){var m=r.error.message||"";if(/already/.test(m)){await loadStreak();return}
+    say("skMsg",/need discord|need telegram/.test(m)?"Connect Discord and Telegram above first, then check in.":/closed|ended/.test(m)?"Check-ins are closed right now.":"Could not check in. Try again.");if(g){g.disabled=false;g.textContent="Check in +"+((STK&&STK.next)||5)}return}
+  STK={today:true,day:r.data.day,next:r.data.next};renderStreak();say("skMsg","+"+r.data.points+" points added.");try{loadStats();loadLB()}catch(e){}}
+
 function goAuth(){show("auth")}
 $("gsign").onclick=goAuth;$("gback").onclick=function(){guestHome()};
 function guestLabel(){document.querySelectorAll("#grid .qrow:not(.prac) .qb").forEach(function(b){b.textContent="Sign in to play";b.disabled=false;b.classList.remove("lk");b.onclick=goAuth})}
@@ -1259,9 +1299,9 @@ var _rc=renderCards;renderCards=function(){_rc();if(GUEST)guestLabel()};
 async function guestLeft(){var e=document.getElementById("gLeft");if(!e)return;
   try{var r=await sb.from("x_posts").select("pts_reply,pts_retweet,pts_like,pts_follow").eq("active",true);if(r.error||!r.data)return;
     var x=0;r.data.forEach(function(q){x+=(q.pts_reply||0)+(q.pts_retweet||0)+(q.pts_like||0)+(q.pts_follow||0)});
-    var P=PTS||{};var tot=MAXQ*6+(P.discord||0)+(P.telegram||0)+(P.ref_max||0)*(P.ref_inviter||0)+x;if(tot>0&&GUEST)e.textContent=tot}catch(_){}}
+    var P=PTS||{};var tot=MAXQ*ACT().length+(P.discord||0)+(P.telegram||0)+(P.ref_max||0)*(P.ref_inviter||0)+x;if(tot>0&&GUEST)e.textContent=tot}catch(_){}}
 function guestHome(){
-  show("home");
+  show("home");STK=null;renderStreak();
   var LK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
   function lk(inner,label){return "<div class='lkw'><div class='lki'>"+inner+"</div>"+(label?"<button type='button' class='lkb'><em>"+LK+label+"</em></button>":"")+"</div>"}
   var x=$("xtasks");if(x){x.innerHTML="";var t="<div class='lkt'><i></i><i></i><i></i><div class='lkr'><b></b><b></b></div></div>";x.innerHTML=lk(t,"Sign in to unlock")+lk(t,"")+lk(t,"");x.querySelectorAll(".lkw").forEach(function(b){b.style.cursor="pointer";b.onclick=goAuth})}
@@ -1423,11 +1463,14 @@ function intent(p,k){
 var URLRE=/^https:\/\/(www\.)?(x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status\/\d{5,25}/i;
 async function loadPosts(){
   OPENED=lsGet();
-  var r=await sb.from("x_posts").select("id,tweet_id,handle,author_name,post_text,pts_reply,pts_retweet,pts_like,pts_follow").order("sort").order("id",{ascending:false});
+  var r=await sb.from("x_posts").select("id,tweet_id,handle,author_name,post_text,pts_reply,pts_retweet,pts_like,pts_follow,created_at").order("sort").order("id",{ascending:false});
   if(r.error){$("xtasks").innerHTML="<p class='mute'>Tasks can’t be loaded right now. Refresh to try again.</p>";return}
   POSTS=r.data||[];await loadStats();renderTasks()
 }
-function renderTasks(){
+function isNewPost(p){var t=Date.parse(p.created_at||"");return !isNaN(t)&&Date.now()-t<3*86400000}
+function markNewHead(){var h=$("cNewH");if(!h){var hs=document.querySelectorAll("h2.sec2");for(var i=0;i<hs.length;i++)if(/Community tasks/.test(hs[i].textContent)){h=document.createElement("span");h.id="cNewH";h.className="newh";h.textContent="NEW TASK";hs[i].appendChild(h)}}
+  if(!h)return;var any=!GUEST&&POSTS.some(function(p){if(!isNewPost(p))return false;return KINDS.some(function(k){return p["pts_"+k]!=null&&!CLAIMED[p.id+":"+k]})});h.classList.toggle("hide",!any)}
+function renderTasks(){setTimeout(markNewHead,0);
   var box=$("xtasks");box.innerHTML="";
   if(!POSTS.length){box.innerHTML="";for(var z=0;z<2;z++){var cs=document.createElement("div");cs.className="csoon";cs.innerHTML="<div class='cb'><i></i><i></i><i></i></div><div class='lockb'><em>\uD83D\uDD12 Coming soon</em></div>";cs.setAttribute("aria-label","Community task, coming soon");box.appendChild(cs)}var cn=document.createElement("p");cn.className="mute";cn.textContent="New community tasks open with the real quiz. Check back soon.";box.appendChild(cn);renderStats();return}
   POSTS.forEach(function(p){
@@ -1436,6 +1479,7 @@ function renderTasks(){
     var t=document.createElement("div");t.className="task";
     t.innerHTML="<div class='ttab'>"+XLOGO+"Tweet reactions<span class='c'></span></div><div class='tbody glowbox'><div class='tweet'><span class='xl'>"+XLOGO+"</span><div class='who2'><div class='avatar'></div><div><b></b><span class='h'></span></div></div><p class='ttext'></p><div class='tlrow'><a class='tlink' target='_blank' rel='noopener'>View the post on X ↗</a><span class='upto'></span></div><div class='acts'></div></div></div>";
     t.querySelector(".c").textContent=done+"/"+kinds.length;
+ if(isNewPost(p)&&done<kinds.length){var nt=document.createElement("span");nt.className="newt";nt.textContent="NEW";t.querySelector(".ttab").appendChild(nt);t.classList.add("isnew")}
     var tot=kinds.reduce(function(a,k){return a+(p["pts_"+k]||0)},0),got=kinds.reduce(function(a,k){return a+(CLAIMED[p.id+":"+k]?(p["pts_"+k]||0):0)},0);
     setUpto(t.querySelector(".upto"),got,tot);
     t.querySelector(".avatar").textContent=(p.author_name||"?").charAt(0).toUpperCase();
