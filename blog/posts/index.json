@@ -1,11 +1,42 @@
 [
 {
+"slug": "mgbp-public-blockchain",
+"title": "mGBP: බැංකු deposit ආරක්ෂාව public blockchain එකක තියාගන්නේ කොහොමද?",
+"date": "2026-12-15T12:00:00+05:30",
+"cover": "/blog/posts/img/mgbp-public-blockchain-v3.jpg",
+"summary": "Monument Bank ගේ mGBP token එක sterling වලින් 1:1 backed, FSCS ආරක්ෂාව තියෙන deposit එකක්. Stablecoin එකෙන් වෙනස, closed vs open ledger, සහ Midnight ZK privacy එකෙන් බැංකුවලට public chain එකකට එන්න පුළුවන් හැටි සරලව.",
+"tag": "New"
+},
+{
+"slug": "after-midnight-episode-3",
+"title": "After Midnight Episode 3: NIGHT අවුරුද්ද සහ Nightmode demo",
+"date": "2026-12-14T12:00:00+05:30",
+"cover": "/blog/posts/img/after-midnight-episode-3-v3.jpg",
+"summary": "Jenna Peterson සහ Ben Beckmann NIGHT එකේ පළමු අවුරුද්ද ගැන කතා කළා. Sig Network සහ Sommet Labs (Abyss) Ethereum assets එක්ක Nightmode privacy demo කළා. දෙවෙනි අවුරුද්දේ scaling සහ post-quantum ඉලක්ක.",
+"tag": "New"
+},
+{
+"slug": "nightforce-awards-2026",
+"title": "Nightforce Awards 2026: community එකේ අවුරුද්දක දායකත්වයට සම්මාන",
+"date": "2026-12-10T12:00:00+05:30",
+"cover": "/blog/posts/img/nightforce-awards-2026-v3.jpg",
+"summary": "රටවල් 130ක recruits 2,000+, meetups 25+. TomJon, Nikku, mr.haysberg golden awards දිනුවා. Nightforce එකට එකතු වෙලා Alpha වෙන්න පියවර 3යි.",
+"tag": "New"
+},
+{
+"slug": "first-year-of-night",
+"title": "NIGHT එකේ පළමු අවුරුද්ද: launch එකේ ඉඳන් live network එකට",
+"date": "2026-12-09T12:00:00+05:30",
+"cover": "/blog/posts/img/first-year-of-night-v3.jpg",
+"summary": "Glacier Drop සහ Scavenger Mine හරහා NIGHT බිලියන 4.5+ claim කළා. Exchanges, genesis block, permissionless contracts, Monument Bank: NIGHT එකේ පළමු අවුරුද්දේ ප්‍රධාන සන්ධිස්ථාන.",
+"tag": "New"
+},
+{
 "slug": "post-quantum-clock",
 "title": "The Post-Quantum Clock: Midnight ක්වොන්ටම් යුගයට සූදානම් වන හැටි",
 "date": "2026-12-07T23:00:00+05:30",
 "cover": "/blog/posts/img/post-quantum-clock-v1.jpg",
-"summary": "අනාගත quantum computers වලට අද encryption කඩන්න පුළුවන් වෙයි. NSA දෙසැම්බර් 2 දුන්න අනතුරු ඇඟවීම, Midnight එකේ hash-based design එක, දැන් කරගෙන යන වැඩ සහ developers ලට උපදෙස් සරලව.",
-"tag": "New"
+"summary": "අනාගත quantum computers වලට අද encryption කඩන්න පුළුවන් වෙයි. NSA දෙසැම්බර් 2 දුන්න අනතුරු ඇඟවීම, Midnight එකේ hash-based design එක, දැන් කරගෙන යන වැඩ සහ developers ලට උපදෙස් සරලව."
 },
 {
 "slug": "quiz-series-guide",
