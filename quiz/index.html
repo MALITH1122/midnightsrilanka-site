@@ -765,6 +765,26 @@ canvas.skfx{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-e
 #xtasks .ab.claimed svg{color:#7ff0b5}
 #xtasks .task.prt{transition:opacity .2s,filter .2s}
 #xtasks .task.prt:not(.lit):not(:hover):not(:focus-within){opacity:.6;filter:saturate(.6)}
+
+/* polish v1 (Impeccable review): selection, focus, type balance, tabular numbers, one entrance, press states */
+::selection{background:#4a5bf0;color:#fff}
+html{scrollbar-color:#2c2c3a #08080c}
+:focus-visible{outline:2px solid #8b9bff;outline-offset:3px}
+h1,h2,h3,.lead,.sec2{text-wrap:balance}
+p,.wlead,.wsl{text-wrap:pretty}
+.sbig b,.mypts b,.score,.clock,.cdw b,.chip b,.ptab td{font-variant-numeric:tabular-nums}
+.btn,button,.chip,.trow,.qrow{transition:transform .16s cubic-bezier(.22,1,.36,1),background-color .16s,border-color .16s,box-shadow .2s}
+button:not(:disabled):active,.btn:active{transform:scale(.98)}
+@keyframes pIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){.pin{animation:pIn .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*90ms)}}
+
+/* quiz hero: no gradient text, no label above the title, balanced columns */
+.qgr{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;font-weight:500!important;letter-spacing:-.028em;font-size:2.7rem!important;line-height:1.1}
+@media (max-width:560px){.qgr{font-size:2rem!important}}
+.scard .sbig b,.two>.col .mypts>div:first-child b,#end .score,#play .clock:not(.low){background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;font-weight:500}
+.wbar h1{margin:0 0 14px}
+.wlead{max-width:64ch;line-height:1.65}
+.wsl{color:#8b8b9a}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -840,7 +860,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
 </section>
 <section id="home" class="hide">
   <div class="wrap">
-  <div class="wbar glowbox">
+  <div class="wbar glowbox pin" style="--i:0">
     <div class="wtxt">
       <h1 id="qTitle">Warm-up Quiz</h1>
       <p class="wlead"><span id="qLead">Test your crypto knowledge: Bitcoin, wallets, blockchain and staying safe.</span> Each quiz has <span id="n"></span> questions and <span id="sc"></span> seconds per question. Faster answers earn bonus points.</p>
@@ -1081,7 +1101,7 @@ function qlen(){return QSET==="midnight"?5:10}
 function maxq(){return V2?qlen()*25:250}
 function syncLen(){LEN=qlen();MAXQ=maxq();["n","qpt","pbn","pbn2"].forEach(function(i){var e=$(i);if(e)e.textContent=LEN});var a=$("mxT"),b=$("mxA");var n=$("mxN");if(n)n.textContent=ACT().length;if(a)a.textContent=MAXQ;if(b)b.textContent=MAXQ*ACT().length;S.total=LEN}
 function applySet(name){if(!SETS[name])name="crypto";var changed=name!==QSET||!$("grid").children.length;QSET=name;CATS=curCats(name);syncLen();
-  var qt=$("qTitle");if(name==="midnight"){qt.innerHTML='<span class="qey">Midnight Sri Lanka \u00b7 Season 1</span><span class="qgr">Midnight Quiz Series</span>'}else qt.textContent=SETS[name].title;var wn=$("wnote");if(wn)wn.classList.toggle("hide",name!=="crypto");$("qLead").textContent=SETS[name].lead;if(changed){buildRows();if(typeof renderCards==="function"&&USER)renderCards()}}
+  var qt=$("qTitle");if(name==="midnight"){qt.innerHTML='<span class="qgr">Midnight Quiz Series</span>'}else qt.textContent=SETS[name].title;var wn=$("wnote");if(wn)wn.classList.toggle("hide",name!=="crypto");$("qLead").textContent=SETS[name].lead;if(changed){buildRows();if(typeof renderCards==="function"&&USER)renderCards()}}
 buildRows();
 var SB_URL="https://pesyetsbbjmprpwpdvze.supabase.co",SB_KEY="sb_publishable_aMZJN7rKW2or4of-FdoV_g_hu8Zi3hK";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
