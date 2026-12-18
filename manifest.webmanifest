@@ -3,7 +3,7 @@
   "short_name": "Midnight SL",
   "description": "Midnight Sri Lanka community: Midnight Network, blog and quiz in Sinhala.",
   "lang": "si",
-  "start_url": "/?source=app",
+  "start_url": "/quiz/?source=app",
   "scope": "/",
   "display": "standalone",
   "background_color": "#000000",
