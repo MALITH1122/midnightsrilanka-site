@@ -6,3 +6,9 @@ self.addEventListener('fetch',function(e){
   if(e.request.mode!=='navigate')return;
   e.respondWith(fetch(e.request).catch(function(){return new Response(OFF,{headers:{'content-type':'text/html;charset=utf-8'}})}));
 });
+
+/* phone notifications */
+self.addEventListener('push',function(e){var d={};try{d=e.data?e.data.json():{}}catch(x){d={title:'Midnight Sri Lanka',body:e.data?e.data.text():''}}
+  e.waitUntil(self.registration.showNotification(d.title||'Midnight Sri Lanka',{body:d.body||'',icon:'/assets/icons/icon-192.png',badge:'/assets/icons/icon-192.png',data:{url:d.url||'/quiz/'}}))});
+self.addEventListener('notificationclick',function(e){e.notification.close();var u=new URL((e.notification.data&&e.notification.data.url)||'/quiz/',self.location.origin).href;
+  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(function(l){for(var i=0;i<l.length;i++){if(l[i].url.indexOf(self.location.origin)===0&&'focus' in l[i]){l[i].navigate(u);return l[i].focus()}}return clients.openWindow(u)}))});

@@ -866,6 +866,28 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 .lbt .rlp i:before{content:"";width:6px;height:6px;border-radius:50%;background:#8b45f5}
 .lbt .rlp.r-alpha{background:rgba(45,80,234,.16);border-color:rgba(45,80,234,.5);color:#c9d4ff}
 .lbt .rlp.r-alpha i{color:#9fb4ff}.lbt .rlp.r-alpha i:before{background:#4d6dff}
+
+.nfc{display:flex;align-items:center;gap:14px;border:1px solid rgba(139,155,255,.3);background:linear-gradient(135deg,rgba(45,80,234,.10),rgba(139,69,245,.06));border-radius:16px;padding:14px 18px;margin:0 0 18px}
+.nfc .nfi{flex:none;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(139,155,255,.14);color:#c9d0ff}
+.nfc .nfi svg{width:20px;height:20px}
+.nfc .nft{flex:1;min-width:0}.nfc .nft b{display:block;font-weight:500;font-size:1rem}.nfc .nft span{display:block;color:#aab0c8;font-size:.88rem;line-height:1.45;margin-top:2px}
+.nfc .nfb{flex:none;border:0;border-radius:10px;padding:10px 22px;font:inherit;font-weight:500;color:#fff;cursor:pointer;background:linear-gradient(90deg,#1f3fd1,#5b45f5)}
+.nfc .nfb.off{background:transparent;border:1px solid var(--line2);color:#cfd3e6}
+.nfc.nf-on{border-color:rgba(63,210,139,.35);background:rgba(63,210,139,.05)}.nfc.nf-on .nfi{background:rgba(63,210,139,.14);color:#7ff0b5}
+.nfc.nf-blocked .nfi{background:rgba(255,92,108,.12);color:#ff8a96}
+@media (max-width:640px){.nfc{flex-wrap:wrap}.nfc .nfb{width:100%}}
+
+.nfc.nz-m{padding:12px 14px;gap:12px}.nfc.nz-m .nfi{width:36px;height:36px;border-radius:10px}.nfc.nz-m .nfi svg{width:18px;height:18px}
+.nfc.nz-m .nft b{font-size:.95rem}.nfc.nz-m .nft span{font-size:.82rem}.nfc.nz-m .nfb{padding:8px 16px;font-size:.9rem}
+.nfc.nz-s{padding:8px 8px 8px 12px;gap:10px;border-radius:999px}.nfc.nz-s .nfi{width:28px;height:28px;border-radius:50%;background:transparent}.nfc.nz-s .nfi svg{width:17px;height:17px}
+.nfc.nz-s .nft b{font-size:.88rem;font-weight:400;color:#dfe2f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nfc.nz-s .nfb{padding:7px 14px;font-size:.84rem;border-radius:999px}
+@media (max-width:640px){.nfc.nz-m,.nfc.nz-s{flex-wrap:nowrap}.nfc.nz-m .nfb,.nfc.nz-s .nfb{width:auto}}
+
+.nfc.nz-c{padding:12px 14px;gap:12px;align-items:flex-start;flex-wrap:wrap;border-radius:14px}
+.nfc.nz-c .nfi{width:34px;height:34px;border-radius:10px}.nfc.nz-c .nfi svg{width:17px;height:17px}
+.nfc.nz-c .nft{flex:1 1 calc(100% - 46px)}.nfc.nz-c .nft b{font-size:.95rem}.nfc.nz-c .nft span{font-size:.82rem;line-height:1.4}
+.nfc.nz-c .nfb{width:auto!important;margin-left:46px;padding:7px 18px;font-size:.86rem;border-radius:9px}
+.nfc .nfm{display:block;font-style:normal;color:#ff8a96;font-size:.8rem;margin-top:4px}.nfc .nfm:empty{display:none}.nfc .nfb:disabled{opacity:.6}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -975,6 +997,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
     </div>
   </div>
   <div class="wnote hide" id="wnote"><div class="wi">🌙</div><div><b>Warm-up round: practice only</b><span>Try the first 2 topics to get ready. No rewards are paid for the warm-up, and all warm-up points are reset before the real quiz opens on Friday, December 11. Invite your friends now, so they are ready too.</span></div></div>
+  <div class="nfc hide" id="nfc" aria-live="polite"></div>
   <div class="stk hide" id="stk" aria-live="polite"></div>
   <div class="two">
     <div class="col">
@@ -1254,7 +1277,7 @@ async function loadStats(){
   var r=await sb.rpc("my_stats");
   if(r.error||!r.data)return;
   ST=r.data;CLAIMED={};(r.data.claims||[]).forEach(function(c){CLAIMED[c.post+":"+c.kind]=true});
-  renderTasks();renderStats()
+  renderTasks();renderStats();try{nfSync()}catch(e){}
 }
 function oauth(p){
   say("amsg","Opening "+p+"\u2026");
@@ -1516,6 +1539,34 @@ async function doCheckin(){var g=$("skGo");if(g){g.disabled=true;g.textContent="
   var skB=g?skRel(g):null;STK={today:true,day:r.data.day,next:r.data.next};renderStreak();say("skMsg","+"+r.data.points+" points added.");if(skB&&FEST()){var ii=$("skIc");try{skFx(skB,skRel(ii),r.data.points,"skc"+r.data.day)}catch(e){}}try{loadStats();loadLB()}catch(e){}}
 
 function goAuth(){show("auth")}
+
+/* ---- notifications (opt-in) ---- */
+var NF_BELL="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/><path d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/></svg>";
+function nfState(){if(!("serviceWorker" in navigator)||!("Notification" in window))return "nosup";var ios=/iPhone|iPad|iPod/.test(navigator.userAgent),sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(ios&&!sa)return "ios";if(!("PushManager" in window))return "nosup";if(Notification.permission==="denied")return "blocked";return "off"}
+var NF_SIZE="c",NF_FN="https://pesyetsbbjmprpwpdvze.supabase.co/functions/v1/send-push";
+function nfRender(s){var b=$("nfc");if(!b)return;s=s||nfState();if(s==="nosup"||GUEST||!USER){b.classList.add("hide");return}b.classList.remove("hide");b.className="nfc nf-"+s+" nz-"+NF_SIZE;
+  var h,p,btn="";
+  if(s==="on"){h="Notifications are on";p="We will tell you about new tasks, weekend specials and results.";btn="<button type='button' class='nfb off' id='nfGo'>Turn off</button>"}
+  else if(s==="ios"){h="Get notified on iPhone";p="First add the Quiz to your Home Screen: tap Share, then Add to Home Screen. Open it from there and turn notifications on.";}
+  else if(s==="blocked"){h="Notifications are blocked";p="You blocked notifications for this site. Allow them in your browser or phone settings to get them again.";}
+  else{h="Get notified";p="New tasks, weekend specials and results, straight to your phone. You can turn it off any time.";btn="<button type='button' class='nfb' id='nfGo'>Turn on</button>"}
+  if(NF_SIZE==="s"){p="";h=s==="on"?"Notifications on":s==="ios"?"Add to Home Screen to get alerts":s==="blocked"?"Notifications blocked":"Get alerts for new tasks";if(btn)btn=btn.replace("Turn off","Off")}
+  else if(NF_SIZE==="m"){p=s==="on"?"New tasks, specials and results.":s==="ios"?"Add the Quiz to your Home Screen first.":s==="blocked"?"Allow them in your phone settings.":"New tasks, specials and results.";}
+  b.innerHTML="<div class='nfi'>"+NF_BELL+"</div><div class='nft'><b>"+h+"</b>"+(p?"<span>"+p+"</span>":"")+"<em class='nfm' id='nfMsg'></em></div>"+btn;
+  var g=$("nfGo");if(g)g.onclick=s==="on"?nfOff:nfOn}
+function nfB64(s){var b=atob((s+"===".slice((s.length+3)%4)).replace(/-/g,"+").replace(/_/g,"/")),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+async function nfKey(){var r=await sb.rpc("push_public_key");if(!r.error&&r.data)return r.data;var f=await fetch(NF_FN);var j=await f.json();return j.key}
+async function nfSave(sub){var j=sub.toJSON();var r=await sb.rpc("push_save",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});return !r.error}
+async function nfSync(){var s=nfState();if(s==="off"&&Notification.permission==="granted"){try{var reg=await navigator.serviceWorker.getRegistration("/");var sub=reg&&await reg.pushManager.getSubscription();if(sub){s="on";nfSave(sub)}}catch(e){}}nfRender(s)}
+async function nfOn(){var g=$("nfGo");if(g){g.disabled=true;g.textContent="Turning on\u2026"}
+  try{var perm=await Notification.requestPermission();if(perm!=="granted"){nfRender(perm==="denied"?"blocked":"off");return}
+    var reg=await navigator.serviceWorker.register("/sw.js");reg=await navigator.serviceWorker.ready;var k=await nfKey();if(!k)throw 0;
+    var sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:nfB64(k)});
+    if(!await nfSave(sub))throw 0;nfRender("on")}
+  catch(e){nfRender("off");say("nfMsg","Could not turn on notifications. Try again.")}}
+async function nfOff(){var g=$("nfGo");if(g){g.disabled=true}
+  try{var reg=await navigator.serviceWorker.getRegistration("/");var sub=reg&&await reg.pushManager.getSubscription();if(sub){await sb.rpc("push_remove",{p_endpoint:sub.endpoint});await sub.unsubscribe()}}catch(e){}
+  nfRender("off")}
 /* ---- lucky spin (line-art wheel) ---- */
 function spWk(){var d=new Date(Date.now()+19800000),w=d.getUTCDay();return (w===0||w===6)&&d.getTime()<Date.UTC(2026,11,25,14,0)}
 var SP_WK=spWk(),SP_VAL=SP_WK?[20,60,30,80,40,100,50,70]:[0,30,5,15,10,50,5,20],SP_TOP=SP_WK?100:50,SP_T=null;
