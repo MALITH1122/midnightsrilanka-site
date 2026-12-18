@@ -596,6 +596,7 @@ body.cs #soon{padding-top:76px!important}
 #play .opt.dim{opacity:.4}
 #fb.pg{color:#7fe0b0}#fb.pb{color:#ff9fb2}
 .invc #invCopy{border-radius:10px!important}
+.invc .msr{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.invc .msr .ms{display:flex;gap:6px;align-items:center;border:1px solid var(--line2);border-radius:10px;padding:6px 10px;font-size:.82rem;color:#b9b6d6}.invc .msr .ms b{font-weight:500;color:#fff}.invc .msr .ms.on{border-color:#8b45f5;background:rgba(139,69,245,.16);color:#fff}.invc .msr .ms svg{width:12px;height:12px;flex:none}.invc .msn{margin-top:8px;font-size:.84rem;color:#a9a6c9}.invc .msn b{color:#fff;font-weight:500}
 .qey{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#8f9bff;margin:0 0 8px}
 .qlive{width:8px;height:8px;border-radius:50%;background:#3fd28b;box-shadow:0 0 0 0 rgba(63,210,139,.6);animation:qlv 2s infinite}
 @keyframes qlv{0%{box-shadow:0 0 0 0 rgba(63,210,139,.55)}70%{box-shadow:0 0 0 8px rgba(63,210,139,0)}100%{box-shadow:0 0 0 0 rgba(63,210,139,0)}}
@@ -881,7 +882,8 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
     <div class="scard" aria-live="polite"><div class="st1"><span class="sl">Your score</span><span class="srk" id="sRank">Play to get ranked</span></div><div class="sbig"><b id="sTot">0</b><small>points</small></div><div class="sbar"><i id="sBar"></i></div><div class="ss"><b id="sLeft">0</b> more points waiting for you</div></div>
 <div class="invc hide" id="inv"><div class="ih"><h3>Invite friends</h3><span class="upto" id="invUp"></span></div><p>Get <b id="invEach">10</b> points for each friend who joins and finishes 3 topics, up to <span id="invMax">10</span> friends. Your friend gets <b id="invFr">10</b> points too.</p>
         <div class="ln"><input id="invLink" readonly aria-label="Your invite link"><button type="button" class="rbtn" id="invCopy">Copy link</button></div>
-        <div class="cnt"><span class="dots" id="invDots"></span><span id="invTxt">0 of 10 friends</span></div></div>
+        <div class="cnt"><span class="dots" id="invDots"></span><span id="invTxt">0 of 10 friends</span></div>
+        <div class="msr hide" id="invMs"></div><div class="msn hide" id="invMsn"></div></div>
     </div>
   </div>
   <div class="wnote hide" id="wnote"><div class="wi">🌙</div><div><b>Warm-up round: practice only</b><span>Try the first 2 topics to get ready. No rewards are paid for the warm-up, and all warm-up points are reset before the real quiz opens on Friday, December 11. Invite your friends now, so they are ready too.</span></div></div>
@@ -992,8 +994,8 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
   <tr><td>Like</td><td>5</td></tr><tr><td>Repost</td><td>10</td></tr><tr><td>Reply</td><td>15</td></tr><tr><td>Follow</td><td>20</td></tr>
   <tr class="mx"><td>Maximum per X post</td><td>50</td></tr>
   <tr class="h"><td colspan="2">Referrals</td></tr>
-  <tr><td>Invite a friend who finishes 3 topics (up to 10)</td><td>10</td></tr><tr><td>Join with an invite link and finish 3 topics</td><td>10</td></tr><tr><td>Telegram group invite, per member (up to 100)<small style="display:block;margin-top:4px;font-size:.82em;color:#9aa0b4">Ask <a href="https://t.me/MALITH123" target="_blank" rel="noopener" style="color:#c4c8ff">@MALITH123</a> on Telegram for your personal link<span style="display:block;margin-top:3px">Real Sri Lankan users only. Bots or fake joins remove your points.</span></small></td><td>2</td></tr>
-  <tr class="mx"><td>Maximum (referrals 110 + Telegram 200)</td><td>310</td></tr>
+  <tr><td>Invite a friend who finishes 3 topics (up to 10)</td><td>10</td></tr><tr><td>Join with an invite link and finish 3 topics</td><td>10</td></tr><tr><td>Milestone bonus: 3 friends finished 3 topics</td><td>50</td></tr><tr><td>Milestone bonus: 5 friends</td><td>70</td></tr><tr><td>Milestone bonus: 10 friends</td><td>100</td></tr><tr><td>Telegram group invite, per member (up to 100)<small style="display:block;margin-top:4px;font-size:.82em;color:#9aa0b4">Ask <a href="https://t.me/MALITH123" target="_blank" rel="noopener" style="color:#c4c8ff">@MALITH123</a> on Telegram for your personal link<span style="display:block;margin-top:3px">Real Sri Lankan users only. Bots or fake joins remove your points.</span></small></td><td>2</td></tr>
+  <tr class="mx"><td>Maximum (referrals 330 + Telegram 200)</td><td>530</td></tr>
   </tbody></table></div>
   <p class="mute" style="font-size:.86rem;margin:14px 0 0">Discord and the Midnight Sri Lanka Telegram are required to play. The role bonus is given once per season.</p>
   <div class="acts"><button class="btn" id="ptsClose">Close</button></div>
@@ -1497,14 +1499,14 @@ function reorderBonus(){var g=$("grid");if(!g)return;var nf=CATS.filter(function
 async function guestLeft(){var e=document.getElementById("gLeft");if(!e)return;
   try{var r=await sb.from("x_posts").select("pts_reply,pts_retweet,pts_like,pts_follow").eq("active",true);if(r.error||!r.data)return;
     var x=0;r.data.forEach(function(q){x+=(q.pts_reply||0)+(q.pts_retweet||0)+(q.pts_like||0)+(q.pts_follow||0)});
-    var P=PTS||{};var tot=MAXQ*ACT().length+(P.discord||0)+(P.telegram||0)+(P.ref_max||0)*(P.ref_inviter||0)+x;if(tot>0&&GUEST)e.textContent=tot}catch(_){}}
+    var P=PTS||{};var tot=MAXQ*ACT().length+(P.discord||0)+(P.telegram||0)+(P.ref_max||0)*(P.ref_inviter||0)+220+x;if(tot>0&&GUEST)e.textContent=tot}catch(_){}}
 function guestHome(){
   show("home");STK=null;SPN=null;renderStreak();
   var LK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
   function lk(inner,label){return "<div class='lkw'><div class='lki'>"+inner+"</div>"+(label?"<button type='button' class='lkb'><em>"+LK+label+"</em></button>":"")+"</div>"}
   var x=$("xtasks");if(x){x.innerHTML="";var t="<div class='lkt'><i></i><i></i><i></i><div class='lkr'><b></b><b></b></div></div>";x.innerHTML=lk(t,"Sign in to unlock")+lk(t,"")+lk(t,"");x.querySelectorAll(".lkw").forEach(function(b){b.style.cursor="pointer";b.onclick=goAuth})}
   var sd=document.querySelector(".wside");if(sd){var sc="<div class='scard'><div class='st1'><span class='sl'>Your score</span><span class='srk'>Play to get ranked</span></div><div class='sbig'><b>0</b><small>points</small></div><div class='sbar'><i></i></div><div class='ss'><b id='gLeft'>\u2026</b> more points waiting for you</div></div>";
-    var iv="<div class='invc'><div class='ih'><h3>Invite friends</h3></div><p>Get <b>10</b> points for each friend who joins and finishes 3 topics. Your friend gets <b>10</b> points too.</p><div class='ln'><input readonly value='midnightsrilanka.xyz/join/…' aria-label='Invite link'><button type='button' class='rbtn'>Copy link</button></div></div>";
+    var iv="<div class='invc'><div class='ih'><h3>Invite friends</h3></div><p>Get <b>10</b> points for each friend who joins and finishes 3 topics. Your friend gets <b>10</b> points too. Bonus: <b>+50</b> at 3 friends, <b>+70</b> at 5, <b>+100</b> at 10.</p><div class='ln'><input readonly value='midnightsrilanka.xyz/join/…' aria-label='Invite link'><button type='button' class='rbtn'>Copy link</button></div></div>";
     var gs=$("gside");if(!gs){gs=document.createElement("div");gs.id="gside";sd.insertBefore(gs,sd.firstChild)}
     gs.innerHTML=sc+lk(iv,"Sign in to get your invite link");gs.querySelectorAll(".lkb").forEach(function(b){b.onclick=goAuth});guestLeft()}
   loadPlayed().then(function(){if(GUEST){renderCards();guestLeft()}}).catch(function(){});
@@ -1628,7 +1630,14 @@ async function loadRefs(){if(!V2||!USER)return;var r=await sb.rpc("my_referrals"
   $("invLink").value=location.origin+"/join/?ref="+d.code;say("invEach",d.each);say("invMax",d.max);say("invFr",d.friend);
   var dots=$("invDots");dots.textContent="";for(var i=0;i<d.max;i++){var e=document.createElement("i");if(i<d.credited)e.className="on";dots.appendChild(e)}
   setUpto($("invUp"),Math.min(d.credited,d.max)*d.each,d.max*d.each);INVMAX=d.max*d.each;INVLEFT=(d.max-Math.min(d.credited,d.max))*d.each;renderStats();
-  say("invTxt",d.credited+" of "+d.max+" friends"+(d.pending?" \u00b7 "+d.pending+" waiting to finish 3 topics":""))}
+  say("invTxt",d.credited+" of "+d.max+" friends"+(d.pending?" \u00b7 "+d.pending+" waiting to finish 3 topics":""));
+  var ms=d.milestones;if(ms&&ms.length){var box=$("invMs"),nx=$("invMsn"),got=0,all=0,next=null;box.textContent="";
+    ms.forEach(function(m){all+=m.pts;var on=d.credited>=m.n;if(on)got+=m.pts;else if(!next)next=m;
+      var c=document.createElement("span");c.className="ms"+(on?" on":"");
+      c.innerHTML=(on?"<svg viewBox='0 0 12 12' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2.2 6.4l2.4 2.4 5.2-5.6'/></svg>":"")+"<span>"+m.n+" friends</span><b>+"+m.pts+"</b>";box.appendChild(c)});
+    box.classList.remove("hide");
+    nx.innerHTML=next?"<b>"+(next.n-d.credited)+" more friend"+(next.n-d.credited===1?"":"s")+"</b> for +"+next.pts+" bonus points":"All milestone bonuses earned";nx.classList.remove("hide");
+    setUpto($("invUp"),Math.min(d.credited,d.max)*d.each+got,d.max*d.each+all);INVMAX=d.max*d.each+all;INVLEFT+=all-got;renderStats()}}
 $("invCopy").onclick=function(){var i=$("invLink"),b=this;var done=function(){b.textContent="Copied \u2713";setTimeout(function(){b.textContent="Copy link"},1600)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(i.value).then(done,function(){i.select();document.execCommand("copy");done()});else{i.select();document.execCommand("copy");done()}};
 $("pinfo").onclick=function(){$("ptsm").classList.add("on")};
