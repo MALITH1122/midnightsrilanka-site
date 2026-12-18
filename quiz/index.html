@@ -786,6 +786,55 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 .wbar h1{margin:0 0 14px}
 .wlead{max-width:64ch;line-height:1.65}
 .wsl{color:#8b8b9a}
+
+/* task flow v2: green done buttons, live counter, celebration */
+#xtasks .ab.done{background:rgba(63,210,139,.12);border-color:rgba(63,210,139,.6);color:#7ff0b5}
+#xtasks .ab.done svg{color:#7ff0b5}
+#xtasks .ab.done .pts,#xtasks .ab.claimed .pts{display:none}
+#xtasks .ab.done .lbl,#xtasks .ab.claimed .lbl{white-space:nowrap;font-size:.8rem}
+#xtasks .ab.claimed{background:rgba(63,210,139,.12)!important;border-color:rgba(63,210,139,.35)!important}
+#cel{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:rgba(2,2,12,.72);animation:celIn .22s ease-out}
+#cel.out{opacity:0;transition:opacity .2s}
+#cel canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cel .celp{position:relative;width:min(92vw,380px);background:#12121c;border:1px solid #2c2c44;border-radius:20px;padding:28px 24px 22px;text-align:center;box-shadow:0 20px 80px rgba(80,60,255,.35);animation:celPop .4s cubic-bezier(.22,1.2,.36,1)}
+#cel .celi{width:60px;height:60px;margin:0 auto 14px;border-radius:50%;background:rgba(63,210,139,.16);border:2px solid #3fd28b;color:#7ff0b5;display:flex;align-items:center;justify-content:center}
+#cel .celi svg{width:30px;height:30px}
+#cel h3{font-size:1.5rem;font-weight:500;margin:0 0 6px;text-wrap:balance}
+#cel .cels{color:var(--mute);font-size:.95rem;margin:0 0 16px}
+#cel .celn{font-size:2.6rem;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;margin-bottom:20px}
+#cel .celn span{font-size:1rem;color:var(--mute);margin-left:4px}
+#cel .celb{display:flex;gap:10px;justify-content:center}
+#cel button{font:inherit;font-weight:500;padding:11px 20px;border-radius:12px;border:1px solid #3a3a56;background:transparent;color:#fff;cursor:pointer}
+#cel .celnx{background:#2d50ea;border-color:#2d50ea}
+#cel button:active{transform:scale(.97)}
+@keyframes celIn{from{opacity:0}to{opacity:1}}
+@keyframes celPop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#cel,#cel .celp{animation:none}}
+
+/* zealy-style clean look */
+#xtasks{gap:22px}
+#xtasks .task{position:relative}
+#xtasks .ttab{display:inline-flex;align-items:center;gap:7px;background:#2d50ea!important;color:#fff!important;padding:5px 12px;font-size:.8rem;font-weight:500;border-radius:8px 8px 0 0;box-shadow:none!important}
+#xtasks .ttab .c{opacity:.95;font-variant-numeric:tabular-nums}
+#xtasks .tbody,#xtasks .tbody.glowbox{background:#101014!important;border:1px solid #2a2a33!important;border-top-color:#2d50ea!important;border-radius:0 12px 12px 12px;box-shadow:none!important;animation:none!important;padding:14px}
+#xtasks .tbody::before,#xtasks .tbody::after{display:none!important}
+#xtasks .tweet{background:transparent!important;border:1px solid #2a2a33!important;border-radius:10px;padding:12px 14px;box-shadow:none!important}
+#xtasks .ttext{font-size:.88rem;color:#d4d4dc;line-height:1.5}
+#xtasks .who2 b{font-size:.9rem}
+#xtasks .who2 .h{color:#8a8a96}
+#xtasks .tlrow .upto{display:none}
+#xtasks .tlink{color:#8a8a96;font-size:.78rem}
+#xtasks .acts{display:flex!important;flex-wrap:wrap;gap:8px;margin-top:12px}
+#xtasks .ab{flex-direction:row!important;gap:6px;padding:7px 12px!important;border-radius:8px!important;background:#1b1b22!important;border:1px solid #2a2a33!important;color:#e8e8ee!important;font-size:.82rem!important;box-shadow:none!important;width:auto;min-width:0}
+#xtasks .ab svg{width:14px!important;height:14px!important}
+#xtasks .ab .ext{display:inline-block!important;width:11px!important;height:11px!important;opacity:.6}
+#xtasks .ab .pts{font-size:.72rem!important;color:#8a8a96}
+#xtasks .ab:hover{border-color:#4a4a58!important}
+#xtasks .ab.done,#xtasks .ab.claimed{background:#14231c!important;border-color:#1f4a35!important;color:#5fe0a0!important}
+#xtasks .ab.done .ext,#xtasks .ab.claimed .ext{display:none!important}
+#xtasks .claimwrap{display:flex;justify-content:flex-end;margin-top:12px;gap:10px;align-items:center}
+#xtasks .claim{width:auto!important;min-width:110px;padding:9px 22px!important;border-radius:8px!important;background:#1b1b22!important;border:1px solid #2a2a33!important;color:#6b6b78!important;font-size:.9rem;font-weight:500;box-shadow:none!important}
+#xtasks .claim.ready{background:#8b45f5!important;border-color:#8b45f5!important;color:#fff!important}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -1657,7 +1706,7 @@ $("pinfo").parentNode.classList.add("hide");
 
 /* ---- community tasks on X: points are recorded on the server, once per action ---- */
 var KINDS=["follow","retweet","like","reply"];
-var KLABEL={reply:"Reply",retweet:"Repost",like:"Like",follow:"Follow"};
+var KLABEL={reply:"Reply",retweet:"Repost",like:"Like",follow:"Follow"},KPAST={reply:"Replied",retweet:"Reposted",like:"Liked",follow:"Followed"};
 var KICON={
  reply:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
  retweet:'<path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
@@ -1707,11 +1756,11 @@ function renderTasks(){setTimeout(markNewHead,0);setTimeout(syncCols,30);
     kinds.forEach(function(k){
       var key=p.id+":"+k,b=document.createElement("button");b.className="ab";
       b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+KICON[k]+'</svg><span class="lbl"></span><span class="pts"></span>'+EXT;
-      b.querySelector(".lbl").textContent=(CLAIMED[key]?"✓ ":"")+KLABEL[k];
-      b.querySelector(".pts").textContent=CLAIMED[key]?"":"+"+p["pts_"+k];
+      b.querySelector(".lbl").textContent=(CLAIMED[key]||OPENED[key])?"✓ "+KPAST[k]:KLABEL[k];
+      b.querySelector(".pts").textContent=(CLAIMED[key]||OPENED[key])?"":"+"+p["pts_"+k];
       if(CLAIMED[key]){b.classList.add("claimed");b.disabled=true}
       else if(OPENED[key])b.classList.add("done");
-      b.onclick=function(){if(CLAIMED[key])return;if(k==="reply"){var ff=t.querySelector(".field");if(ff)ff.classList.remove("rhide")}var u=intent(p,k);OPENED[key]=true;lsSet();b.classList.add("done");upd();if(window.matchMedia&&matchMedia("(pointer:coarse)").matches){location.href=u}else{window.open(u,"_blank","noopener")}};
+      b.onclick=function(){if(CLAIMED[key])return;if(k==="reply"){var ff=t.querySelector(".field");if(ff)ff.classList.remove("rhide")}var u=intent(p,k);OPENED[key]=true;lsSet();b.classList.add("done");b.querySelector(".lbl").textContent="✓ "+KPAST[k];b.querySelector(".pts").textContent="";upd();if(window.matchMedia&&matchMedia("(pointer:coarse)").matches){location.href=u}else{window.open(u,"_blank","noopener")}};
       acts.appendChild(b)
     });
     var inp=null,msg=null,ibox=null;
@@ -1734,6 +1783,7 @@ function renderTasks(){setTimeout(markNewHead,0);setTimeout(syncCols,30);
     var cm=document.createElement("p");cm.className="msg";cm.setAttribute("aria-live","polite");cw.appendChild(cm);
     function ready(){return kinds.filter(function(k){var key=p.id+":"+k;if(CLAIMED[key]||!OPENED[key])return false;if(k==="reply"){var v=inp?inp.value.trim():"";return URLRE.test(v)&&v.indexOf(p.tweet_id)<0}return true})}
     function upd(){
+      t.querySelector(".c").textContent=kinds.filter(function(k){return CLAIMED[p.id+":"+k]||OPENED[p.id+":"+k]}).length+"/"+kinds.length;
       var r=ready(),pts=r.reduce(function(a,k){return a+p["pts_"+k]},0);
       if(done===kinds.length){cb.textContent="✓ All done";cb.disabled=true;cb.className="claim";return}
       cb.textContent=pts?"Claim +"+pts:"Claim  "+done+"/"+kinds.length;
@@ -1750,6 +1800,7 @@ function renderTasks(){setTimeout(markNewHead,0);setTimeout(syncCols,30);
         cm.textContent=m.indexOf("reply url used")>=0?"That reply link has already been used.":m.indexOf("bad reply url")>=0?"Check your reply link and try again.":"Could not claim right now. Try again.";
         upd();return
       }
+      celebrate(typeof res.data==="number"?res.data:0,p);
       await loadStats();loadLB()
     };
     upd();box.appendChild(t)
@@ -1757,6 +1808,21 @@ function renderTasks(){setTimeout(markNewHead,0);setTimeout(syncCols,30);
   renderStats()
 }
 
+
+function celebrate(pts,p){
+  var old=document.getElementById("cel");if(old)old.remove();
+  var ov=document.createElement("div");ov.id="cel";ov.setAttribute("role","dialog");ov.setAttribute("aria-live","polite");
+  var left=0;POSTS.forEach(function(q){KINDS.forEach(function(k){if(q["pts_"+k]!=null&&!CLAIMED[q.id+":"+k]&&!(q.id===p.id&&OPENED[q.id+":"+k]))left++})});
+  ov.innerHTML="<canvas></canvas><div class='celp'><div class='celi'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg></div><h3>Task completed</h3><p class='cels'>Your points were added to your score.</p><div class='celn'>+"+pts+" <span>points</span></div><div class='celb'><button type='button' class='celx'>Close</button></div></div>";
+  document.body.appendChild(ov);
+  var close=function(){ov.classList.add("out");setTimeout(function(){ov.remove()},220)};
+  ov.querySelector(".celx").onclick=close;ov.addEventListener("click",function(e){if(e.target===ov)close()});
+  if(left>0){var nb=document.createElement("button");nb.type="button";nb.className="celnx";nb.textContent="Next task";nb.onclick=function(){close();var tk=document.querySelector("#xtasks .task:not(.alldone)");if(tk)tk.scrollIntoView({behavior:"smooth",block:"center"})};ov.querySelector(".celb").insertBefore(nb,ov.querySelector(".celx"))}
+  var cv=ov.querySelector("canvas");if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){cv.remove();return}
+  var W=cv.width=innerWidth,H=cv.height=innerHeight,c=cv.getContext("2d"),cols=["#2d50ea","#8b45f5","#ffd36b","#3fd28b","#ff6b9a","#ffffff"],P=[];
+  for(var i=0;i<150;i++)P.push({x:W/2+(Math.random()-.5)*160,y:H*.42,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,g:.32+Math.random()*.15,s:5+Math.random()*6,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,c:cols[i%cols.length]});
+  var t0=performance.now();(function f(n){var d=n-t0;c.clearRect(0,0,W,H);P.forEach(function(q){q.vy+=q.g;q.x+=q.vx;q.y+=q.vy;q.vx*=.992;q.r+=q.vr;c.save();c.globalAlpha=Math.max(0,1-d/2600);c.translate(q.x,q.y);c.rotate(q.r);c.fillStyle=q.c;c.fillRect(-q.s/2,-q.s/3,q.s,q.s*.6);c.restore()});if(d<2600&&document.body.contains(ov))requestAnimationFrame(f)})(t0)
+}
 /* ---- quiz: questions, answers and scoring all live on the server ---- */
 var LANG="en";try{var _l=localStorage.getItem("msl_lang");if(_l==="en"||_l==="si"||_l==="both")LANG=_l}catch(e){}
 var LGC=null;
