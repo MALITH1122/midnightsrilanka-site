@@ -1549,7 +1549,7 @@ function nfRender(s){var b=$("nfc");if(!b)return;s=s||nfState();if(s==="nosup"||
   if(s==="on"){h="Notifications are on";p="We will tell you about new tasks, weekend specials and results.";btn="<button type='button' class='nfb off' id='nfGo'>Turn off</button>"}
   else if(s==="ios"){h="Get notified on iPhone";p="First add the Quiz to your Home Screen: tap Share, then Add to Home Screen. Open it from there and turn notifications on.";}
   else if(s==="blocked"){h="Notifications are blocked";p="You blocked notifications for this site. Allow them in your browser or phone settings to get them again.";}
-  else{h="Get notified";p="New tasks, weekend specials and results, straight to your phone. You can turn it off any time.";btn="<button type='button' class='nfb' id='nfGo'>Turn on</button>"}
+  else{h="Get notified";p="New tasks, Special tasks, straight to your phone. You can turn it off any time.";btn="<button type='button' class='nfb' id='nfGo'>Turn on</button>"}
   if(NF_SIZE==="s"){p="";h=s==="on"?"Notifications on":s==="ios"?"Add to Home Screen to get alerts":s==="blocked"?"Notifications blocked":"Get alerts for new tasks";if(btn)btn=btn.replace("Turn off","Off")}
   else if(NF_SIZE==="m"){p=s==="on"?"New tasks, specials and results.":s==="ios"?"Add the Quiz to your Home Screen first.":s==="blocked"?"Allow them in your phone settings.":"New tasks, specials and results.";}
   b.innerHTML="<div class='nfi'>"+NF_BELL+"</div><div class='nft'><b>"+h+"</b>"+(p?"<span>"+p+"</span>":"")+"<em class='nfm' id='nfMsg'></em></div>"+btn;
