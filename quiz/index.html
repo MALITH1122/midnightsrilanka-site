@@ -851,6 +851,21 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 .spn .cd{display:flex;gap:8px;margin:8px 0 4px}.spn .cd div{background:rgba(255,255,255,.06);border:1px solid rgba(255,217,138,.3);border-radius:10px;padding:6px 10px;text-align:center;min-width:54px}
 .spn .tx .cd b{display:block;font-size:1.3rem;font-weight:500;color:#ffd98a;font-variant-numeric:tabular-nums}.spn .cd span{font-size:.7rem;color:#aab0c8;text-transform:uppercase;letter-spacing:.06em}
 @media (max-width:640px){.spn .cd{justify-content:center}}
+
+.lbt td.rl{white-space:nowrap}
+.lbt .rlp{display:inline-block;min-width:2.6rem;text-align:center;padding:2px 9px;border-radius:999px;background:rgba(139,69,245,.16);border:1px solid rgba(139,69,245,.45);color:#d9c7ff;font-size:.86rem}
+.lbt .rl0{color:var(--mute);opacity:.6}
+
+.lbnw{display:flex;flex-direction:column;min-width:0;line-height:1.2}.lbnw span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbrn{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;color:#b9a6e8;margin-top:2px;font-weight:400}
+.lbrn:before{content:"";width:6px;height:6px;border-radius:50%;background:#8b45f5}
+.lbrn.r-alpha{color:#9fb4ff}.lbrn.r-alpha:before{background:#2d50ea}
+
+.lbt .rlp{display:inline-flex;align-items:center;gap:7px;min-width:0;padding:3px 10px 3px 9px}
+.lbt .rlp i{font-style:normal;font-size:.72rem;color:#b9a6e8;display:inline-flex;align-items:center;gap:5px}
+.lbt .rlp i:before{content:"";width:6px;height:6px;border-radius:50%;background:#8b45f5}
+.lbt .rlp.r-alpha{background:rgba(45,80,234,.16);border-color:rgba(45,80,234,.5);color:#c9d4ff}
+.lbt .rlp.r-alpha i{color:#9fb4ff}.lbt .rlp.r-alpha i:before{background:#4d6dff}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -986,7 +1001,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
   <div class="lb card" id="lb" style="border-radius:18px">
     <p class="mute">Ranked by total points (quiz + community).</p>
     <p class="mute" id="lbmsg" aria-live="polite" style="margin-top:8px"></p>
-    <table class="lbt"><thead><tr><th>#</th><th>Name</th><th class="lo">Quiz</th><th class="lo">Community</th><th>Total points</th></tr></thead><tbody id="lblist"></tbody></table>
+    <table class="lbt"><thead><tr><th>#</th><th>Name</th><th class="lo">Quiz</th><th class="lo">Community</th><th class="rl">Roles</th><th>Total points</th></tr></thead><tbody id="lblist"></tbody></table>
   </div>
   </div>
   <div class="dusk" aria-hidden="true"><svg viewBox="0 0 1000 190" preserveAspectRatio="xMidYMax slice">
@@ -1225,13 +1240,13 @@ async function loadPlayed(){
 }
 function lbAv(a){a=String(a||"");if(/^https:\/\//.test(a))return a;var m=a.match(/^a([1-9])$/);return "/assets/avatars/a"+(m?m[1]:"1")+".jpg"}
 async function loadLB(){
-  var r=await sb.from("leaderboard_v3").select("name,quiz,community,total,av").limit(1000);
+  var r=await sb.from("leaderboard_v4").select("name,quiz,community,role,role_name,total,av").limit(1000);
   if(r.error){say("lbmsg","The leaderboard can\u2019t be reached right now. Try again in a moment.");return}
   var tb=$("lblist");tb.innerHTML="";
   say("lbmsg",r.data.length?"":"No scores yet. Finish a quiz or a task to be first.");
   r.data.forEach(function(v,i){
     var tr=document.createElement("tr");if(v.name===NAME)tr.className="me";
-    [i+1,v.name,v.quiz,v.community,v.total].forEach(function(x,j){var td=document.createElement("td");if(j===1){var im=document.createElement("img");im.className="lbav";im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";im.src=lbAv(v.av);im.onerror=function(){im.onerror=null;im.src="/assets/avatars/a1.jpg"};var sp=document.createElement("span");sp.textContent=x;var dv=document.createElement("div");dv.className="lbn";dv.append(im,sp);td.appendChild(dv)}else td.textContent=x;if(j===2||j===3)td.className="lo";tr.appendChild(td)});
+    [i+1,v.name,v.quiz,v.community,v.role,v.total].forEach(function(x,j){var td=document.createElement("td");if(j===1){var im=document.createElement("img");im.className="lbav";im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";im.src=lbAv(v.av);im.onerror=function(){im.onerror=null;im.src="/assets/avatars/a1.jpg"};var sp=document.createElement("span");sp.textContent=x;var dv=document.createElement("div");dv.className="lbn";dv.append(im,sp);td.appendChild(dv)}else if(j===4){td.className="rl";var rn=(v.role_name||"").replace(/[^a-z]/gi,"");td.innerHTML=x?"<span class='rlp r-"+rn.toLowerCase()+"'><i>"+(rn?rn.charAt(0).toUpperCase()+rn.slice(1).toLowerCase():"Role")+"</i>"+x+"</span>":"<span class='rl0'>0</span>"}else td.textContent=x;if(j===2||j===3)td.className="lo";tr.appendChild(td)});
     tb.appendChild(tr)
   })
 }
