@@ -247,6 +247,14 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 .mitem{letter-spacing:.1em}
 @media (prefers-reduced-motion:no-preference){.hero .display,.hero .lead,.hero .ctas,.hero-si{animation:pIn .8s cubic-bezier(.16,1,.3,1) both}.hero .lead{animation-delay:.08s}.hero .ctas{animation-delay:.16s}.hero-si{animation-delay:.28s}}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Midnight SL">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})</script>
 </head>
 <body>
 <canvas id="zk-canvas" aria-hidden="true"></canvas>

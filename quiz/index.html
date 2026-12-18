@@ -794,6 +794,14 @@ window.TGAPP=!!(window.TelegramWebviewProxy||window.TelegramWebview||/Telegram/i
 window.INAPP=TGAPP||/FBAN|FBAV|Instagram|Line\/|MicroMessenger|Twitter|TwitterAndroid|; wv\)/i.test(u)||(ios&&!/Safari\//.test(u)&&!/CriOS|FxiOS|EdgiOS/.test(u));
 window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
 </script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Midnight SL">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})</script>
 </head>
 <body>
 <script>try{if(!/[?&]early=night7\b/.test(location.search)&&Date.now()<Date.parse("2026-12-11T19:49:00+05:30"))document.body.classList.add("cs")}catch(e){}</script>
