@@ -835,6 +835,22 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 #xtasks .claimwrap{display:flex;justify-content:flex-end;margin-top:12px;gap:10px;align-items:center}
 #xtasks .claim{width:auto!important;min-width:110px;padding:9px 22px!important;border-radius:8px!important;background:#1b1b22!important;border:1px solid #2a2a33!important;color:#6b6b78!important;font-size:.9rem;font-weight:500;box-shadow:none!important}
 #xtasks .claim.ready{background:#8b45f5!important;border-color:#8b45f5!important;color:#fff!important}
+
+/* weekend special spin */
+.spn.wk{border-color:rgba(255,217,138,.45);background:radial-gradient(120% 140% at 0% 50%,rgba(255,190,90,.10),transparent 55%),linear-gradient(135deg,rgba(139,69,245,.16),rgba(45,80,234,.10))}
+.spn.wk .wh>svg.w circle[r='110']{stroke:rgba(255,217,138,.55)}
+.spn .wkb{display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 9px;border-radius:999px;background:rgba(255,217,138,.12);border:1px solid rgba(255,217,138,.5);color:#ffd98a;font-size:.8rem;font-weight:500;margin-bottom:10px}
+.spn .wkb svg{width:13px;height:13px}
+.spn .wkb i{font-style:normal;color:#c9b98f;font-weight:400;padding-left:7px;margin-left:1px;border-left:1px solid rgba(255,217,138,.35)}
+.spn.wk .tx>b{font-size:1.45rem}
+.spn.wk .spb:not(.done):not(.lk){background:linear-gradient(90deg,#c9861f,#e6a93a 50%,#8b45f5)}
+
+.spn.wk .bulb{fill:#ffe39a;animation:bl 1s steps(1) infinite}.spn.wk .bulb.o{animation-delay:.5s}
+@keyframes bl{0%{fill:#ffe39a;filter:drop-shadow(0 0 4px #ffcc55)}50%{fill:#5a4a7a;filter:none}}
+@media(prefers-reduced-motion:reduce){.spn.wk .bulb{animation:none}}
+.spn .cd{display:flex;gap:8px;margin:8px 0 4px}.spn .cd div{background:rgba(255,255,255,.06);border:1px solid rgba(255,217,138,.3);border-radius:10px;padding:6px 10px;text-align:center;min-width:54px}
+.spn .tx .cd b{display:block;font-size:1.3rem;font-weight:500;color:#ffd98a;font-variant-numeric:tabular-nums}.spn .cd span{font-size:.7rem;color:#aab0c8;text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:640px){.spn .cd{justify-content:center}}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -1486,7 +1502,8 @@ async function doCheckin(){var g=$("skGo");if(g){g.disabled=true;g.textContent="
 
 function goAuth(){show("auth")}
 /* ---- lucky spin (line-art wheel) ---- */
-var SP_VAL=[0,30,5,15,10,50,5,20],SP_T=null;
+function spWk(){var d=new Date(Date.now()+19800000),w=d.getUTCDay();return (w===0||w===6)&&d.getTime()<Date.UTC(2026,11,25,14,0)}
+var SP_WK=spWk(),SP_VAL=SP_WK?[20,60,30,80,40,100,50,70]:[0,30,5,15,10,50,5,20],SP_TOP=SP_WK?100:50,SP_T=null;
 function setSpin(v){SPIN_ON=v;if(v&&USER&&!GUEST)loadSpin();else renderSpin()}
 async function loadSpin(){if(!USER||!SPIN_ON){renderSpin();return}var r=await sb.rpc("my_spin");if(!r.error&&r.data)SPN=r.data;renderSpin();renderStreakOnly()}
 function renderStreakOnly(){var b=$("stk");if(b&&!b.classList.contains("hide")&&STK&&STK.today){var l=b.querySelector(".skgo2");if(l&&SPN&&SPN.today)l.remove()}}
@@ -1496,7 +1513,7 @@ function spTick(){var r=$("spRot"),p=document.querySelector("#spn .ptr");if(!r||
 function spFx(v){var b=$("spn"),cv=$("spCv"),w=b&&b.querySelector(".wh");if(!b||!cv||!w)return;
   var R=b.getBoundingClientRect(),W=w.getBoundingClientRect(),cx=W.left-R.left+W.width/2,cy=W.top-R.top+W.height/2,rad=W.width/2;
   cv.width=R.width*2;cv.height=R.height*2;var c=cv.getContext("2d");c.scale(2,2);
-  var n={5:14,10:22,15:30,20:38,30:52}[v]||16,P=[],cols=["#ffffff","#b9c3ff","#c9b6ff","#8b9bff"];
+  var n={5:14,10:22,15:30,20:38,30:52}[v]||Math.min(64,14+Math.round(v*.5)),P=[],cols=["#ffffff","#b9c3ff","#c9b6ff","#8b9bff"];
   for(var i=0;i<n;i++){var a=Math.random()*6.283,sp=1.2+Math.random()*(1.6+v/14);P.push({x:cx+Math.cos(a)*rad*.92,y:cy+Math.sin(a)*rad*.92,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:2.5+Math.random()*(2.5+v/12),rot:Math.random()*3,life:55+Math.random()*35,t:0,col:cols[i%4]})}
   var rings=[{t:0,d:0},{t:0,d:14}];if(v>=20)rings.push({t:0,d:28});
   function spark(x,y,r,rot){c.save();c.translate(x,y);c.rotate(rot);c.beginPath();c.moveTo(0,-r);c.quadraticCurveTo(0,0,r,0);c.quadraticCurveTo(0,0,0,r);c.quadraticCurveTo(0,0,-r,0);c.quadraticCurveTo(0,0,0,-r);c.fill();c.restore()}
@@ -1507,35 +1524,38 @@ function spFx(v){var b=$("spn"),cv=$("spCv"),w=b&&b.querySelector(".wh");if(!b||
   var cen=$("spCen");if(cen){var t0=null;(function u(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/700),e=1-Math.pow(1-k,3);cen.textContent="+"+Math.round(v*e);if(k<1)requestAnimationFrame(u)})(performance.now())}
   var won=b.querySelector(".won");if(won&&won.animate)won.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:500,easing:"ease-out"});
   var sl=b.querySelector("#spRot path[stroke='#b9c3ff']");if(sl&&sl.animate)sl.animate([{opacity:1},{opacity:.35},{opacity:1}],{duration:420,iterations:3})}
+function spWkLeft(){var n=Date.now(),sl=n+19800000,d=new Date(sl),w=d.getUTCDay(),end=Math.floor(sl/86400000+(w===6?2:1))*86400000-19800000,m=Math.max(0,Math.floor((end-n)/60000));return[Math.floor(m/60),m%60]}
+function spCd(){var l=spWkLeft();return "<div class='cd'><div><b id='cdH'>"+l[0]+"</b><span>hours</span></div><div><b id='cdM'>"+(l[1]<10?"0":"")+l[1]+"</b><span>min</span></div><div><b>+100</b><span>top prize</span></div></div>"}
 function spPt(a,r){a=a*Math.PI/180;return(120+Math.cos(a)*r).toFixed(2)+" "+(120+Math.sin(a)*r).toFixed(2)}
 function spWheel(){var s="<div class='wh'><svg class='ptr' viewBox='0 0 22 26' aria-hidden='true'><path d='M11 25 2 4Q11-1 20 4z' fill='#07080f' stroke='#fff' stroke-width='1.6'/></svg><svg class='w' viewBox='0 0 240 240' role='img' aria-label='Lucky spin wheel'>";
   s+="<circle cx='120' cy='120' r='110' fill='none' stroke='rgba(185,195,255,.5)'/><circle cx='120' cy='120' r='118' fill='none' stroke='rgba(185,195,255,.15)'/>";
-  for(var i=0;i<72;i++){var a=spPt(i*5,113.5).split(" "),b=spPt(i*5,i%2?116:118).split(" ");s+="<line x1='"+a[0]+"' y1='"+a[1]+"' x2='"+b[0]+"' y2='"+b[1]+"' stroke='rgba(185,195,255,.3)'/>"}
+  if(SP_WK){for(var i=0;i<24;i++){var q=spPt(i*15,114.5).split(" ");s+="<circle class='bulb"+(i%2?" o":"")+"' cx='"+q[0]+"' cy='"+q[1]+"' r='3.2'/>"}}
+  else for(var i=0;i<72;i++){var a=spPt(i*5,113.5).split(" "),b=spPt(i*5,i%2?116:118).split(" ");s+="<line x1='"+a[0]+"' y1='"+a[1]+"' x2='"+b[0]+"' y2='"+b[1]+"' stroke='rgba(185,195,255,.3)'/>"}
   s+="<g id='spRot'>";
   for(var i=0;i<8;i++){var a0=i*45-112.5,a1=a0+45;s+="<path id='sps"+i+"' d='M120 120L"+spPt(a0,110)+"A110 110 0 0 1 "+spPt(a1,110)+"Z' fill='transparent' stroke='rgba(185,195,255,.28)'/>"}
-  for(var i=0;i<8;i++){var c=spPt(i*45-90,81.4).split(" ");s+="<text x='"+c[0]+"' y='"+c[1]+"' transform='rotate("+(i*45)+" "+c[0]+" "+c[1]+")' text-anchor='middle' dominant-baseline='central' font-family='Outfit' font-weight='300' font-size='"+(SP_VAL[i]===50?21:SP_VAL[i]===0?12:17)+"' fill='"+(SP_VAL[i]===50?"#ffd98a":SP_VAL[i]>=30?"#c9b6ff":SP_VAL[i]===0?"#8a90a8":"#fff")+"'>"+(SP_VAL[i]?"+"+SP_VAL[i]:"No luck")+"</text>"}
+  for(var i=0;i<8;i++){var c=spPt(i*45-90,81.4).split(" ");s+="<text x='"+c[0]+"' y='"+c[1]+"' transform='rotate("+(i*45)+" "+c[0]+" "+c[1]+")' text-anchor='middle' dominant-baseline='central' font-family='Outfit' font-weight='300' font-size='"+(SP_VAL[i]===SP_TOP?(SP_WK?19:21):SP_VAL[i]===0?12:17)+"' fill='"+(SP_VAL[i]===SP_TOP?"#ffd98a":SP_VAL[i]>=(SP_WK?70:30)?"#c9b6ff":SP_VAL[i]===0?"#8a90a8":"#fff")+"'>"+(SP_VAL[i]?"+"+SP_VAL[i]:"No luck")+"</text>"}
   s+="</g><circle id='spJp' cx='120' cy='120' r='118' fill='none' stroke='#ffd98a' stroke-width='2' opacity='0'/><circle cx='120' cy='120' r='28' fill='#0b0d1a' stroke='rgba(185,195,255,.5)'/><circle id='spDot' cx='120' cy='120' r='4' fill='#8b9bff'/></svg><div class='cen' id='spCen'></div></div>";return s}
 function spHit(i,instant){var r=$("spRot");if(!r)return;if(instant){r.style.transition="none";r.style.transform="rotate("+(-i*45)+"deg)";r.getBoundingClientRect();r.style.transition=""}
   var p=$("sps"+i);if(p){p.setAttribute("fill","rgba(139,155,255,.14)");p.setAttribute("stroke","#b9c3ff");p.setAttribute("stroke-width","1.6");p.parentNode.insertBefore(p,p.parentNode.querySelector("text"))}
-  var v=SP_VAL[i],c=$("spCen"),d=$("spDot");if(p&&v===0){p.setAttribute("fill","rgba(138,144,168,.12)");p.setAttribute("stroke","#8a90a8")}if(p&&v===50){p.setAttribute("fill","rgba(255,217,138,.14)");p.setAttribute("stroke","#ffd98a")}
-  if(c){c.innerHTML=v?"+"+v:"<small>No luck</small>";c.className="cen"+(v===50?" jp":v===0?" nl":"")}if(d)d.style.opacity=0;var j=$("spJp");if(j&&v===50)j.setAttribute("opacity","1");var b=$("spn");if(b)b.classList.toggle("jp",v===50)}
+  var v=SP_VAL[i],c=$("spCen"),d=$("spDot");if(p&&v===0){p.setAttribute("fill","rgba(138,144,168,.12)");p.setAttribute("stroke","#8a90a8")}if(p&&v===SP_TOP){p.setAttribute("fill","rgba(255,217,138,.14)");p.setAttribute("stroke","#ffd98a")}
+  if(c){c.innerHTML=v?"+"+v:"<small>No luck</small>";c.className="cen"+(v===SP_TOP?" jp":v===0?" nl":"")}if(d)d.style.opacity=0;var j=$("spJp");if(j&&v===SP_TOP)j.setAttribute("opacity","1");var b=$("spn");if(b)b.classList.toggle("jp",v===SP_TOP)}
 function renderSpin(){var b=$("spn");if(!b)return;if(!SPIN_ON||!QUIZ_OPEN){b.classList.add("hide");return}b.classList.remove("hide");
-  var t="Lucky spin",sub,btn,locked=false,won="";
+  var t=SP_WK?"Weekend spin":"Lucky spin",sub,btn,locked=false,won="";
   if(GUEST||!USER){locked=true;sub="Check in every day and get one free spin to win bonus points.";btn="<button type='button' class='spb lk' id='spGo'>Sign in to spin</button>"}
-  else if(SPN&&SPN.today){var pv=SPN.points|0;t=pv===50?"Jackpot!":pv===0?"No luck today":"Lucky spin";sub=pv===50?"You hit the top prize. Come back tomorrow after your check-in for another spin.":pv===0?"Not this time. Try again tomorrow after your check-in.":"Nice spin. Come back tomorrow after your check-in for another one.";btn="<button type='button' class='spb done' disabled>Spun today \u2713</button>";won=(pv?"<span class='won'>+"+pv+" <small>points added</small></span>":"")+"<p class='spnx'>Next spin in <span id='spNx'>"+spLeft()+"</span></p>"}
+  else if(SPN&&SPN.today){var pv=SPN.points|0;t=pv===SP_TOP?"Jackpot!":pv===0?"No luck today":SP_WK?"Weekend spin":"Lucky spin";sub=pv===SP_TOP?"You hit the top prize. Come back tomorrow after your check-in for another spin.":pv===0?"Not this time. Try again tomorrow after your check-in.":"Nice spin. Come back tomorrow after your check-in for another one.";btn="<button type='button' class='spb done' disabled>Spun today \u2713</button>";won=(pv?"<span class='won'>+"+pv+" <small>points added</small></span>":"")+"<p class='spnx'>Next spin in <span id='spNx'>"+spLeft()+"</span></p>"}
   else if(!(STK&&STK.today)){locked=true;sub="Check in above to unlock today's free spin.";btn="<button type='button' class='spb lk' id='spGo'>Check in first \u2191</button>"}
-  else{sub="You checked in today, so you get one free spin.";btn="<button type='button' class='spb' id='spGo'>Spin</button>"}
-  b.classList.toggle("locked",locked);
-  b.innerHTML=spWheel()+"<div class='tx'><b>"+t+"</b><small>"+sub+"</small>"+btn+won+"<p class='skm' id='spMsg'></p></div><canvas class='spfx' id='spCv'></canvas>";if(SP_T){clearInterval(SP_T);SP_T=null}if($("spNx"))SP_T=setInterval(function(){var e=$("spNx");if(e)e.textContent=spLeft();else{clearInterval(SP_T);SP_T=null}},30000);
+  else{sub=SP_WK?"Big rewards this weekend. Every spin wins between +20 and +100 points.":"You checked in today, so you get one free spin.";btn="<button type='button' class='spb' id='spGo'>Spin</button>"}
+  b.classList.toggle("locked",locked);b.classList.toggle("wk",SP_WK);
+  b.innerHTML=spWheel()+"<div class='tx'>"+(SP_WK?"<span class='wkb'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 2l2.6 6.4L21 9.2l-5 4.4 1.5 6.6L12 16.8 6.5 20.2 8 13.6 3 9.2l6.4-.8z' fill='currentColor'/></svg>Weekend special<i>Ends Sunday midnight</i></span>":"")+"<b>"+t+"</b>"+(SP_WK?spCd():"")+"<small>"+sub+"</small>"+btn+won+"<p class='skm' id='spMsg'></p></div><canvas class='spfx' id='spCv'></canvas>";if(SP_T){clearInterval(SP_T);SP_T=null}if($("spNx")||$("cdH"))SP_T=setInterval(function(){var e=$("spNx"),h=$("cdH");if(h){if(spWk()!==SP_WK){location.reload();return}var l=spWkLeft();h.textContent=l[0];$("cdM").textContent=(l[1]<10?"0":"")+l[1]}if(e)e.textContent=spLeft();if(!e&&!h){clearInterval(SP_T);SP_T=null}},30000);
   if(SPN&&SPN.today&&SPN.idx!=null)spHit(SPN.idx,true);
   var g=$("spGo");if(g)g.onclick=(GUEST||!USER)?goAuth:(STK&&STK.today)?doSpin:function(){$("stk").scrollIntoView({behavior:"smooth",block:"center"})}}
-async function doSpin(){var g=$("spGo");if(!g)return;g.disabled=true;g.textContent="Spinning\u2026";
+async function doSpin(){var g=$("spGo");if(!g)return;if(spWk()!==SP_WK){location.reload();return}g.disabled=true;g.textContent="Spinning\u2026";
   var r=await sb.rpc("spin_wheel");
   if(r.error||!r.data){var m=(r.error&&r.error.message)||"";if(/already/.test(m)){await loadSpin();return}
     say("spMsg",/check in/.test(m)?"Check in above first, then spin.":/closed|ended/.test(m)?"Spins are closed right now.":"Could not spin. Try again.");g.disabled=false;g.textContent="Spin";return}
   var i=r.data.idx,rot=$("spRot"),rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(rot){rot.style.transform="rotate("+(360*5-i*45)+"deg)";if(!rm)spTick()}
-  setTimeout(function(){var b0=$("spn");SPN={today:true,points:r.data.points,idx:i};renderStreak();var pv=r.data.points|0;if(pv>0&&pv<50&&!rm){try{spFx(pv)}catch(e){}}var c=$("spCen");if(c&&c.animate&&!(pv>0&&pv<50))if(r.data.points===50&&b0)b0.animate([{boxShadow:"0 0 0 rgba(255,217,138,0)"},{boxShadow:"0 0 40px rgba(255,217,138,.55)"},{boxShadow:"0 0 0 rgba(255,217,138,0)"}],{duration:1600});c.animate([{opacity:0,transform:"translate(-50%,-50%) scale(.5)"},{opacity:1,transform:"translate(-50%,-50%) scale(1.15)",offset:.5},{opacity:1,transform:"translate(-50%,-50%) scale(1)"}],{duration:600,easing:"ease-out"});try{loadStats();loadLB()}catch(e){}},rm?300:5100)}
+  setTimeout(function(){var b0=$("spn");SPN={today:true,points:r.data.points,idx:i};renderStreak();var pv=r.data.points|0;if(pv>0&&pv<SP_TOP&&!rm){try{spFx(pv)}catch(e){}}var c=$("spCen");if(c&&c.animate&&!(pv>0&&pv<SP_TOP))if(r.data.points===SP_TOP&&b0)b0.animate([{boxShadow:"0 0 0 rgba(255,217,138,0)"},{boxShadow:"0 0 40px rgba(255,217,138,.55)"},{boxShadow:"0 0 0 rgba(255,217,138,0)"}],{duration:1600});c.animate([{opacity:0,transform:"translate(-50%,-50%) scale(.5)"},{opacity:1,transform:"translate(-50%,-50%) scale(1.15)",offset:.5},{opacity:1,transform:"translate(-50%,-50%) scale(1)"}],{duration:600,easing:"ease-out"});try{loadStats();loadLB()}catch(e){}},rm?300:5100)}
 
 $("gsign").onclick=goAuth;$("gback").onclick=function(){guestHome()};
 function guestLabel(){document.querySelectorAll("#grid .qrow:not(.prac) .qb").forEach(function(b){b.textContent="Sign in to play";b.disabled=false;b.classList.remove("lk");b.onclick=goAuth})}
