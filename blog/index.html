@@ -261,7 +261,7 @@
     allPosts(50,function(all,ok){
       var box=$("posts");box.innerHTML="";
       window.__LIST=true;if((params.get("fx")||"c")==="c"){var f=all.filter(function(o){return o.feature})[0];if(f){var st=document.createElement("a");st.className="livestrip";st.href="/blog/?p="+f.id;st.innerHTML='<span class="livep"><i></i><span><b>Midnight Quiz Series is live.</b> Read the full step-by-step guide.</span></span><span class="go">Open guide \u2192</span>';box.appendChild(st)}}
-      all.forEach(function(o){box.appendChild(card(o))});
+      all.filter(function(o){return o.feature}).concat(all.filter(function(o){return !o.feature})).forEach(function(o){box.appendChild(card(o))});
       if(!all.length)box.innerHTML=ok?'<p class="state">No posts yet.</p>':'<p class="state">Posts can’t be loaded right now. Please try again in a moment.</p>';
     });
   }
