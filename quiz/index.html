@@ -888,6 +888,16 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 .nfc.nz-c .nft{flex:1 1 calc(100% - 46px)}.nfc.nz-c .nft b{font-size:.95rem}.nfc.nz-c .nft span{font-size:.82rem;line-height:1.4}
 .nfc.nz-c .nfb{width:auto!important;margin-left:46px;padding:7px 18px;font-size:.86rem;border-radius:9px}
 .nfc .nfm{display:block;font-style:normal;color:#ff8a96;font-size:.8rem;margin-top:4px}.nfc .nfm:empty{display:none}.nfc .nfb:disabled{opacity:.6}
+
+.qpr{border:1px solid rgba(139,155,255,.3);background:linear-gradient(135deg,rgba(45,80,234,.10),rgba(139,69,245,.07));border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.qpr.all{border-color:rgba(63,210,139,.35);background:rgba(63,210,139,.05)}
+.qpr .qph{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.qpr .qpt{flex:1 1 220px}.qpr .qpt b{display:block;font-weight:500;font-size:1.02rem}.qpr .qpt span{display:block;color:#aab0c8;font-size:.86rem;margin-top:2px}
+.qpr .qpd{display:flex;gap:5px}.qpr .qpd i{width:22px;height:8px;border-radius:4px;background:rgba(255,255,255,.12)}.qpr .qpd i.on{background:#3fd28b}
+.qpr .qpl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qpr .qpc{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(139,155,255,.35);background:rgba(255,255,255,.04);color:#e8eaf6;border-radius:999px;padding:7px 8px 7px 14px;font:inherit;font-size:.88rem;cursor:pointer;min-height:36px}
+.qpr .qpc em{font-style:normal;font-weight:500;font-size:.8rem;padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,#1f3fd1,#5b45f5);color:#fff}
+.qpr .qpc:hover{border-color:rgba(139,155,255,.7)}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -997,6 +1007,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
     </div>
   </div>
   <div class="wnote hide" id="wnote"><div class="wi">🌙</div><div><b>Warm-up round: practice only</b><span>Try the first 2 topics to get ready. No rewards are paid for the warm-up, and all warm-up points are reset before the real quiz opens on Friday, December 11. Invite your friends now, so they are ready too.</span></div></div>
+  <div class="qpr hide" id="qpr"></div>
   <div class="nfc hide" id="nfc" aria-live="polite"></div>
   <div class="stk hide" id="stk" aria-live="polite"></div>
   <div class="two">
@@ -1235,6 +1246,7 @@ function renderCards(){
   $("qCount").textContent=n+"/"+ACT().length;renderStats()
 }
 function renderStats(){
+  try{renderQProg()}catch(e){}
   var unplayed=ACT().filter(function(c){return !PLAYED[c.id]}).length;
   var qLeft=unplayed*MAXQ,cLeft=0,cMax=0;
   var cGot=0;POSTS.forEach(function(p){KINDS.forEach(function(k){var v=p["pts_"+k];if(v!=null){cMax+=v;if(!CLAIMED[p.id+":"+k])cLeft+=v;else cGot+=v}})});
@@ -1247,6 +1259,19 @@ function renderStats(){
   $("sTot").textContent=tot.toLocaleString("en-US");$("sLeft").textContent=left.toLocaleString("en-US");
   $("sBar").style.width=(tot+left?Math.min(100,tot/(tot+left)*100):0)+"%";
   var rk=$("sRank");if(ST.rank){rk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="rkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7aa8"/><stop offset="1" stop-color="#ffb38a"/></linearGradient></defs><path d="M7 4h10v4a5 5 0 0 1-10 0V4Z" fill="url(#rkG)"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4" stroke="url(#rkG)" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M12 13v4M8.5 20h7" stroke="url(#rkG)" stroke-width="2" stroke-linecap="round"/></svg>';rk.appendChild(document.createTextNode("Rank "+ST.rank))}else rk.textContent="Play to get ranked";rk.classList.toggle("none",!ST.rank)
+}
+
+/* ---- quiz progress strip: how many topics done, jump to the rest ---- */
+function renderQProg(){var b=$("qpr");if(!b)return;var L=ACT();if(GUEST||!USER||!L.length||!QUIZ_OPEN){b.classList.add("hide");return}
+  var done=L.filter(function(c){return PLAYED[c.id]}),left=L.filter(function(c){return !PLAYED[c.id]});
+  b.classList.remove("hide");b.classList.toggle("all",!left.length);b.innerHTML="";
+  var h=document.createElement("div");h.className="qph";
+  var tt=document.createElement("div");tt.className="qpt";tt.innerHTML="<b></b><span></span>";
+  tt.querySelector("b").textContent=done.length+" of "+L.length+" quiz topics done";
+  tt.querySelector("span").textContent=left.length?(left.length+(left.length===1?" topic":" topics")+" left \u00b7 up to "+(left.length*MAXQ)+" points waiting"):"All topics done. Great work!";
+  var dots=document.createElement("div");dots.className="qpd";L.forEach(function(c){var i=document.createElement("i");if(PLAYED[c.id])i.className="on";i.title=c.name;dots.appendChild(i)});
+  h.append(tt,dots);b.appendChild(h);
+  if(left.length){var w=document.createElement("div");w.className="qpl";left.forEach(function(c){var x=document.createElement("button");x.type="button";x.className="qpc";x.innerHTML="<span></span><em>Play</em>";x.querySelector("span").textContent=c.name;x.onclick=function(){if(c.row)c.row.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){start(c)},350)};w.appendChild(x)});b.appendChild(w)}
 }
 var PROG={},QUIZ_OPEN=true,INVLEFT=0,INVMAX=0;
 async function loadPlayed(){
