@@ -1007,7 +1007,6 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
     </div>
   </div>
   <div class="wnote hide" id="wnote"><div class="wi">🌙</div><div><b>Warm-up round: practice only</b><span>Try the first 2 topics to get ready. No rewards are paid for the warm-up, and all warm-up points are reset before the real quiz opens on Friday, December 11. Invite your friends now, so they are ready too.</span></div></div>
-  <div class="qpr hide" id="qpr"></div>
   <div class="nfc hide" id="nfc" aria-live="polite"></div>
   <div class="stk hide" id="stk" aria-live="polite"></div>
   <div class="two">
@@ -1027,6 +1026,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
       <p class="mute">Support Midnight Sri Lanka on X. Each task counts once.</p>
       <div class="mypts"><div><b id="cEarn">0</b><span>Points earned</span></div><div><b id="cLeft">0</b><span>Still up for grabs</span></div></div>
       <div class="prog"><i id="cProg"></i></div>
+      <div class="qpr hide" id="cpr"></div>
       <div class="tasks" id="xtasks"><p class="mute">Loading tasks…</p></div>
     </div>
   </div>
@@ -1246,7 +1246,7 @@ function renderCards(){
   $("qCount").textContent=n+"/"+ACT().length;renderStats()
 }
 function renderStats(){
-  try{renderQProg()}catch(e){}
+  try{renderCProg()}catch(e){}
   var unplayed=ACT().filter(function(c){return !PLAYED[c.id]}).length;
   var qLeft=unplayed*MAXQ,cLeft=0,cMax=0;
   var cGot=0;POSTS.forEach(function(p){KINDS.forEach(function(k){var v=p["pts_"+k];if(v!=null){cMax+=v;if(!CLAIMED[p.id+":"+k])cLeft+=v;else cGot+=v}})});
@@ -1261,17 +1261,20 @@ function renderStats(){
   var rk=$("sRank");if(ST.rank){rk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="rkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7aa8"/><stop offset="1" stop-color="#ffb38a"/></linearGradient></defs><path d="M7 4h10v4a5 5 0 0 1-10 0V4Z" fill="url(#rkG)"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4" stroke="url(#rkG)" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M12 13v4M8.5 20h7" stroke="url(#rkG)" stroke-width="2" stroke-linecap="round"/></svg>';rk.appendChild(document.createTextNode("Rank "+ST.rank))}else rk.textContent="Play to get ranked";rk.classList.toggle("none",!ST.rank)
 }
 
-/* ---- quiz progress strip: how many topics done, jump to the rest ---- */
-function renderQProg(){var b=$("qpr");if(!b)return;var L=ACT();if(GUEST||!USER||!L.length||!QUIZ_OPEN){b.classList.add("hide");return}
-  var done=L.filter(function(c){return PLAYED[c.id]}),left=L.filter(function(c){return !PLAYED[c.id]});
-  b.classList.remove("hide");b.classList.toggle("all",!left.length);b.innerHTML="";
-  var h=document.createElement("div");h.className="qph";
-  var tt=document.createElement("div");tt.className="qpt";tt.innerHTML="<b></b><span></span>";
-  tt.querySelector("b").textContent=done.length+" of "+L.length+" quiz topics done";
-  tt.querySelector("span").textContent=left.length?(left.length+(left.length===1?" topic":" topics")+" left \u00b7 up to "+(left.length*MAXQ)+" points waiting"):"All topics done. Great work!";
-  var dots=document.createElement("div");dots.className="qpd";L.forEach(function(c){var i=document.createElement("i");if(PLAYED[c.id])i.className="on";i.title=c.name;dots.appendChild(i)});
-  h.append(tt,dots);b.appendChild(h);
-  if(left.length){var w=document.createElement("div");w.className="qpl";left.forEach(function(c){var x=document.createElement("button");x.type="button";x.className="qpc";x.innerHTML="<span></span><em>Play</em>";x.querySelector("span").textContent=c.name;x.onclick=function(){if(c.row)c.row.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){start(c)},350)};w.appendChild(x)});b.appendChild(w)}
+/* ---- community tasks: how many still to do, jump to them ---- */
+function taskNo(p){var s=POSTS.slice().sort(function(a,b){return a.id-b.id});return s.indexOf(p)+1}
+function renderCProg(){var b=$("cpr");if(!b)return;if(GUEST||!USER||!POSTS.length){b.classList.add("hide");return}
+  var tot=0,dn=0,pts=0,L=[];
+  POSTS.forEach(function(p){var k=KINDS.filter(function(x){return p["pts_"+x]!=null}),l=k.filter(function(x){return !CLAIMED[p.id+":"+x]});tot+=k.length;dn+=k.length-l.length;
+    var lp=0;l.forEach(function(x){lp+=p["pts_"+x]});pts+=lp;if(l.length)L.push({p:p,n:l.length,pts:lp,no:taskNo(p)})});L.sort(function(a,b){return a.no-b.no});
+  b.classList.remove("hide");b.classList.toggle("all",!L.length);b.innerHTML="";
+  var h=document.createElement("div");h.className="qph";var tt=document.createElement("div");tt.className="qpt";tt.innerHTML="<b></b><span></span>";
+  tt.querySelector("b").textContent=dn+" of "+tot+" community tasks done";
+  tt.querySelector("span").textContent=L.length?((tot-dn)+((tot-dn)===1?" task":" tasks")+" left \u00b7 "+pts+" points waiting"):"All community tasks done. Great work!";
+  h.appendChild(tt);b.appendChild(h);
+  if(L.length){var w=document.createElement("div");w.className="qpl";L.forEach(function(o){var x=document.createElement("button");x.type="button";x.className="qpc";x.innerHTML="<span></span><em>Go</em>";
+    x.querySelector("span").textContent="Task "+o.no+" \u00b7 "+o.n+" left \u00b7 +"+o.pts;
+    x.onclick=function(){var el=$("xt"+o.p.id);if(el)el.scrollIntoView({behavior:"smooth",block:"center"})};w.appendChild(x)});b.appendChild(w)}
 }
 var PROG={},QUIZ_OPEN=true,INVLEFT=0,INVMAX=0;
 async function loadPlayed(){
@@ -1852,7 +1855,7 @@ function renderTasks(){setTimeout(markNewHead,0);setTimeout(syncCols,30);
     var kinds=KINDS.filter(function(k){return p["pts_"+k]!=null});
     var done=kinds.filter(function(k){return CLAIMED[p.id+":"+k]}).length;
     var t=document.createElement("div");t.className="task";
-    t.innerHTML="<div class='ttab'>"+XLOGO+"Tweet reactions<span class='c'></span></div><div class='tbody glowbox'><div class='tweet'><span class='xl'>"+XLOGO+"</span><div class='who2'><div class='avatar'></div><div><b></b><span class='h'></span></div></div><p class='ttext'></p><div class='tlrow'><a class='tlink' target='_blank' rel='noopener'>View the post on X ↗</a><span class='upto'></span></div><div class='acts'></div></div></div>";
+    t.innerHTML="<div class='ttab'>"+XLOGO+"Task "+taskNo(p)+" \u00b7 Tweet reactions<span class='c'></span></div><div class='tbody glowbox'><div class='tweet'><span class='xl'>"+XLOGO+"</span><div class='who2'><div class='avatar'></div><div><b></b><span class='h'></span></div></div><p class='ttext'></p><div class='tlrow'><a class='tlink' target='_blank' rel='noopener'>View the post on X ↗</a><span class='upto'></span></div><div class='acts'></div></div></div>";
     t.querySelector(".c").textContent=done+"/"+kinds.length;
  if(done>0){t.classList.add("prt");t.addEventListener("click",function(){t.classList.add("lit")})}
  if(done===kinds.length&&kinds.length){t.classList.add("alldone");var dn=document.createElement("span");dn.className="dn";dn.textContent="\u2713 All done";t.querySelector(".tlrow").appendChild(dn)}
@@ -1914,7 +1917,7 @@ function renderTasks(){setTimeout(markNewHead,0);setTimeout(syncCols,30);
       celebrate(typeof res.data==="number"?res.data:0,p);
       await loadStats();loadLB()
     };
-    upd();box.appendChild(t)
+    upd();t.id="xt"+p.id;box.appendChild(t)
   });
   renderStats()
 }
