@@ -1873,7 +1873,7 @@ function gmDraw(){if(!GMX)gmSize();var c=GMX;if(!c)return;c.clearRect(0,0,GMW,GM
   GMR.items.forEach(function(it){gmRR(c,it.x,it.y,it.w,it.h,12);c.fillStyle="#232742";c.fill();c.strokeStyle="#565c8a";c.lineWidth=1.5;c.stroke();
     if(it.sym){if(it.good)gmMid(c,it.x+it.w/2,it.y+it.h/2,it.h*.62);else gmShape(c,it.shape,it.x+it.w/2,it.y+it.h/2,it.h*.6)}
     else{c.fillStyle="#fff";c.font="500 15px Outfit,sans-serif";c.textBaseline="middle";c.textAlign="center";c.fillText(it.label,it.x+it.w/2,it.y+it.h/2+1);c.textAlign="start"}});
-  GMR.fx.forEach(function(f){var a=Math.max(0,1-f.t/.6);c.globalAlpha=a;c.fillStyle=f.col;c.font="600 18px Outfit,sans-serif";c.textAlign="center";c.fillText(f.txt,f.x,f.y-20-f.t*40);c.textAlign="start";c.globalAlpha=1})}
+  GMR.fx.forEach(function(f){var a=Math.max(0,1-f.t/.6);if(f.rip){c.globalAlpha=Math.max(0,1-f.t/.35)*.8;c.strokeStyle="#cdb8ff";c.lineWidth=2;c.beginPath();c.arc(f.x,f.y,10+f.t*60,0,7);c.stroke();c.globalAlpha=1;return}c.globalAlpha=a;c.fillStyle=f.col;c.font="600 18px Outfit,sans-serif";c.textAlign="center";c.fillText(f.txt,f.x,f.y-20-f.t*40);c.textAlign="start";c.globalAlpha=1})}
 
 var GM_BG="aurora",GM_BGC=null,GM_BGK="";
 function gmRand(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
@@ -1906,13 +1906,13 @@ var GM_DECOY=["ring","ringdot","ringline","ring","ringdot","ringline","hex","dia
 var GM_PLAN={1:{n:34,g:15,dt:19.5/34},2:{n:40,g:22,dt:19.5/40},3:{n:48,g:23,dt:17.5/48}},GM_TOT=60,GM_PPLAN={1:{n:15,g:6,dt:7.9/15},2:{n:16,g:9,dt:7.9/16},3:{n:20,g:10,dt:7.4/20}},GM_PTOT=25,GM_PSEC=25;
 function gmDeck(pl){var d={};[1,2,3].forEach(function(l){var a=[],P=pl[l];for(var i=0;i<P.n;i++)a.push(i<P.g);for(var j=a.length-1;j>0;j--){var k=Math.random()*(j+1)|0,x=a[j];a[j]=a[k];a[k]=x}d[l]=a});return d}
 function gmSpawn(el){var R=GMR,lv=el>=2*R.L?3:el>=R.L?2:1,dk=null;for(var dl=1;dl<=lv;dl++){if(R.deck[dl].length){dk=R.deck[dl];break}}if(!dk)return;var good=dk.pop(),sym=lv===1?true:lv===2?false:Math.random()<.5,w,h,label="",shape="";
-  if(sym){w=h=lv===1?44:54;if(!good)shape=GM_DECOY[Math.random()*GM_DECOY.length|0]}
+  if(sym){w=h=lv===1?50:54;if(!good)shape=GM_DECOY[Math.random()*GM_DECOY.length|0]}
   else{var L=good?GM_YES:GM_NO;label=L[Math.random()*L.length|0];GMX.font="500 15px Outfit,sans-serif";w=Math.min(GMW*.6,GMX.measureText(label).width+36);h=42}
   var x=12+Math.random()*(GMW-w-24);for(var k=0;k<8&&R.items.some(function(o){return o.y<h*2.2&&x<o.bx+o.w+8&&x+w+8>o.bx});k++)x=12+Math.random()*(GMW-w-24);
   var sp=lv===1?1.75:lv===2?(1+Math.min(el-R.L,R.L/2)/(R.L/2)*.7+.7):2.6,v=(70+Math.random()*40)*sp*(GMH/560);
   var amp=lv===1?Math.min(70,(GMW-w)/2-14):0;if(lv===1){x=Math.max(10+amp,Math.min(GMW-w-10-amp,x))}if(amp<0)amp=0;
   R.items.forEach(function(o){if(x<o.bx+o.w+8&&x+w+8>o.bx&&o.v<v&&o.y<GMH*.9)o.v=v});
-  if(good)R.gt=(R.gt||0)+1;R.items.push({good:good,sym:sym,shape:shape,label:label,w:w,h:h,x:x,bx:x,y:-h,v:v,amp:amp,f:2.2+Math.random()*1.8,ph:Math.random()*6.28})}
+  if(good)R.gt=(R.gt||0)+1;R.items.push({good:good,sym:sym,shape:shape,label:label,w:w,h:h,x:x,bx:x,y:-h,v:v,amp:amp,f:1.7+Math.random()*1.3,ph:Math.random()*6.28})}
 function gmLv(lv){var r=$("gmR");if(!r)return;r.classList.toggle("gmpr",!!(GM_PR&&lv));var sm=innerWidth<640;r.textContent=(GM_PR&&lv?"Practice \u00b7 ":"")+(lv===1?(sm?"Level 1 \u00b7 Symbol":"Level 1 \u00b7 Midnight symbol"):lv===2?(sm?"Level 2 \u00b7 Words":"Level 2 \u00b7 Midnight words"):lv===3?(sm?"Level 3 \u00b7 Both":"Level 3 \u00b7 Symbols + words"):"3 levels \u00b7 1 minute");r.classList.remove("lvup");void r.offsetWidth;if(lv)r.classList.add("lvup")}
 function gmRun(play){gmSize();gmLv(1);var pr=GM_PR;GMR={pr:pr,pl:pr?GM_PPLAN:GM_PLAN,sec:pr?GM_PSEC:GM_SEC,L:pr?25/3:20,tot:pr?GM_PTOT:GM_TOT,deck:gmDeck(pr?GM_PPLAN:GM_PLAN),id:play&&play.id,run:true,items:[],fx:[],score:0,sh:0,lk:0,wr:0,spawn:0,lv:1,ban:{a:"Level 1: find the Midnight symbol",b:"Look closely: some shapes look alike.",t:0},t0:performance.now(),last:performance.now()};
   requestAnimationFrame(gmLoop)}
@@ -1924,9 +1924,13 @@ function gmLoop(now){var R=GMR;if(!R||!R.run)return;var dt=Math.min(.05,(now-R.l
   R.fx.forEach(function(f){f.t+=dt});R.fx=R.fx.filter(function(f){return f.t<.6});gmDraw();
   $("gmS").textContent=R.score;$("gmK").textContent=R.sh;$("gmT").textContent=Math.max(0,Math.ceil(R.sec-el));var lb=document.querySelectorAll(".gmlv s");for(var q=0;q<3;q++)lb[q].style.width=Math.max(0,Math.min(1,(el-q*R.L)/R.L))*100+"%";
   if(el>=R.sec){gmEnd();return}requestAnimationFrame(gmLoop)}
+function gmHit(it,x,y,lag,pad){var ix=it.x,iy=it.y-it.v*lag;if(it.amp)ix=it.bx+Math.sin(it.ph-it.f*lag)*it.amp;
+  if(x<ix-pad||x>ix+it.w+pad||y<iy-pad||y>iy+it.h+pad)return -1;var dx=x-(ix+it.w/2),dy=y-(iy+it.h/2);return dx*dx+dy*dy}
 function gmTap(e){var R=GMR;if(!R||!R.run||R.paused)return;R.taps=(R.taps||0)+1;R.idle=0;var r=GMC.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-  for(var i=R.items.length-1;i>=0;i--){var it=R.items[i];if(x>=it.x-6&&x<=it.x+it.w+6&&y>=it.y-8&&y<=it.y+it.h+8){R.items.splice(i,1);
-    if(it.good){R.score++;R.sh++;R.fx.push({x:it.x+it.w/2,y:it.y+it.h/2,t:0,txt:"+1",col:"#7ff0b5"})}else{R.wr++;R.score--;R.fx.push({x:it.x+it.w/2,y:it.y+it.h/2,t:0,txt:"Wrong \u22121",col:"#ff9aa6"})}return}}}
+  R.fx.push({x:x,y:y,t:0,rip:1});
+  var best=-1,bd=1e12;for(var i=0;i<R.items.length;i++){var it=R.items[i],d=-1;[0,.08,.16].forEach(function(l){var q=gmHit(it,x,y,l,16);if(q>=0&&(d<0||q<d))d=q});if(d>=0&&d<bd){bd=d;best=i}}
+  if(best<0)return;var it=R.items[best];R.items.splice(best,1);
+  if(it.good){R.score++;R.sh++;R.fx.push({x:it.x+it.w/2,y:it.y+it.h/2,t:0,txt:"+1",col:"#7ff0b5"})}else{R.wr++;R.score--;R.fx.push({x:it.x+it.w/2,y:it.y+it.h/2,t:0,txt:"Wrong \u22121",col:"#ff9aa6"})}}
 document.addEventListener("pointerdown",function(e){if(e.target&&e.target.id==="gmCv")gmTap(e)});
 async function gmEnd(){var R=GMR;R.run=false;R.ended=true;var pr=GM_PR;GM_PR=false;gmLv(0);R.items=[];gmDraw();var nt=!R.taps;if(nt&&!pr){R.score=0;$("gmS").textContent="0"}
   if(pr){var can=!(GM&&GM.played)&&!(GM&&GM.can_play===false);$("gmOv").classList.remove("hide");$("gmOv").innerHTML="<p class='gmpk'>Practice round</p><h3>Practice over</h3><div class='gmbig'>"+R.score+"<span class='gmof'> / "+R.tot+"</span></div><p>points out of "+R.tot+" possible. Practice only, no points were added.</p><p class='gmw3'>The real game is 1 minute: 20 seconds for each level and 60 Midnight items.</p><div class='gmbt'><button type='button' class='gmgo gmg2' id='gmPrac'>Practice again</button>"+(can?"<button type='button' class='gmgo' id='gmReal'>Play for points</button>":"<button type='button' class='gmgo' id='gmOk'>Done</button>")+"</div>";
