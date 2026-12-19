@@ -934,6 +934,24 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 
 #stk.skph{display:block;margin:0 0 16px;padding:16px 18px}
 #stk.skph .skc{margin-top:14px}
+
+/* notification card in the hero's top-right corner (wide screens) */
+.nfc.nfh{float:right;width:300px;margin:4px 0 14px 24px;flex-wrap:wrap;align-items:flex-start;padding:14px 16px;gap:10px}
+.nfc.nfh .nfi{width:34px;height:34px;border-radius:10px}.nfc.nfh .nfi svg{width:17px;height:17px}
+.nfc.nfh .nft{flex:1 1 200px}.nfc.nfh .nft b{font-size:.95rem}.nfc.nfh .nft span{font-size:.82rem}
+.nfc.nfh .nfb{width:auto!important;margin-left:44px;padding:7px 18px;font-size:.86rem}
+.nfc.nfh.hide{display:none}
+
+/* notification as a small pill next to the player name */
+.nfc.nfp{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;vertical-align:top;margin:12px 0 0 8px;padding:5px 6px 5px 10px;border-radius:999px;background:rgba(139,155,255,.06);border:1px solid rgba(139,155,255,.3)}
+.nfc.nfp.hide{display:none}
+.nfc.nfp .nfi{width:auto;height:auto;background:none;border-radius:0;color:#c9d0ff}.nfc.nfp .nfi svg{width:16px;height:16px;display:block}
+.nfc.nfp .nfl{font-size:.88rem;color:#e6e8f6}
+.nfc.nfp .nfb{width:auto!important;margin:0;padding:5px 12px;font-size:.8rem;border-radius:999px}
+.nfc.nfp.nf-on{border-color:rgba(63,210,139,.4);background:rgba(63,210,139,.06)}.nfc.nfp.nf-on .nfi{color:#7ff0b5;background:none}
+.nfc.nfp.nf-on .nfb{background:transparent;border:1px solid var(--line2);color:#cfd3e6}
+.nfc.nfp.nf-blocked .nfi{background:none}
+.nfc.nfp .nfm{flex-basis:100%;margin:0 4px 4px;white-space:normal}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -1650,16 +1668,23 @@ function goAuth(){show("auth")}
 var NF_BELL="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/><path d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/></svg>";
 function nfState(){if(!("serviceWorker" in navigator)||!("Notification" in window))return "nosup";var ios=/iPhone|iPad|iPod/.test(navigator.userAgent),sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(ios&&!sa)return "ios";if(!("PushManager" in window))return "nosup";if(Notification.permission==="denied")return "blocked";return "off"}
 var NF_SIZE="c",NF_FN="https://pesyetsbbjmprpwpdvze.supabase.co/functions/v1/send-push";
+var NF_HOME=null;
+function nfPlace(){var b=$("nfc"),w=document.querySelector(".wtxt");if(!b||!w)return;if(!NF_HOME){NF_HOME=document.createComment("nfc");b.parentNode.insertBefore(NF_HOME,b)}
+  var who=$("who");if(who&&b.previousSibling!==who)who.parentNode.insertBefore(b,who.nextSibling);b.classList.add("nfp")}
+addEventListener("resize",function(){try{nfPlace()}catch(e){}});
 function nfRender(s){var b=$("nfc");if(!b)return;s=s||nfState();if(s==="nosup"||GUEST||!USER){b.classList.add("hide");return}b.classList.remove("hide");b.className="nfc nf-"+s+" nz-"+NF_SIZE;
   var h,p,btn="";
-  if(s==="on"){h="Notifications are on";p="We will tell you about new tasks, weekend specials and results.";btn="<button type='button' class='nfb off' id='nfGo'>Turn off</button>"}
+  if(s==="on"){h="Notifications are on";p="We\u2019ll tell you about new tasks and special tasks.";btn="<button type='button' class='nfb off' id='nfGo'>Turn off</button>"}
   else if(s==="ios"){h="Get notified on iPhone";p="First add the Quiz to your Home Screen: tap Share, then Add to Home Screen. Open it from there and turn notifications on.";}
   else if(s==="blocked"){h="Notifications are blocked";p="You blocked notifications for this site. Allow them in your browser or phone settings to get them again.";}
   else{h="Get notified";p="New tasks, Special tasks, straight to your phone. You can turn it off any time.";btn="<button type='button' class='nfb' id='nfGo'>Turn on</button>"}
   if(NF_SIZE==="s"){p="";h=s==="on"?"Notifications on":s==="ios"?"Add to Home Screen to get alerts":s==="blocked"?"Notifications blocked":"Get alerts for new tasks";if(btn)btn=btn.replace("Turn off","Off")}
   else if(NF_SIZE==="m"){p=s==="on"?"New tasks, specials and results.":s==="ios"?"Add the Quiz to your Home Screen first.":s==="blocked"?"Allow them in your phone settings.":"New tasks, specials and results.";}
   b.innerHTML="<div class='nfi'>"+NF_BELL+"</div><div class='nft'><b>"+h+"</b>"+(p?"<span>"+p+"</span>":"")+"<em class='nfm' id='nfMsg'></em></div>"+btn;
-  var g=$("nfGo");if(g)g.onclick=s==="on"?nfOff:nfOn}
+  var lbl=s==="on"?"Notifications on":s==="ios"?"Get notified":s==="blocked"?"Notifications blocked":"Get notified",act=s==="on"?"Turn off":s==="off"?"Turn on":s==="ios"?"How?":"";
+  b.innerHTML="<span class='nfi'>"+NF_BELL+"</span><span class='nfl'></span>"+(act?"<button type='button' class='nfb' id='nfGo'></button>":"")+"<em class='nfm' id='nfMsg'></em>";
+  b.querySelector(".nfl").textContent=lbl;if(act)$("nfGo").textContent=act;b.title=p;
+  var g=$("nfGo");if(g)g.onclick=s==="on"?nfOff:s==="ios"?function(){say("nfMsg","On iPhone, add the Quiz to your Home Screen (Share, then Add to Home Screen), open it from there and turn notifications on.")}:nfOn;nfPlace()}
 function nfB64(s){var b=atob((s+"===".slice((s.length+3)%4)).replace(/-/g,"+").replace(/_/g,"/")),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 async function nfKey(){var r=await sb.rpc("push_public_key");if(!r.error&&r.data)return r.data;var f=await fetch(NF_FN);var j=await f.json();return j.key}
 async function nfSave(sub){var j=sub.toJSON();var r=await sb.rpc("push_save",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});return !r.error}
