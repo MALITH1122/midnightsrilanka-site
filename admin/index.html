@@ -76,9 +76,6 @@ td.inv b,td.inv{font-variant-numeric:tabular-nums}td.inv.on{color:#4ade80;font-w
   <div id="msg" class="msg">Loading…</div>
   <div id="app" hidden>
     <div class="cards"><div><span>Players</span><b id="cP">0</b></div><div><span>Played at least 1 topic</span><b id="cA">0</b></div><div><span>Added Telegram</span><b id="cT">0</b></div><div><span>Total points given</span><b id="cS">0</b></div></div>
-    <div class="bar"><input id="q" type="search" placeholder="Search name, X, Telegram or Discord…" aria-label="Search players"><label><input type="checkbox" id="onlyPts"> Only players with points</label><label><input type="checkbox" id="onlyNew"> Only new Discord accounts</label><label><input type="checkbox" id="onlyPerfect"> Only all 6 topics, all correct</label><button class="b alt" id="copyTg">Copy Telegram list</button><button class="b" id="csv">Download CSV</button></div>
-    <div class="topact"><h2>Players</h2><button class="b danger" id="resetAll">Reset ALL points</button></div>
-    <div class="tw"><table><thead><tr><th>#</th><th>Name</th><th class="n">Quiz</th><th class="n">X tasks</th><th class="n">Accounts</th><th class="n">Invites</th><th class="n">Role</th><th class="n">Daily</th><th class="n">Bonus</th><th class="n">Total</th><th class="n">Topics done</th><th class="n">Invitees</th><th>Contacts</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
     <div class="sec">
       <h2>Community tasks (X posts)</h2>
       <p class="d">Tweets players can reply to, repost, like and follow for points.</p>
@@ -100,8 +97,9 @@ td.inv b,td.inv{font-variant-numeric:tabular-nums}td.inv.on{color:#4ade80;font-w
         <div class="nff">
           <label>Title<input id="nT" maxlength="50" value="" placeholder="Weekend Special Spin is live"></label>
           <label>Message<textarea id="nB" maxlength="140" rows="3" placeholder="Every spin wins +20 to +100 points this weekend. Check in, then spin."></textarea></label>
+          <label>Send to<select id="nTo"><option value="">Everyone</option></select></label>
           <label>Opens<select id="nU"><option value="/quiz/">Quiz page</option><option value="/blog/">Blog</option><option value="/">Home page</option></select></label>
-          <div class="nfa"><button class="b" id="nSend">Send to all</button><button class="b alt" id="nTest">Send test to me</button></div>
+          <div class="nfa"><button class="b" id="nSend">Send to everyone</button><button class="b alt" id="nTest">Send test to me</button></div>
           <p class="fmsg" id="nMsg"></p>
         </div>
         <div class="nfp"><span class="nfl">Preview</span><div class="nfcard"><img src="/assets/icons/icon-192.png" alt=""><div><div class="nfh"><b>Midnight SL</b><small>now</small></div><b id="nPT"></b><p id="nPB"></p></div></div></div>
@@ -115,6 +113,9 @@ td.inv b,td.inv{font-variant-numeric:tabular-nums}td.inv.on{color:#4ade80;font-w
       <div class="trow"><span>Quiz status: <b id="qState" style="font-weight:500">…</b></span><button class="sm" id="qToggle">…</button></div>
       <div class="trow"><span>Launch: <b id="lState" style="font-weight:500">…</b></span><button class="sm" id="lBtn">Launch quiz now</button></div>
     </div>
+    <div class="topact" style="margin-top:34px"><h2>Players</h2><button class="b danger" id="resetAll">Reset ALL points</button></div>
+    <div class="bar"><input id="q" type="search" placeholder="Search name, X, Telegram or Discord…" aria-label="Search players"><label><input type="checkbox" id="onlyPts"> Only players with points</label><label><input type="checkbox" id="onlyNew"> Only new Discord accounts</label><label><input type="checkbox" id="onlyPerfect"> Only all 6 topics, all correct</label><button class="b alt" id="copyTg">Copy Telegram list</button><button class="b" id="csv">Download CSV</button></div>
+    <div class="tw"><table><thead><tr><th>#</th><th>Name</th><th class="n">Quiz</th><th class="n">X tasks</th><th class="n">Accounts</th><th class="n">Invites</th><th class="n">Role</th><th class="n">Daily</th><th class="n">Bonus</th><th class="n">Total</th><th class="n">Topics done</th><th class="n">Invitees</th><th>Contacts</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
   </div>
 </div>
 <div id="toast"></div>
@@ -246,14 +247,17 @@ function stats(){$("cP").textContent=fmt(ALL.length);$("cA").textContent=fmt(ALL
 <script>(function(){var FN="https://pesyetsbbjmprpwpdvze.supabase.co/functions/v1/send-push";
 function u(){var t=$("nT"),b=$("nB");if(!t)return;$("nPT").textContent=t.value||"Title";$("nPB").textContent=b.value||"Message"}
 document.addEventListener("input",function(e){if(e.target&&/^n[TB]$/.test(e.target.id))u()});u();
-async function cnt(){var r=await sb.rpc("push_count");if(!r.error)$("nCount").textContent=r.data}
+async function cnt(){var r=await sb.rpc("push_count");if(!r.error)$("nCount").textContent=r.data;var s=await sb.rpc("push_subscribers");if(!s.error&&Array.isArray(s.data)){var sel=$("nTo"),v=sel.value;sel.innerHTML='<option value="">Everyone</option>';s.data.forEach(function(x){var o=document.createElement("option");o.value=x.id;o.textContent=x.name+(x.devices>1?" ("+x.devices+" devices)":"");sel.appendChild(o)});sel.value=v;lbl()}}
+function lbl(){var sel=$("nTo"),one=sel.value;$("nSend").textContent=one?"Send to "+sel.options[sel.selectedIndex].textContent.replace(/ \(\d+ devices\)$/,""):"Send to everyone"}
+$("nTo").onchange=lbl;
 async function send(test){var t=$("nT").value.trim(),b=$("nB").value.trim();if(!t||!b){$("nMsg").textContent="Add a title and a message.";return "Add a title and a message."}
   var s=await sb.auth.getSession(),tok=s.data&&s.data.session&&s.data.session.access_token;if(!tok)return "Sign in again.";
-  var r=await fetch(FN,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+tok,apikey:SB_KEY},body:JSON.stringify({title:t,body:b,url:$("nU").value,test:test})});
+  var r=await fetch(FN,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+tok,apikey:SB_KEY},body:JSON.stringify({title:t,body:b,url:$("nU").value,test:test,to:test?undefined:($("nTo").value||undefined)})});
   var j=await r.json().catch(function(){return{}});if(!r.ok)return j.error||"Could not send.";
   $("nMsg").textContent=(test?"Test sent to your devices: ":"Sent: ")+j.sent+(j.failed?" \u00b7 failed: "+j.failed:"")+(j.removed?" \u00b7 removed old: "+j.removed:"")+(j.total===0?(test?" (turn on notifications on the Quiz page with this account first)":" (nobody has turned notifications on yet)"):"");cnt();return null}
 $("nTest").onclick=async function(){this.disabled=true;$("nMsg").textContent="Sending\u2026";var e=await send(true);if(e)$("nMsg").textContent=e;this.disabled=false};
-$("nSend").onclick=function(){modal({title:"Send this notification to all?",text:"\u201c"+$("nT").value.trim()+"\u201d goes to "+$("nCount").textContent+" players right now. It can\u2019t be taken back.",ok:"Send to all",done:"Notification sent",run:function(){return send(false)}})};
+$("nSend").onclick=function(){var sel=$("nTo"),one=sel.value,nm=one?sel.options[sel.selectedIndex].textContent.replace(/ \(\d+ devices\)$/,""):"";
+  modal({title:one?"Send this notification to "+nm+"?":"Send this notification to everyone?",text:"\u201c"+$("nT").value.trim()+"\u201d goes to "+(one?nm+" only":$("nCount").textContent+" players")+" right now. It can\u2019t be taken back.",ok:one?"Send to "+nm:"Send to everyone",done:"Notification sent",run:function(){return send(false)}})};
 var w=setInterval(function(){if(!$("app").hidden){clearInterval(w);cnt()}},500)})()</script>
 </body>
 </html>
