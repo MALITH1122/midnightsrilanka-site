@@ -956,7 +956,7 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 /* daily game panel, beside the lucky spin */
 .spg{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:34px 0 6px;align-items:stretch}
 .spg>.spn{margin:0}
-@media (min-width:1000px){.spg:has(.spn:not(.hide)):has(.gmo:not(.hide)){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (min-width:1000px){.spg:has(.spn:not(.hide)):has(.gmo:not(.hide)){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .spg .spn{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:28px 24px}
  .spg .spn .wh{flex:0 0 300px;width:300px;height:300px}
  .spg .spn .wh>svg.w{width:300px;height:300px}
@@ -977,6 +977,31 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 .gmo canvas{display:block;width:100%;height:100%}
 .gmo .gmov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;background:linear-gradient(rgba(5,5,12,.5),rgba(5,5,12,.72))}
 .gmo .gmov.hide{display:none}
+.gmo .gmpad,.gmo .gmi{display:none}
+.gmo .gmlv{display:none}
+/* B: game HUD */
+.gmo.vb-b .gmpad,.gmo.vb-c .gmpad{display:inline-block;width:20px;height:15px;vertical-align:-3px;margin-right:6px;color:#b9a6e8}
+.gmo.vb-b .gmi,.gmo.vb-c .gmi{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-right:5px}
+.gmo.vb-b .gmhud div:first-child .gmi,.gmo.vb-c .gmhud div:first-child .gmi{color:#ffd98a}
+.gmo.vb-b .gmhud div:last-child .gmi,.gmo.vb-c .gmhud div:last-child .gmi{color:#7ff0b5}
+.gmo.vb-b .gmlv,.gmo.vb-c .gmlv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gmo .gmlv i{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.gmo .gmlv s{display:block;height:100%;width:0;background:linear-gradient(90deg,#3fd28b,#8b45f5);border-radius:99px;text-decoration:none}
+.gmo.vb-b #gmStart::before,.gmo.vb-c #gmStart::before{content:"";display:inline-block;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-right:8px;vertical-align:0}
+/* A: arcade glow */
+.gmo.vb-a,.gmo.vb-c{position:relative;border-color:rgba(160,120,255,.55);box-shadow:0 0 0 1px rgba(127,240,181,.08),0 0 28px rgba(139,69,245,.28),inset 0 0 30px rgba(139,69,245,.08);animation:gmglow 3.2s ease-in-out infinite}
+@keyframes gmglow{50%{box-shadow:0 0 0 1px rgba(127,240,181,.18),0 0 40px rgba(63,210,139,.22),inset 0 0 30px rgba(63,210,139,.08)}}
+.gmo.vb-a .gmh b,.gmo.vb-c .gmh b{background:linear-gradient(90deg,#fff,#cdb8ff 55%,#8ff0c8);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 18px rgba(160,120,255,.35)}
+.gmo.vb-a .gmhud b,.gmo.vb-c .gmhud b{color:#ffe7a8;text-shadow:0 0 12px rgba(255,217,138,.45)}
+.gmo.vb-a .gmhud div,.gmo.vb-c .gmhud div{background:linear-gradient(180deg,#14152a,#0d0e1c);border-color:#34305a}
+.gmo.vb-a .gmst,.gmo.vb-c .gmst{border-color:#3d3570;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
+.gmo.vb-a #gmStart,.gmo.vb-c #gmStart{position:relative;overflow:hidden;animation:gmpulse 2s ease-in-out infinite}
+.gmo.vb-a #gmStart::after,.gmo.vb-c #gmStart::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:gmshine 2.6s ease-in-out infinite}
+@keyframes gmpulse{50%{box-shadow:0 0 22px rgba(139,69,245,.65)}}
+@keyframes gmshine{60%,100%{left:130%}}
+.gmo.vb-a #gmStart:disabled,.gmo.vb-c #gmStart:disabled{animation:none}.gmo #gmStart:disabled::after{display:none}
+@media (prefers-reduced-motion:reduce){.gmo,.gmo #gmStart,.gmo #gmStart::after{animation:none!important}}
+
 @media (max-width:640px){.gmo .gmh b{white-space:nowrap}.gmo .gmr{font-size:.74rem;padding:4px 8px}}
 .gmo .gmgo.gmoff,.gmo .gmgo:disabled{opacity:.4;cursor:not-allowed}
 .gmo .gmtst2{margin:0 0 12px!important}
@@ -1140,15 +1165,14 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
   </div>
   <div class="spg">
   <div class="spn hide" id="spn" aria-live="polite"></div>
-  <div class="gmo hide" id="gmo" aria-label="Midnight Catch daily game"><div class="gmw">
-    <div class="gmh"><div><span class="gmk">Daily game</span><b>Midnight Catch</b></div><span class="gmr" id="gmR">3 levels · 1 minute</span></div>
-    <div class="gmhud"><div><span>Score</span><b id="gmS">0</b></div><b id="gmK" hidden>0</b><div><span>Time</span><b id="gmT">60</b></div></div>
+  <div class="gmo vb-c hide" id="gmo" aria-label="Midnight Catch daily game"><div class="gmw">
+    <div class="gmh"><div><span class="gmk"><svg class="gmpad" viewBox="0 0 32 24" aria-hidden="true"><path d="M8 4h16a7 7 0 0 1 7 7v2a7 7 0 0 1-12.3 4.6L17 16h-2l-1.7 1.6A7 7 0 0 1 1 13v-2a7 7 0 0 1 7-7z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8.5v5M6 11h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="9.5" r="1.4" fill="currentColor"/><circle cx="25" cy="12.5" r="1.4" fill="currentColor"/></svg>New game</span><b>Midnight Catch</b></div><span class="gmr" id="gmR">3 levels · 1 minute</span></div>
+    <div class="gmhud"><div><span><svg class="gmi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg>Score</span><b id="gmS">0</b></div><b id="gmK" hidden>0</b><div><span><svg class="gmi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4.5l3 2M9.5 2.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Time</span><b id="gmT">60</b></div></div>
+    <div class="gmlv" aria-hidden="true"><i><s></s></i><i><s></s></i><i><s></s></i></div>
     <div class="gmst" id="gmSt"><canvas id="gmCv"></canvas><div class="gmov" id="gmOv"></div></div>
     <button type="button" class="gmx hide" id="gmX">Close</button>
   </div></div>
   </div>
-    <div class="gmst" id="gmSt"><canvas id="gmCv"></canvas><div class="gmov" id="gmOv"></div></div>
-  </div></div>
   <h2 class="sec h2">Leaderboard</h2>
   <div class="lb card" id="lb" style="border-radius:18px">
     <p class="mute">Ranked by total points (quiz + community).</p>
@@ -1777,7 +1801,7 @@ function renderGameCard(){var b=$("gmo");if(!b)return;if(!GM_ON||!QUIZ_OPEN||GUE
   else if(g.mode==="test"){var n2=document.createElement("p");n2.className="gmtst gmtst2";n2.innerHTML="<b>Test mode</b> \u00b7 only admins can play \u00b7 no points are added"+(g.played?" \u00b7 last test: "+g.points+" / "+(g.total||60):"");$("gmOv").insertBefore(n2,$("gmOv").firstChild)}}
 function gmOpen(){}
 function gmClose(){if(GMR&&GMR.run)return;GMR=null;renderGameCard()}
-function gmIntro(){$("gmS").textContent="0";$("gmK").textContent="0";$("gmT").textContent=GM_SEC;gmDraw();
+function gmIntro(){document.querySelectorAll(".gmlv s").forEach(function(s){s.style.width="0"});$("gmS").textContent="0";$("gmK").textContent="0";$("gmT").textContent=GM_SEC;gmDraw();
   $("gmOv").innerHTML="<h3>Catch the Midnight</h3><p>Tap only <b>Midnight</b> items. <b>+1</b> for a catch, <b>\u22121</b> for a wrong tap or a miss. <b>60</b> to catch.</p><div class='gmlg'><span><em>0\u201320 s</em><svg viewBox='0 0 789.37 789.37' fill='#fff' width='15' height='15' aria-hidden='true'><path d='m394.69,0C176.71,0,0,176.71,0,394.69s176.71,394.69,394.69,394.69,394.69-176.71,394.69-394.69S612.67,0,394.69,0Zm0,716.6c-177.5,0-321.910-144.41-321.910-321.910S217.180,72.780,394.690,72.780s321.910,144.410,321.910,321.910-144.410,321.910-321.910,321.910Z'/><rect x='357.64' y='357.64' width='74.09' height='74.09'/><rect x='357.64' y='240.66' width='74.09' height='74.09'/><rect x='357.64' y='123.69' width='74.09' height='74.09'/></svg> Symbol</span><span><em>20\u201340 s</em>Words</span><span><em>40\u201360 s</em>Both, faster</span></div><p class='gmw2'><b>One scored game a day.</b> It counts once you start.</p><div class='gmbt'><div class='gmch'><button type='button' class='gmgo gmg2' id='gmPrac'>Practice round</button><small>15 sec \u00b7 no points</small></div><div class='gmch'><button type='button' class='gmgo' id='gmStart'>Start the game</button><small>1 min \u00b7 for points</small></div></div>";
   $("gmOv").classList.remove("hide");$("gmStart").onclick=gmStart;$("gmPrac").onclick=gmPractice}
 async function gmStart(){var s=$("gmStart");s.disabled=true;s.textContent="Starting\u2026";
@@ -1863,7 +1887,7 @@ function gmLoop(now){var R=GMR;if(!R||!R.run)return;var dt=Math.min(.05,(now-R.l
   R.items.forEach(function(it){it.y+=it.v*dt;if(it.amp){it.ph+=it.f*dt;it.x=it.bx+Math.sin(it.ph)*it.amp}});
   R.items=R.items.filter(function(it){if(it.y>GMH){if(it.good){R.lk++;R.score--;R.fx.push({x:it.x+it.w/2,y:GMH-10,t:0,txt:"Missed \u22121",col:"#ff6b7d"})}return false}return true});
   R.fx.forEach(function(f){f.t+=dt});R.fx=R.fx.filter(function(f){return f.t<.6});gmDraw();
-  $("gmS").textContent=R.score;$("gmK").textContent=R.sh;$("gmT").textContent=Math.max(0,Math.ceil(R.sec-el));
+  $("gmS").textContent=R.score;$("gmK").textContent=R.sh;$("gmT").textContent=Math.max(0,Math.ceil(R.sec-el));var lb=document.querySelectorAll(".gmlv s");for(var q=0;q<3;q++)lb[q].style.width=Math.max(0,Math.min(1,(el-q*R.L)/R.L))*100+"%";
   if(el>=R.sec){gmEnd();return}requestAnimationFrame(gmLoop)}
 function gmTap(e){var R=GMR;if(!R||!R.run||R.paused)return;R.taps=(R.taps||0)+1;R.idle=0;var r=GMC.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
   for(var i=R.items.length-1;i>=0;i--){var it=R.items[i];if(x>=it.x-6&&x<=it.x+it.w+6&&y>=it.y-8&&y<=it.y+it.h+8){R.items.splice(i,1);
