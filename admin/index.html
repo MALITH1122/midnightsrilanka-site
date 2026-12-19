@@ -36,6 +36,15 @@ td a{color:#fff;text-decoration:none;border-bottom:1px dotted #555}.no{color:#55
 .ra{display:grid;grid-template-columns:repeat(3,auto);gap:5px;justify-content:start;width:max-content}.sm{font:inherit;font-size:.8rem;color:#cfcfcf;background:transparent;border:1px solid #333;border-radius:4px;padding:5px 10px;cursor:pointer;white-space:nowrap}.sm:hover{border-color:#fff}.sm.red{color:#ff8a8a;border-color:#5a1a1a}.sm.red:hover{border-color:#ff8a8a}
 .pill{display:inline-block;font-size:.7rem;letter-spacing:.06em;padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:middle}.pill.ban{background:#2a0b0b;color:#ff8a8a;border:1px solid #5a1a1a}.pill.adm{background:#0b0b2a;color:#9b9bff;border:1px solid #1a1a5a}
 tr.isban td{opacity:.55}tr.isban td:last-child{opacity:1}
+.sxrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;align-items:start}
+.sec.sx{margin-top:0;padding:0;overflow:hidden}.sec.sx:not(.closed){grid-column:1/-1}
+.sxh{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;cursor:pointer}
+.sxh b{display:block;font-size:1rem;font-weight:500;color:#fff}.sxh small{display:block;font-size:.78rem;color:#8a8a9a;margin-top:2px}
+.sxh i{flex:none;width:9px;height:9px;border-right:2px solid #aaa;border-bottom:2px solid #aaa;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.sec.sx:not(.closed) .sxh i{transform:rotate(-135deg);margin-top:4px}
+.sxh:focus-visible{outline:2px solid #6f8cff;outline-offset:-2px;border-radius:14px}
+.sxb{padding:0 20px 18px}.sec.sx.closed .sxb{display:none}
+@media (max-width:760px){.sxrow{grid-template-columns:1fr}}
 .sec{margin-top:30px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 20px}
 .sec h2{font-size:1.15rem;font-weight:500;margin:0 0 4px}.sec p.d{color:var(--mute);margin:0 0 10px;font-size:.92rem}
 .trow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #1c1c1c;flex-wrap:wrap}.trow small{color:var(--mute)}.trow a{color:#fff}
@@ -76,8 +85,10 @@ td.inv b,td.inv{font-variant-numeric:tabular-nums}td.inv.on{color:#4ade80;font-w
   <div id="msg" class="msg">Loading…</div>
   <div id="app" hidden>
     <div class="cards"><div><span>Players</span><b id="cP">0</b></div><div><span>Played at least 1 topic</span><b id="cA">0</b></div><div><span>Added Telegram</span><b id="cT">0</b></div><div><span>Total points given</span><b id="cS">0</b></div></div>
-    <div class="sec">
-      <h2>Community tasks (X posts)</h2>
+    <div class="sxrow">
+    <div class="sec sx closed" data-k="communityt">
+      <button type="button" class="sxh"><span><b>Community tasks (X posts)</b><small>Add or edit tweets for points</small></span><i aria-hidden="true"></i></button>
+      <div class="sxb">
       <p class="d">Tweets players can reply to, repost, like and follow for points.</p>
       <div id="posts"></div>
       <div class="form">
@@ -89,9 +100,11 @@ td.inv b,td.inv{font-variant-numeric:tabular-nums}td.inv.on{color:#4ade80;font-w
         <label>&nbsp;<button class="b" id="pAdd">Add task</button></label>
       </div>
       <p class="fmsg" id="pMsg"></p>
+      </div>
     </div>
-    <div class="sec">
-      <h2>Send notification</h2>
+    <div class="sec sx closed" data-k="sendnotifi">
+      <button type="button" class="sxh"><span><b>Send notification</b><small>Phone notifications to players</small></span><i aria-hidden="true"></i></button>
+      <div class="sxb">
       <p class="d">Sends a phone notification to every player who turned notifications on. <b id="nCount" style="font-weight:500;color:#fff">0</b> players can get it right now.</p>
       <div class="nfw">
         <div class="nff">
@@ -104,16 +117,20 @@ td.inv b,td.inv{font-variant-numeric:tabular-nums}td.inv.on{color:#4ade80;font-w
         </div>
         <div class="nfp"><span class="nfl">Preview</span><div class="nfcard"><img src="/assets/icons/icon-192.png" alt=""><div><div class="nfh"><b>Midnight SL</b><small>now</small></div><b id="nPT"></b><p id="nPB"></p></div></div></div>
       </div>
+      </div>
     </div>
-    <div class="sec">
-      <h2>Quiz</h2>
+    <div class="sec sx closed" data-k="quiz">
+      <button type="button" class="sxh"><span><b>Quiz</b><small>Active quiz, timer, open or close</small></span><i aria-hidden="true"></i></button>
+      <div class="sxb">
       <p class="d">Choose which quiz is live, and open or close it for everyone (e.g. between seasons). Players can always see their points.</p>
       <div class="trow"><span>Active quiz: <b id="qSetName" style="font-weight:500">…</b><br><small>Players see only the active quiz’s topics. Points from both quizzes stay on the leaderboard.</small></span><div class="seg" id="qSet"><button data-set="crypto">Crypto quiz</button><button data-set="midnight">Midnight quiz</button></div></div>
       <div class="trow"><span>Seconds per question: <b id="qSecName" style="font-weight:500">…</b><br><small>5 to 60 seconds. A right answer gives 25, 23, 21 or 20 points by speed (10, 15, 20 seconds and later).</small></span><span class="ra"><input id="qSec" type="number" min="5" max="60" style="width:80px;background:#0b0b0b;border:1px solid var(--line2);border-radius:6px;color:#fff;font:inherit;padding:6px 10px"><button class="sm" id="qSecSave">Save</button></span></div>
       <div class="trow"><span>Quiz status: <b id="qState" style="font-weight:500">…</b></span><button class="sm" id="qToggle">…</button></div>
       <div class="trow"><span>Launch: <b id="lState" style="font-weight:500">…</b></span><button class="sm" id="lBtn">Launch quiz now</button></div>
+      </div>
     </div>
-    <div class="topact" style="margin-top:34px"><h2>Players</h2><button class="b danger" id="resetAll">Reset ALL points</button></div>
+    </div>
+    <div class="topact" style="margin-top:26px"><h2>Players</h2><button class="b danger" id="resetAll">Reset ALL points</button></div>
     <div class="bar"><input id="q" type="search" placeholder="Search name, X, Telegram or Discord…" aria-label="Search players"><label><input type="checkbox" id="onlyPts"> Only players with points</label><label><input type="checkbox" id="onlyNew"> Only new Discord accounts</label><label><input type="checkbox" id="onlyPerfect"> Only all 6 topics, all correct</label><button class="b alt" id="copyTg">Copy Telegram list</button><button class="b" id="csv">Download CSV</button></div>
     <div class="tw"><table><thead><tr><th>#</th><th>Name</th><th class="n">Quiz</th><th class="n">X tasks</th><th class="n">Accounts</th><th class="n">Invites</th><th class="n">Role</th><th class="n">Daily</th><th class="n">Bonus</th><th class="n">Total</th><th class="n">Topics done</th><th class="n">Invitees</th><th>Contacts</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
   </div>
@@ -259,5 +276,8 @@ $("nTest").onclick=async function(){this.disabled=true;$("nMsg").textContent="Se
 $("nSend").onclick=function(){var sel=$("nTo"),one=sel.value,nm=one?sel.options[sel.selectedIndex].textContent.replace(/ \(\d+ devices\)$/,""):"";
   modal({title:one?"Send this notification to "+nm+"?":"Send this notification to everyone?",text:"\u201c"+$("nT").value.trim()+"\u201d goes to "+(one?nm+" only":$("nCount").textContent+" players")+" right now. It can\u2019t be taken back.",ok:one?"Send to "+nm:"Send to everyone",done:"Notification sent",run:function(){return send(false)}})};
 var w=setInterval(function(){if(!$("app").hidden){clearInterval(w);cnt()}},500)})()</script>
+<script>(function(){document.querySelectorAll(".sec.sx").forEach(function(s){var k="adm_sx_"+s.getAttribute("data-k");try{if(localStorage.getItem(k)==="1")s.classList.remove("closed")}catch(e){}
+  var b=s.querySelector(".sxh");b.setAttribute("aria-expanded",String(!s.classList.contains("closed")));
+  b.onclick=function(){var op=s.classList.toggle("closed")===false;b.setAttribute("aria-expanded",String(op));try{localStorage.setItem(k,op?"1":"0")}catch(e){}}})})()</script>
 </body>
 </html>
