@@ -1,5 +1,12 @@
 [
  {
+  "slug": "state-of-the-network-december",
+  "title": "Midnight දෙසැම්බර් 2026: NIGHT එකට අවුරුද්දයි, මාසයේ ලොකුම updates",
+  "date": "2026-12-19T12:00:00+05:30",
+  "cover": "/blog/posts/img/state-of-the-network-december-v3.jpg",
+  "summary": "NIGHT token එකට අවුරුද්දක්, Glacier Drop allocations සම්පූර්ණයෙන් thaw වීම, Nightforce Awards 2026, DIA සහ Sig Network mainnet එකට, Compact 0.37.0 සහ Midnight.js 6.0.0."
+ },
+ {
   "slug": "mgbp-deposit-protections",
   "title": "mGBP: bank deposit ආරක්ෂාව public blockchain එකේත් තියාගන්න හැටි",
   "date": "2026-12-18T11:00:00+05:30",
