@@ -952,6 +952,58 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 .nfc.nfp.nf-on .nfb{background:transparent;border:1px solid var(--line2);color:#cfd3e6}
 .nfc.nfp.nf-blocked .nfi{background:none}
 .nfc.nfp .nfm{flex-basis:100%;margin:0 4px 4px;white-space:normal}
+
+/* daily game panel, beside the lucky spin */
+.spg{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:34px 0 6px;align-items:stretch}
+.spg>.spn{margin:0}
+@media (min-width:1000px){.spg:has(.spn:not(.hide)):has(.gmo:not(.hide)){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+ .spg .spn{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:28px 24px}
+ .spg .spn .wh{flex:0 0 300px;width:300px;height:300px}
+ .spg .spn .wh>svg.w{width:300px;height:300px}
+ .spg .spn .tx{flex:none;width:100%;display:flex;flex-direction:column;align-items:center}
+ .spg .spn .tx>b{font-size:1.7rem;line-height:1.15}
+ .spg .spn .tx small{font-size:.98rem;margin-left:auto;margin-right:auto}
+ .spg .spn .tx .cd{justify-content:center}
+}
+.gmo{border:1px solid rgba(139,155,255,.35);background:linear-gradient(135deg,rgba(111,53,217,.14),rgba(45,80,234,.07));border-radius:18px;padding:16px}
+.gmo.hide{display:none}
+.gmo .gmw{display:flex;flex-direction:column;gap:10px;height:100%}
+.gmo .gmh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.gmo .gmk{display:block;font-size:.78rem;color:#b9a6e8}.gmo .gmh b{font-size:1.25rem;font-weight:500;display:block}
+.gmo .gmr{font-size:.8rem;color:#7ff0b5;border:1px solid rgba(63,210,139,.4);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.gmo .gmx{display:none}
+.gmo .gmhud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gmo .gmhud div{background:#10111c;border:1px solid #262838;border-radius:12px;padding:6px 10px}.gmo .gmhud span{display:block;font-size:.74rem;color:#a7abc4}.gmo .gmhud b{font-size:1.3rem;font-weight:500;font-variant-numeric:tabular-nums}
+.gmo .gmst{position:relative;flex:1;height:440px;min-height:440px;border-radius:14px;overflow:hidden;border:1px solid #2c2f48;background:radial-gradient(90% 60% at 50% 0%,#1d1440,#0a0a1a 60%,#05050c);touch-action:none;user-select:none;-webkit-user-select:none}
+@media (max-width:640px){.gmo .gmst{height:62vh;min-height:420px}}
+.gmo canvas{display:block;width:100%;height:100%}
+.gmo .gmov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;background:rgba(5,5,12,.8)}
+.gmo .gmov.hide{display:none}
+.gmo .gmgo.gmoff,.gmo .gmgo:disabled{opacity:.4;cursor:not-allowed}
+.gmo .gmtst2{margin:0 0 12px!important}
+.gmo .gmtst{font-size:.8rem!important;color:#ffd98a!important;border:1px dashed rgba(255,217,138,.45);border-radius:10px;padding:6px 10px;margin:10px 0 0!important}
+.gmo .gmov.gmpz{background:rgba(5,5,12,.94)}
+.gmo .gmov h3{font-size:1.4rem;font-weight:500;margin:0 0 8px}.gmo .gmov p{color:#cfd2e6;margin:0 0 10px;max-width:340px;font-size:.9rem}.gmo .gmov p b{color:#fff;font-weight:500}
+.gmo .gmlg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}.gmo .gmlg span{display:flex;align-items:center;gap:7px;border:1px solid #2c2f48;border-radius:10px;padding:5px 10px;font-size:.84rem}.gmo .gmlg i{width:13px;height:13px;border-radius:4px}.gmo .gmlg .pv{background:#8b45f5}.gmo .gmlg .pb{background:#2b3a6e}
+.gmo .gmw2{font-size:.82rem!important;color:#ffd98a!important}
+.gmo .gmcd{font-size:4.5rem;font-weight:500;color:#fff}
+.gmo .gmbig{font-size:3.2rem;font-weight:500;line-height:1;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.gmo .gmsv b{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(63,210,139,.14);border:1px solid rgba(63,210,139,.5);color:#8ff2bf;font-weight:500}
+.gmo .gmgo.hide{display:none}
+.gmo .gmbt{display:flex;gap:10px;justify-content:center;width:100%;max-width:360px}
+.gmo .gmch{flex:1;display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0}.gmo .gmch .gmgo{width:100%;padding:11px 8px}.gmo .gmch small{font-size:.74rem;color:#a7abc4}
+.gmo .gmlg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:360px}.gmo .gmlg span{flex-direction:column;justify-content:center;gap:3px!important;padding:7px 4px!important;font-size:.8rem!important;text-align:center}.gmo .gmlg span svg{display:none}.gmo .gmlg em{font-style:normal;font-size:.7rem;color:#a7abc4}
+.gmo .gmov{overflow-y:auto;justify-content:safe center}
+@media (max-width:640px){.gmo .gmov{padding:14px 12px}.gmo .gmov h3{font-size:1.2rem;margin-bottom:6px}.gmo .gmov p{font-size:.84rem;margin-bottom:8px}}
+.gmo .gmg2{background:transparent;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.gmo .gmw3{font-size:.82rem!important;color:#b9c3dd!important}
+.gmo .gmpk{display:inline-block;font-size:.72rem!important;letter-spacing:.06em;text-transform:uppercase;color:#8fe3c0!important;border:1px solid rgba(143,227,192,.45);border-radius:999px;padding:3px 10px;margin:0 0 8px!important}
+.gmo .gmr.gmpr{color:#8fe3c0;border-color:rgba(143,227,192,.5)}
+.gmgo{border:0;border-radius:12px;padding:11px 22px;color:#fff;font:inherit;font-weight:500;cursor:pointer;background:linear-gradient(90deg,#1f3fd1,#6f35d9);white-space:nowrap}.gmgo:disabled{opacity:.6}
+
+.gmo .gmr{transition:background .3s,color .3s}
+.gmo .gmr.lvup{animation:gmLvUp 1.2s ease-out}
+@keyframes gmLvUp{0%{background:#ffd98a;color:#1a1205;border-color:#ffd98a;transform:scale(1.08)}100%{background:transparent;transform:none}}
+
+.gmo .gmbig .gmof{font-size:.5em;color:#aab0c8;font-weight:400}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -1085,7 +1137,17 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
       <div class="tasks" id="xtasks"><p class="mute">Loading tasks…</p></div>
     </div>
   </div>
+  <div class="spg">
   <div class="spn hide" id="spn" aria-live="polite"></div>
+  <div class="gmo hide" id="gmo" aria-label="Midnight Catch daily game"><div class="gmw">
+    <div class="gmh"><div><span class="gmk">Daily game</span><b>Midnight Catch</b></div><span class="gmr" id="gmR">3 levels · 1 minute</span></div>
+    <div class="gmhud"><div><span>Score</span><b id="gmS">0</b></div><b id="gmK" hidden>0</b><div><span>Time</span><b id="gmT">60</b></div></div>
+    <div class="gmst" id="gmSt"><canvas id="gmCv"></canvas><div class="gmov" id="gmOv"></div></div>
+    <button type="button" class="gmx hide" id="gmX">Close</button>
+  </div></div>
+  </div>
+    <div class="gmst" id="gmSt"><canvas id="gmCv"></canvas><div class="gmov" id="gmOv"></div></div>
+  </div></div>
   <h2 class="sec h2">Leaderboard</h2>
   <div class="lb card" id="lb" style="border-radius:18px">
     <p class="mute">Ranked by total points (quiz + community).</p>
@@ -1402,6 +1464,7 @@ async function loadStats(){
   if(r.error||!r.data)return;
   ST=r.data;CLAIMED={};(r.data.claims||[]).forEach(function(c){CLAIMED[c.post+":"+c.kind]=true});
   renderTasks();renderStats();try{nfSync()}catch(e){}
+  try{if(!GM)loadGame();else renderGameCard()}catch(e){}
 }
 function oauth(p){
   say("amsg","Opening "+p+"\u2026");
@@ -1698,6 +1761,92 @@ async function nfOn(){var g=$("nfGo");if(g){g.disabled=true;g.textContent="Turni
 async function nfOff(){var g=$("nfGo");if(g){g.disabled=true}
   try{var reg=await navigator.serviceWorker.getRegistration("/");var sub=reg&&await reg.pushManager.getSubscription();if(sub){await sb.rpc("push_remove",{p_endpoint:sub.endpoint});await sub.unsubscribe()}}catch(e){}
   nfRender("off")}
+
+/* ---- daily game: Privacy Shield (1 minute, +1 / -1, one scored play a day) ---- */
+var GM_ON=true,GM=null,GM_MAX=1e9,GM_MIN=-15,GM_SEC=60,GMR=null;
+var GM_BELL="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z'/><path d='M9 12l2 2 4-4'/></svg>";
+async function loadGame(){if(GUEST||!USER){renderGameCard();return}try{var r=await sb.rpc("game_today");if(!r.error)GM=r.data||{played:false}}catch(e){}renderGameCard()}
+function gmNext(){var n=Date.now(),sl=n+19800000,end=(Math.floor(sl/86400000)+1)*86400000-19800000,m=Math.max(0,Math.floor((end-n)/60000));return Math.floor(m/60)+"h "+(m%60)+"m"}
+function renderGameCard(){var b=$("gmo");if(!b)return;if(!GM_ON||!QUIZ_OPEN||GUEST||!USER){b.classList.add("hide");return}b.classList.remove("hide");
+  if(GMR&&GMR.run)return;if(GMR&&GMR.ended)return;gmSize();gmDraw();
+  var g=GM||{played:false};if(g.mode==="off"){b.classList.add("hide");return}
+  if(g.played&&!(g.test&&g.finished&&g.can_play)){var p=g.points;$("gmOv").innerHTML="<h3>"+(g.finished?"Today’s score":"Today’s game was started")+"</h3>"+(g.finished?"<div class='gmbig'>"+p+(g.total?"<span class='gmof'> / "+g.total+"</span>":"")+"</div><p>points"+(g.total?" out of "+g.total+" possible":"")+"</p>":"")+"<p>Next game in <b id='gmNx'>"+gmNext()+"</b>.</p>"+(g.finished?"<button type='button' class='gmgo gmg2' id='gmPrac'>Practice round (no points)</button>":"");$("gmOv").classList.remove("hide");if($("gmPrac"))$("gmPrac").onclick=gmPractice;return}
+  gmIntro();
+  if(g.can_play===false){["gmPrac","gmStart"].forEach(function(id){var x=$(id);if(x){x.disabled=true;x.classList.add("gmoff")}});var n=document.createElement("p");n.className="gmtst";n.innerHTML="<b>Coming soon.</b> Midnight Catch is being tested right now. You'll be able to play it here soon.";$("gmOv").appendChild(n)}
+  else if(g.mode==="test"){var n2=document.createElement("p");n2.className="gmtst gmtst2";n2.innerHTML="<b>Test mode</b> \u00b7 only admins can play \u00b7 no points are added"+(g.played?" \u00b7 last test: "+g.points+" / "+(g.total||60):"");$("gmOv").insertBefore(n2,$("gmOv").firstChild)}}
+function gmOpen(){}
+function gmClose(){if(GMR&&GMR.run)return;GMR=null;renderGameCard()}
+function gmIntro(){$("gmS").textContent="0";$("gmK").textContent="0";$("gmT").textContent=GM_SEC;gmDraw();
+  $("gmOv").innerHTML="<h3>Catch the Midnight</h3><p>Tap only <b>Midnight</b> items. <b>+1</b> for a catch, <b>\u22121</b> for a wrong tap or a miss. <b>60</b> to catch.</p><div class='gmlg'><span><em>0\u201320 s</em><svg viewBox='0 0 789.37 789.37' fill='#fff' width='15' height='15' aria-hidden='true'><path d='m394.69,0C176.71,0,0,176.71,0,394.69s176.71,394.69,394.69,394.69,394.69-176.71,394.69-394.69S612.67,0,394.69,0Zm0,716.6c-177.5,0-321.910-144.41-321.910-321.910S217.180,72.780,394.690,72.780s321.910,144.410,321.910,321.910-144.410,321.910-321.910,321.910Z'/><rect x='357.64' y='357.64' width='74.09' height='74.09'/><rect x='357.64' y='240.66' width='74.09' height='74.09'/><rect x='357.64' y='123.69' width='74.09' height='74.09'/></svg> Symbol</span><span><em>20\u201340 s</em>Words</span><span><em>40\u201360 s</em>Both, faster</span></div><p class='gmw2'><b>One scored game a day.</b> It counts once you start.</p><div class='gmbt'><div class='gmch'><button type='button' class='gmgo gmg2' id='gmPrac'>Practice round</button><small>15 sec \u00b7 no points</small></div><div class='gmch'><button type='button' class='gmgo' id='gmStart'>Start the game</button><small>1 min \u00b7 for points</small></div></div>";
+  $("gmOv").classList.remove("hide");$("gmStart").onclick=gmStart;$("gmPrac").onclick=gmPractice}
+async function gmStart(){var s=$("gmStart");s.disabled=true;s.textContent="Starting\u2026";
+  var r=await sb.rpc("game_start");if(r.error){var m=/testing/.test(r.error.message)?"Midnight Catch is being tested right now. It opens soon.":/already/.test(r.error.message)?"You already played today. Come back tomorrow.":/discord|telegram/.test(r.error.message)?"Connect Discord and Telegram first.":/season/.test(r.error.message)?"Season 1 has ended.":"Could not start the game. Try again.";
+    $("gmOv").innerHTML="<h3>Not now</h3><p>"+m+"</p><button type='button' class='gmgo' id='gmOk'>Close</button>";$("gmOk").onclick=function(){loadGame()};return}
+  GM_PR=false;GM=Object.assign({},GM||{},{played:true,finished:false,test:!!(r.data&&r.data.test)});$("gmo").scrollIntoView({behavior:"smooth",block:"center"});
+  var n=3;$("gmOv").innerHTML="<div class='gmcd' id='gmCd'>3</div>";var iv=setInterval(function(){n--;if(n>0){$("gmCd").textContent=n}else{clearInterval(iv);$("gmOv").classList.add("hide");gmRun(r.data)}},700)}
+var GMC=null,GMX=null,GMW=0,GMH=0,GM_PR=false,GM_IDLE=15;
+function gmPause(why){var R=GMR;if(!R||!R.run||R.paused)return;R.paused=true;var o=$("gmOv");
+  o.classList.add("gmpz");o.innerHTML="<h3>"+(why==="idle"?"Still there?":"Paused")+"</h3><p>"+(why==="idle"?"No taps for 15 seconds, so we paused the game.":"You left the page, so we paused the game.")+" Time and points are on hold.</p><button type='button' class='gmgo' id='gmGo'>Tap to continue</button>";o.classList.remove("hide");
+  $("gmGo").onclick=function(){var n=3;o.innerHTML="<div class='gmcd' id='gmCd'>3</div>";var iv=setInterval(function(){n--;if(n>0){$("gmCd").textContent=n}else{clearInterval(iv);o.classList.add("hide");o.classList.remove("gmpz");R.idle=0;R.last=performance.now();R.paused=false}},600)}}
+document.addEventListener("visibilitychange",function(){if(document.hidden)gmPause("away")});
+addEventListener("pagehide",function(){gmPause("away")});addEventListener("blur",function(){gmPause("away")});
+function gmPractice(){if(GM&&GM.can_play===false)return;GM_PR=true;$("gmT").textContent=GM_PSEC;$("gmS").textContent="0";$("gmo").scrollIntoView({behavior:"smooth",block:"center"});
+  var n=3;$("gmOv").innerHTML="<p class='gmpk'>Practice round \u00b7 15 seconds \u00b7 no points</p><div class='gmcd' id='gmCd'>3</div>";$("gmOv").classList.remove("hide");var iv=setInterval(function(){n--;if(n>0){$("gmCd").textContent=n}else{clearInterval(iv);$("gmOv").classList.add("hide");gmRun(null)}},700)}
+function gmSize(){GMC=$("gmCv");if(!GMC)return;var st=$("gmSt"),d=Math.min(2,devicePixelRatio||1);GMW=st.clientWidth;GMH=st.clientHeight;GMC.width=GMW*d;GMC.height=GMH*d;GMX=GMC.getContext("2d");GMX.setTransform(d,0,0,d,0,0)}
+addEventListener("resize",function(){if(!$("gmo").classList.contains("hide")){gmSize();if(!(GMR&&GMR.run))gmDraw()}});
+var GM_YES=["NIGHT","DUST","Compact","Nightforce","Zero-knowledge","Shielded data","Midnight City","Kachina","Nightmode","Glacier Drop","Midnight Network"],GM_NO=["Pizza","Cricket bat","Tuk-tuk","Coconut","Rain","Guitar","Football","Kottu","Train","Umbrella","Mango","Bicycle"];
+var GM_SHAPES=["ring","ringdot","square","triangle","star","hex","ringline","diamond"];
+var GM_MP=null;try{GM_MP=new Path2D("m394.69,0C176.71,0,0,176.71,0,394.69s176.71,394.69,394.69,394.69,394.69-176.71,394.69-394.69S612.67,0,394.69,0Zm0,716.6c-177.5,0-321.910-144.41-321.910-321.910S217.180,72.780,394.690,72.780s321.910,144.410,321.910,321.910-144.410,321.910-321.910,321.910Z")}catch(e){}var GM_MR=[[357.64, 357.64, 74.09, 74.09], [357.64, 240.66, 74.09, 74.09], [357.64, 123.69, 74.09, 74.09]];
+function gmMid(c,cx,cy,s){if(!GM_MP)return;c.save();c.translate(cx-s/2,cy-s/2);c.scale(s/789.37,s/789.37);c.fillStyle="#fff";c.fill(GM_MP);GM_MR.forEach(function(r){c.fillRect(r[0],r[1],r[2],r[3])});c.restore()}
+function gmShape(c,k,cx,cy,s){var r=s/2;c.save();c.strokeStyle="#fff";c.fillStyle="#fff";c.lineWidth=Math.max(2,s*.09);c.lineJoin="round";c.beginPath();
+  if(k==="ring"||k==="ringdot"||k==="ringline"){c.arc(cx,cy,r*.9,0,7);c.stroke();if(k==="ringdot"){c.beginPath();c.arc(cx,cy,r*.16,0,7);c.fill()}if(k==="ringline"){c.beginPath();c.moveTo(cx,cy-r*.55);c.lineTo(cx,cy+r*.55);c.stroke()}}
+  else if(k==="square"){c.rect(cx-r*.8,cy-r*.8,r*1.6,r*1.6);c.stroke()}
+  else if(k==="triangle"){c.moveTo(cx,cy-r*.85);c.lineTo(cx+r*.85,cy+r*.75);c.lineTo(cx-r*.85,cy+r*.75);c.closePath();c.stroke()}
+  else if(k==="diamond"){c.moveTo(cx,cy-r*.9);c.lineTo(cx+r*.9,cy);c.lineTo(cx,cy+r*.9);c.lineTo(cx-r*.9,cy);c.closePath();c.stroke()}
+  else if(k==="hex"){for(var i=0;i<6;i++){var a=Math.PI/3*i-Math.PI/2;c[i?"lineTo":"moveTo"](cx+Math.cos(a)*r*.88,cy+Math.sin(a)*r*.88)}c.closePath();c.stroke()}
+  else{for(var j=0;j<10;j++){var b=Math.PI/5*j-Math.PI/2,rr=j%2?r*.4:r*.9;c[j?"lineTo":"moveTo"](cx+Math.cos(b)*rr,cy+Math.sin(b)*rr)}c.closePath();c.stroke()}
+  c.restore()}
+var GM_STARS=[];for(var gi=0;gi<60;gi++)GM_STARS.push({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.3});
+function gmRR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function gmDraw(){if(!GMX)gmSize();var c=GMX;if(!c)return;c.clearRect(0,0,GMW,GMH);GM_STARS.forEach(function(s){c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.arc(s.x*GMW,s.y*GMH,s.r,0,7);c.fill()});
+  c.fillStyle="rgba(255,107,125,.18)";c.fillRect(0,GMH-5,GMW,5);if(!GMR)return;
+  GMR.items.forEach(function(it){gmRR(c,it.x,it.y,it.w,it.h,12);c.fillStyle="#232742";c.fill();c.strokeStyle="#565c8a";c.lineWidth=1.5;c.stroke();
+    if(it.sym){if(it.good)gmMid(c,it.x+it.w/2,it.y+it.h/2,it.h*.62);else gmShape(c,it.shape,it.x+it.w/2,it.y+it.h/2,it.h*.6)}
+    else{c.fillStyle="#fff";c.font="500 15px Outfit,sans-serif";c.textBaseline="middle";c.textAlign="center";c.fillText(it.label,it.x+it.w/2,it.y+it.h/2+1);c.textAlign="start"}});
+  GMR.fx.forEach(function(f){var a=Math.max(0,1-f.t/.6);c.globalAlpha=a;c.fillStyle=f.col;c.font="600 18px Outfit,sans-serif";c.textAlign="center";c.fillText(f.txt,f.x,f.y-20-f.t*40);c.textAlign="start";c.globalAlpha=1})}
+var GM_DECOY=["ring","ringdot","ringline","ring","ringdot","ringline","hex","diamond","square","star","triangle"];
+var GM_PLAN={1:{n:34,g:15,dt:19.5/34},2:{n:40,g:22,dt:19.5/40},3:{n:48,g:23,dt:17.5/48}},GM_TOT=60,GM_PPLAN={1:{n:9,g:4,dt:4.6/9},2:{n:10,g:6,dt:4.6/10},3:{n:12,g:6,dt:4.4/12}},GM_PTOT=16,GM_PSEC=15;
+function gmDeck(pl){var d={};[1,2,3].forEach(function(l){var a=[],P=pl[l];for(var i=0;i<P.n;i++)a.push(i<P.g);for(var j=a.length-1;j>0;j--){var k=Math.random()*(j+1)|0,x=a[j];a[j]=a[k];a[k]=x}d[l]=a});return d}
+function gmSpawn(el){var R=GMR,lv=el>=2*R.L?3:el>=R.L?2:1,dk=null;for(var dl=1;dl<=lv;dl++){if(R.deck[dl].length){dk=R.deck[dl];break}}if(!dk)return;var good=dk.pop(),sym=lv===1?true:lv===2?false:Math.random()<.5,w,h,label="",shape="";
+  if(sym){w=h=lv===1?44:54;if(!good)shape=GM_DECOY[Math.random()*GM_DECOY.length|0]}
+  else{var L=good?GM_YES:GM_NO;label=L[Math.random()*L.length|0];GMX.font="500 15px Outfit,sans-serif";w=Math.min(GMW*.6,GMX.measureText(label).width+36);h=42}
+  var x=12+Math.random()*(GMW-w-24);for(var k=0;k<8&&R.items.some(function(o){return o.y<h*2.2&&x<o.bx+o.w+8&&x+w+8>o.bx});k++)x=12+Math.random()*(GMW-w-24);
+  var sp=lv===1?1.75:lv===2?(1+Math.min(el-R.L,R.L/2)/(R.L/2)*.7+.7):2.6,v=(70+Math.random()*40)*sp*(GMH/560);
+  var amp=lv===1?Math.min(70,(GMW-w)/2-14):0;if(lv===1){x=Math.max(10+amp,Math.min(GMW-w-10-amp,x))}if(amp<0)amp=0;
+  R.items.forEach(function(o){if(x<o.bx+o.w+8&&x+w+8>o.bx&&o.v<v&&o.y<GMH*.9)o.v=v});
+  if(good)R.gt=(R.gt||0)+1;R.items.push({good:good,sym:sym,shape:shape,label:label,w:w,h:h,x:x,bx:x,y:-h,v:v,amp:amp,f:2.2+Math.random()*1.8,ph:Math.random()*6.28})}
+function gmLv(lv){var r=$("gmR");if(!r)return;r.classList.toggle("gmpr",!!(GM_PR&&lv));r.textContent=(GM_PR&&lv?"Practice \u00b7 ":"")+(lv===1?"Level 1 \u00b7 Midnight symbol":lv===2?"Level 2 \u00b7 Midnight words":lv===3?"Level 3 \u00b7 Symbols + words":"3 levels \u00b7 1 minute");r.classList.remove("lvup");void r.offsetWidth;if(lv)r.classList.add("lvup")}
+function gmRun(play){gmSize();gmLv(1);var pr=GM_PR;GMR={pr:pr,pl:pr?GM_PPLAN:GM_PLAN,sec:pr?GM_PSEC:GM_SEC,L:pr?5:20,tot:pr?GM_PTOT:GM_TOT,deck:gmDeck(pr?GM_PPLAN:GM_PLAN),id:play&&play.id,run:true,items:[],fx:[],score:0,sh:0,lk:0,wr:0,spawn:0,lv:1,ban:{a:"Level 1: find the Midnight symbol",b:"Look closely: some shapes look alike.",t:0},t0:performance.now(),last:performance.now()};
+  requestAnimationFrame(gmLoop)}
+function gmLoop(now){var R=GMR;if(!R||!R.run)return;var dt=Math.min(.05,(now-R.last)/1000);R.last=now;if(R.paused){requestAnimationFrame(gmLoop);return}R.idle=(R.idle||0)+dt;if(R.idle>=GM_IDLE){gmPause("idle");requestAnimationFrame(gmLoop);return}R.el=(R.el||0)+dt;if(R.t0<now-1e6)R.el=Math.max(R.el,(now-R.t0)/1000);var el=R.el;
+  var lv=el>=2*R.L?3:el>=R.L?2:1;if(lv!==R.lv){R.lv=lv;gmLv(lv);R.ban=lv===2?{a:"Level 2: Midnight words",b:"Tap only Midnight words.",t:0}:{a:"Level 3: symbols and words",b:"Both together, and faster.",t:0}}if(R.ban)R.ban.t+=dt;
+  R.spawn-=dt;if(R.spawn<=0){gmSpawn(el);R.spawn=R.pl[lv].dt}
+  R.items.forEach(function(it){it.y+=it.v*dt;if(it.amp){it.ph+=it.f*dt;it.x=it.bx+Math.sin(it.ph)*it.amp}});
+  R.items=R.items.filter(function(it){if(it.y>GMH){if(it.good){R.lk++;R.score--;R.fx.push({x:it.x+it.w/2,y:GMH-10,t:0,txt:"Missed \u22121",col:"#ff6b7d"})}return false}return true});
+  R.fx.forEach(function(f){f.t+=dt});R.fx=R.fx.filter(function(f){return f.t<.6});gmDraw();
+  $("gmS").textContent=R.score;$("gmK").textContent=R.sh;$("gmT").textContent=Math.max(0,Math.ceil(R.sec-el));
+  if(el>=R.sec){gmEnd();return}requestAnimationFrame(gmLoop)}
+function gmTap(e){var R=GMR;if(!R||!R.run||R.paused)return;R.taps=(R.taps||0)+1;R.idle=0;var r=GMC.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  for(var i=R.items.length-1;i>=0;i--){var it=R.items[i];if(x>=it.x-6&&x<=it.x+it.w+6&&y>=it.y-8&&y<=it.y+it.h+8){R.items.splice(i,1);
+    if(it.good){R.score++;R.sh++;R.fx.push({x:it.x+it.w/2,y:it.y+it.h/2,t:0,txt:"+1",col:"#7ff0b5"})}else{R.wr++;R.score--;R.fx.push({x:it.x+it.w/2,y:it.y+it.h/2,t:0,txt:"Wrong \u22121",col:"#ff9aa6"})}return}}}
+document.addEventListener("pointerdown",function(e){if(e.target&&e.target.id==="gmCv")gmTap(e)});
+async function gmEnd(){var R=GMR;R.run=false;R.ended=true;var pr=GM_PR;GM_PR=false;gmLv(0);R.items=[];gmDraw();var nt=!R.taps;if(nt&&!pr){R.score=0;$("gmS").textContent="0"}
+  if(pr){var can=!(GM&&GM.played);$("gmOv").classList.remove("hide");$("gmOv").innerHTML="<p class='gmpk'>Practice round</p><h3>Practice over</h3><div class='gmbig'>"+R.score+"<span class='gmof'> / "+R.tot+"</span></div><p>points out of "+R.tot+" possible. Practice only, no points were added.</p><p class='gmw3'>The real game is 1 minute: 20 seconds for each level and 60 Midnight items.</p><div class='gmbt'><button type='button' class='gmgo gmg2' id='gmPrac'>Practice again</button>"+(can?"<button type='button' class='gmgo' id='gmReal'>Play for points</button>":"<button type='button' class='gmgo' id='gmOk'>Done</button>")+"</div>";
+    $("gmPrac").onclick=function(){GMR=null;gmPractice()};if(can)$("gmReal").onclick=function(){GMR=null;gmIntro();gmStart()};else $("gmOk").onclick=function(){GMR=null;renderGameCard()};return}var pts=Math.max(GM_MIN,Math.min(GM_MAX,R.score));
+  $("gmOv").classList.remove("hide");$("gmOv").innerHTML="<h3>Time\u2019s up!</h3><div class='gmbig'>"+R.score+"<span class='gmof'> / "+GM_TOT+"</span></div><p>"+(nt?"No taps this game, so it counts as 0, not minus.":"points out of "+GM_TOT+" possible")+"</p><p class='gmsv' id='gmSv'>Saving your points\u2026</p><button type='button' class='gmgo hide' id='gmOk'>Done</button>";
+  var r=await sb.rpc("game_finish",{p_play:R.id,p_score:R.score,p_shielded:R.sh,p_leaked:R.lk,p_wrong:R.wr,p_total:GM_TOT,p_taps:R.taps||0});
+  if(r.error){say("gmSv","We couldn\u2019t save this game. Please tell an admin.")}else{var p=r.data&&typeof r.data.points==="number"?r.data.points:pts;$("gmSv").innerHTML="";var s=document.createElement("b");s.textContent=r.data&&r.data.test?"Test game: "+p+" points (not added)":(p>0?"+":"")+p+" points "+(p<0?"removed":"added");$("gmSv").appendChild(s);GM=Object.assign({},GM||{},{played:true,finished:true,points:p,total:GM_TOT,test:!!(r.data&&r.data.test)})}
+  var ok=$("gmOk");ok.classList.remove("hide");ok.onclick=function(){GMR=null;renderGameCard();try{loadStats();loadLB()}catch(e){}}}
 /* ---- lucky spin (line-art wheel) ---- */
 function spWk(){var d=new Date(Date.now()+19800000),w=d.getUTCDay();return (w===0||w===6)&&d.getTime()<Date.UTC(2026,11,25,14,0)}
 var SP_WK=spWk(),SP_VAL=SP_WK?[20,60,30,80,40,100,50,70]:[0,30,5,15,10,50,5,20],SP_TOP=SP_WK?100:50,SP_T=null;
