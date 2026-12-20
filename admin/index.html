@@ -14,7 +14,7 @@ body{background:#000;color:#fff}
 .ad{max-width:1760px;margin:0 auto;padding:30px 16px 60px}
 .ad h1{font-size:2rem;font-weight:500;margin:0}.sub{color:var(--mute);margin:4px 0 22px}
 .tag{display:inline-block;margin-left:10px;font-size:.72rem;letter-spacing:.1em;padding:3px 8px;border-radius:4px;background:#2a0b0b;color:#ff8a8a;border:1px solid #5a1a1a;vertical-align:middle}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
 .cards div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.cards span{display:block;color:var(--mute);font-size:.85rem}.cards b{font-size:1.7rem;font-weight:300;font-variant-numeric:tabular-nums}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 #q{flex:1;min-width:220px;background:#0b0b0b;border:1px solid var(--line2);border-radius:8px;color:#fff;font:inherit;padding:10px 12px}
@@ -88,7 +88,7 @@ td.inv b,td.inv{font-variant-numeric:tabular-nums}td.inv.on{color:#4ade80;font-w
   <p class="sub">Everyone who signed up for the quiz, with their points and contact usernames.</p>
   <div id="msg" class="msg">Loading…</div>
   <div id="app" hidden>
-    <div class="cards"><div><span>Players</span><b id="cP">0</b></div><div><span>Played at least 1 topic</span><b id="cA">0</b></div><div><span>Added Telegram</span><b id="cT">0</b></div><div><span>Total points given</span><b id="cS">0</b></div></div>
+    <div class="cards"><div><span>Players</span><b id="cP">0</b></div><div><span>Played at least 1 topic</span><b id="cA">0</b></div><div><span>Added Telegram</span><b id="cT">0</b></div><div><span>Total points given</span><b id="cS">0</b></div><div><span>Use the app</span><b id="cApp">0</b></div></div>
     <div class="sxrow">
     <div class="sec sx closed" data-k="communityt">
       <button type="button" class="sxh"><span><b>Community tasks (X posts)</b><small>Add or edit tweets for points</small></span><i aria-hidden="true"></i></button>
@@ -171,7 +171,7 @@ function render(){
     var nc=cell(tr,w);var su=({google:"Google",email:"Email code",discord:"Discord",twitter:"X",x:"X"})[r.signup]||(r.signup||"\u2013");var s1=document.createElement("div");s1.className="sub";s1.textContent="Signed up with "+su+(r.invited_by?" \u00b7 invited by "+r.invited_by:"");nc.appendChild(s1);
     cell(tr,fmt(r.quiz),"n");function pc(v,list){var c=cell(tr,v?fmt(v):"\u2013","n");var ls=list.filter(function(x){return x[1]!==0&&x[1]!=null});if(ls.length){var bd=document.createElement("div");bd.className="sub bk";ls.forEach(function(x){var s=document.createElement("span");s.textContent=x[1]===""?x[0]:x[0]+" "+x[1];bd.appendChild(s)});c.appendChild(bd)}return c}
     pc(r.c_x,[["Reply",r.x_reply],["Repost",r.x_retweet],["Like",r.x_like],["Follow",r.x_follow]]);
-    pc(r.c_connect,[["Discord",r.cn_discord],["Telegram",r.cn_telegram],["X",r.cn_x]]);
+    pc((r.c_connect||0)+(r.c_app||0),[["Discord",r.cn_discord],["Telegram",r.cn_telegram],["X",r.cn_x],["App",r.c_app]]);
     pc(r.c_ref,[["Friends",(r.c_ref||0)-(r.c_ref_joined||0)],["Joined bonus",r.c_ref_joined]]);
     pc(r.c_role,r.c_role&&r.discord_role?[[String(r.discord_role).replace(/^./,function(c){return c.toUpperCase()}),""]]:[]);
     pc((r.c_streak||0)+(r.c_spin||0)+(r.c_game||0),[["Check-in",r.c_streak],["Spin",r.c_spin],["Game",r.c_game]]);
@@ -258,7 +258,7 @@ async function loadLaunch(){var r=await sb.from("app_settings").select("value").
   $("lState").textContent=on?"Live since "+new Date(t).toLocaleString():"Not launched (players see Opening soon)";$("lState").style.color=on?"#4ade80":"#ffb86b";$("lBtn").classList.toggle("hide",on)}
 $("lBtn").onclick=function(){modal({title:"Launch the quiz now?",text:"Everyone sees the quiz right away, and people waiting on the Opening soon page are moved in automatically. The guide blog post also becomes public.",ok:"Launch quiz",done:"Quiz launched",run:async function(){var e=await call("admin_launch_quiz",{});if(!e)await loadLaunch();return e}})};
 async function reload(){var r=await sb.rpc("admin_players");if(!r.error){ALL=r.data||[];stats();render()}}
-function stats(){$("cP").textContent=fmt(ALL.length);$("cA").textContent=fmt(ALL.filter(function(x){return x.topics>0}).length);$("cT").textContent=fmt(ALL.filter(function(x){return x.telegram}).length);$("cS").textContent=fmt(ALL.reduce(function(a,x){return a+x.total},0))}
+function stats(){$("cP").textContent=fmt(ALL.length);$("cA").textContent=fmt(ALL.filter(function(x){return x.topics>0}).length);$("cT").textContent=fmt(ALL.filter(function(x){return x.telegram}).length);var _ca=$("cApp");if(_ca)_ca.textContent=fmt(ALL.filter(function(x){return x.app_platform}).length)+" \u00b7 "+fmt(ALL.filter(function(x){return x.c_app}).length)+" claimed";$("cS").textContent=fmt(ALL.reduce(function(a,x){return a+x.total},0))}
 (async function(){
   var s=await sb.auth.getSession();
   if(!s.data.session){$("msg").innerHTML='Sign in first on the <a href="/quiz/">quiz page</a>, then come back here.';return}

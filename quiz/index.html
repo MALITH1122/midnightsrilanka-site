@@ -272,6 +272,18 @@ span.pav{font-size:1.6rem!important}
 .mypts span{color:var(--mute);font-size:.9rem}
 .prog{height:4px;background:#262626;border-radius:4px;overflow:hidden;margin-bottom:6px}
 .prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.apt{margin-top:18px}.apt.hide{display:none}
+.apbody .aptl{margin:0 0 12px;color:var(--mute,#a7abc4);font-size:.92rem}
+.aps{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.aps>i{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.8rem;font-weight:600;background:rgba(255,255,255,.08);color:#cfd2e6}
+.aps.ok>i{background:rgba(63,210,139,.2);color:#7ff0b5}
+.aps>div{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.aps b{font-weight:500}
+.apd{display:inline-flex;align-items:center;gap:5px;color:#7ff0b5;font-size:.85rem}.apd svg,.apc svg{width:16px;height:16px}
+.aph{font-size:.82rem;color:var(--mute,#a7abc4);flex-basis:100%}.aph b{color:#fff;font-weight:500}
+.apb{font:inherit;font-size:.85rem;padding:7px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer}
+.apgo{font:inherit;width:100%;margin-top:12px;padding:12px;border:0;border-radius:12px;background:linear-gradient(90deg,#1f3fd1,#6f35d9);color:#fff;font-weight:500;cursor:pointer}
+.apgo:disabled{opacity:.6}.apn{margin:12px 0 0;font-size:.82rem;color:var(--mute,#a7abc4)}.apn b{color:#fff;font-weight:500}
+.apc{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:10px;border-radius:12px;background:rgba(63,210,139,.1);border:1px solid rgba(63,210,139,.35);color:#8ff0c8}.apc b{font-weight:500}
 .tasks{flex:1;display:flex;flex-direction:column;gap:22px;margin-top:18px}
 .task{flex:1;display:flex;flex-direction:column}
 .ttab{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;font-weight:500;padding:7px 16px;border-radius:14px 14px 0 0}
@@ -1182,6 +1194,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
       <div class="mypts"><div><b id="cEarn">0</b><span>Points earned</span></div><div><b id="cLeft">0</b><span>Still up for grabs</span></div></div>
       <div class="prog"><i id="cProg"></i></div>
       <div class="qpr hide" id="cpr"></div>
+      <div class="tasks apt hide" id="apt"></div>
       <div class="tasks" id="xtasks"><p class="mute">Loading tasks…</p></div>
     </div>
   </div>
@@ -1512,6 +1525,7 @@ async function loadStats(){
   ST=r.data;CLAIMED={};(r.data.claims||[]).forEach(function(c){CLAIMED[c.post+":"+c.kind]=true});
   renderTasks();renderStats();try{nfSync()}catch(e){}
   try{if(!GM)loadGame();else renderGameCard()}catch(e){}
+  try{appLoad()}catch(e){}
 }
 function oauth(p){
   say("amsg","Opening "+p+"\u2026");
@@ -1776,13 +1790,46 @@ function goAuth(){show("auth")}
 
 /* ---- notifications (opt-in) ---- */
 var NF_BELL="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/><path d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/></svg>";
+
+/* App task: add the app + turn on notifications = +50 */
+var APP={claimed:false,loaded:false},APP_PROMPT=null,APP_PTS=50;
+function appSA(){return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}
+function appPlat(){var u=navigator.userAgent;return /iPhone|iPad|iPod/.test(u)?"ios":/Android/i.test(u)?"android":"desktop"}
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();APP_PROMPT=e;try{renderApp()}catch(x){}});
+addEventListener("appinstalled",function(){APP_PROMPT=null;try{renderApp()}catch(x){}});
+async function appLoad(){if(GUEST||!USER)return;if(appSA()){try{await sb.rpc("app_ping",{p_platform:appPlat()})}catch(e){}}
+  var r=await sb.rpc("app_status");if(!r.error&&r.data){APP.claimed=!!r.data.claimed;APP.pts=r.data.points||APP_PTS;APP.open=r.data.open!==false}APP.loaded=true;renderApp()}
+var APP_OK="<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>";
+var APP_PH="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><rect x='6.5' y='2.5' width='11' height='19' rx='2.5'/><path d='M10.5 18.5h3'/></svg>";
+function renderApp(){var b=$("apt");if(!b)return;if(GUEST||!USER||!APP.loaded||APP.open===false&&!APP.claimed){b.classList.add("hide");return}b.classList.remove("hide");
+  var sa=appSA(),nf=window.NF_S==="on",pl=appPlat(),pts=APP.pts||APP_PTS,s1="",s2="",cl="";
+  if(sa)s1="<span class='apd'>"+APP_OK+"Done</span>";
+  else if(APP_PROMPT)s1="<button type='button' class='apb' id='apInst'>Install app</button>";
+  else if(pl==="ios")s1="<span class='aph'>In Safari tap <b>Share</b>, then <b>Add to Home Screen</b>, then <b>Add</b>.</span>";
+  else s1="<span class='aph'>Open your browser menu and tap <b>Install app</b> or <b>Add to Home screen</b>.</span>";
+  if(nf)s2="<span class='apd'>"+APP_OK+"Done</span>";
+  else if(sa&&window.NF_S!=="blocked")s2="<button type='button' class='apb' id='apNf'>Turn on</button>";
+  else if(window.NF_S==="blocked")s2="<span class='aph'>Notifications are blocked. Allow them in your phone settings.</span>";
+  else s2="<span class='aph'>Do this inside the app.</span>";
+  if(APP.claimed)cl="<div class='apc done'>"+APP_OK+"<b>+"+pts+" points claimed</b></div>";
+  else if(sa&&nf)cl="<button type='button' class='apgo' id='apClaim'>Claim +"+pts+" points</button><p class='fmsg' id='apMsg'></p>";
+  else cl="<p class='apn'>When both steps are done, open the <b>Midnight SL</b> app from your Home Screen and claim your points here.</p>";
+  b.innerHTML="<div class='task'><div class='ttab'>"+APP_PH+"Task \u00b7 Get the app<span class='c'>+"+pts+"</span></div><div class='tbody glowbox apbody"+(APP.claimed?" apall":"")+"'>"
+   +"<p class='aptl'>"+(APP.claimed?"Thanks for getting the app. You'll hear about new tasks first.":"Add Midnight SL to your Home Screen and turn on notifications. Play full-screen and never miss a new task.")+"</p>"
+   +(APP.claimed?"":"<div class='aps"+(sa?" ok":"")+"'><i>1</i><div><b>Add the app</b>"+s1+"</div></div>"
+   +"<div class='aps"+(nf?" ok":"")+"'><i>2</i><div><b>Turn on notifications</b>"+s2+"</div></div>")+cl+"</div></div>";
+  var x=$("apInst");if(x)x.onclick=async function(){if(!APP_PROMPT)return;APP_PROMPT.prompt();try{await APP_PROMPT.userChoice}catch(e){}APP_PROMPT=null;renderApp()};
+  x=$("apNf");if(x)x.onclick=function(){nfOn()};
+  x=$("apClaim");if(x)x.onclick=async function(){x.disabled=true;x.textContent="Claiming\u2026";try{await sb.rpc("app_ping",{p_platform:appPlat()})}catch(e){}
+    var r=await sb.rpc("app_claim");if(r.error){x.disabled=false;x.textContent="Claim +"+pts+" points";var m=r.error.message||"";say("apMsg",/notif/.test(m)?"Turn on notifications in the app first.":/app/.test(m)?"Open the Midnight SL app from your Home Screen to claim.":/already/.test(m)?"You already claimed this.":/season/.test(m)?"Season 1 has ended.":"Could not claim. Try again.");return}
+    APP.claimed=true;renderApp();try{loadStats()}catch(e){}}}
 function nfState(){if(!("serviceWorker" in navigator)||!("Notification" in window))return "nosup";var ios=/iPhone|iPad|iPod/.test(navigator.userAgent),sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(ios&&!sa)return "ios";if(!("PushManager" in window))return "nosup";if(Notification.permission==="denied")return "blocked";return "off"}
 var NF_SIZE="c",NF_FN="https://pesyetsbbjmprpwpdvze.supabase.co/functions/v1/send-push";
 var NF_HOME=null;
 function nfPlace(){var b=$("nfc"),w=document.querySelector(".wtxt");if(!b||!w)return;if(!NF_HOME){NF_HOME=document.createComment("nfc");b.parentNode.insertBefore(NF_HOME,b)}
   var who=$("who");if(who&&b.previousSibling!==who)who.parentNode.insertBefore(b,who.nextSibling);b.classList.add("nfp")}
 addEventListener("resize",function(){try{nfPlace()}catch(e){}});
-function nfRender(s){var b=$("nfc");if(!b)return;s=s||nfState();if(s==="nosup"||GUEST||!USER){b.classList.add("hide");return}b.classList.remove("hide");b.className="nfc nf-"+s+" nz-"+NF_SIZE;
+function nfRender(s){var b=$("nfc");if(!b)return;s=s||nfState();window.NF_S=s;try{renderApp()}catch(e){}if(s==="nosup"||GUEST||!USER){b.classList.add("hide");return}b.classList.remove("hide");b.className="nfc nf-"+s+" nz-"+NF_SIZE;
   var h,p,btn="";
   if(s==="on"){h="Notifications are on";p="We\u2019ll tell you about new tasks and special tasks.";btn="<button type='button' class='nfb off' id='nfGo'>Turn off</button>"}
   else if(s==="ios"){h="Get notified on iPhone";p="First add the Quiz to your Home Screen: tap Share, then Add to Home Screen. Open it from there and turn notifications on.";}
