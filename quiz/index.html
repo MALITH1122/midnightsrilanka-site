@@ -1904,8 +1904,9 @@ function gmBgDraw(c){gmBgBuild();if(GM_BGC)c.drawImage(GM_BGC,0,0,GMW,GMH);
     for(var k=-12;k<=12;k++){c.beginPath();c.moveTo(GMW/2+k*14,hz);c.lineTo(GMW/2+k*GMW/7,GMH);c.stroke()}}}
 var GM_DECOY=["ring","ringdot","ringline","ring","ringdot","ringline","hex","diamond","square","star","triangle"];
 var GM_PLAN={1:{n:34,g:15,dt:19.5/34},2:{n:40,g:22,dt:19.5/40},3:{n:48,g:23,dt:17.5/48}},GM_TOT=60,GM_PPLAN={1:{n:15,g:6,dt:7.9/15},2:{n:16,g:9,dt:7.9/16},3:{n:20,g:10,dt:7.4/20}},GM_PTOT=25,GM_PSEC=25;
+function gmTimeline(pl,L,sec){var tl=[],d=gmDeck(pl);[1,2,3].forEach(function(l){var n=pl[l].n,s=(l-1)*L,e=l<3?l*L-.45:sec-3,st=(e-s)/n;for(var i=0;i<n;i++)tl.push({t:s+.15+i*st,lv:l,good:d[l].pop()})});return tl}
 function gmDeck(pl){var d={};[1,2,3].forEach(function(l){var a=[],P=pl[l];for(var i=0;i<P.n;i++)a.push(i<P.g);for(var j=a.length-1;j>0;j--){var k=Math.random()*(j+1)|0,x=a[j];a[j]=a[k];a[k]=x}d[l]=a});return d}
-function gmSpawn(el){var R=GMR,lv=el>=2*R.L?3:el>=R.L?2:1,dk=null;for(var dl=1;dl<=lv;dl++){if(R.deck[dl].length){dk=R.deck[dl];break}}if(!dk)return;var good=dk.pop(),sym=lv===1?true:lv===2?false:Math.random()<.5,w,h,label="",shape="";
+function gmSpawn(el,lv,good){var R=GMR,sym=lv===1?true:lv===2?false:Math.random()<.5,w,h,label="",shape="";
   if(sym){w=h=lv===1?50:54;if(!good)shape=GM_DECOY[Math.random()*GM_DECOY.length|0]}
   else{var L=good?GM_YES:GM_NO;label=L[Math.random()*L.length|0];GMX.font="500 15px Outfit,sans-serif";w=Math.min(GMW*.6,GMX.measureText(label).width+36);h=42}
   var x=12+Math.random()*(GMW-w-24);for(var k=0;k<8&&R.items.some(function(o){return o.y<h*2.2&&x<o.bx+o.w+8&&x+w+8>o.bx});k++)x=12+Math.random()*(GMW-w-24);
@@ -1914,11 +1915,11 @@ function gmSpawn(el){var R=GMR,lv=el>=2*R.L?3:el>=R.L?2:1,dk=null;for(var dl=1;d
   R.items.forEach(function(o){if(x<o.bx+o.w+8&&x+w+8>o.bx&&o.v<v&&o.y<GMH*.9)o.v=v});
   if(good)R.gt=(R.gt||0)+1;R.items.push({good:good,sym:sym,shape:shape,label:label,w:w,h:h,x:x,bx:x,y:-h,v:v,amp:amp,f:1.7+Math.random()*1.3,ph:Math.random()*6.28})}
 function gmLv(lv){var r=$("gmR");if(!r)return;r.classList.toggle("gmpr",!!(GM_PR&&lv));var sm=innerWidth<640;r.textContent=(GM_PR&&lv?"Practice \u00b7 ":"")+(lv===1?(sm?"Level 1 \u00b7 Symbol":"Level 1 \u00b7 Midnight symbol"):lv===2?(sm?"Level 2 \u00b7 Words":"Level 2 \u00b7 Midnight words"):lv===3?(sm?"Level 3 \u00b7 Both":"Level 3 \u00b7 Symbols + words"):"3 levels \u00b7 1 minute");r.classList.remove("lvup");void r.offsetWidth;if(lv)r.classList.add("lvup")}
-function gmRun(play){gmSize();gmLv(1);var pr=GM_PR;GMR={pr:pr,pl:pr?GM_PPLAN:GM_PLAN,sec:pr?GM_PSEC:GM_SEC,L:pr?25/3:20,tot:pr?GM_PTOT:GM_TOT,deck:gmDeck(pr?GM_PPLAN:GM_PLAN),id:play&&play.id,run:true,items:[],fx:[],score:0,sh:0,lk:0,wr:0,spawn:0,lv:1,ban:{a:"Level 1: find the Midnight symbol",b:"Look closely: some shapes look alike.",t:0},t0:performance.now(),last:performance.now()};
+function gmRun(play){gmSize();gmLv(1);var pr=GM_PR;GMR={pr:pr,pl:pr?GM_PPLAN:GM_PLAN,sec:pr?GM_PSEC:GM_SEC,L:pr?25/3:20,tot:pr?GM_PTOT:GM_TOT,ti:0,tl:gmTimeline(pr?GM_PPLAN:GM_PLAN,pr?25/3:20,pr?GM_PSEC:GM_SEC),id:play&&play.id,run:true,items:[],fx:[],score:0,sh:0,lk:0,wr:0,spawn:0,lv:1,ban:{a:"Level 1: find the Midnight symbol",b:"Look closely: some shapes look alike.",t:0},t0:performance.now(),last:performance.now()};
   requestAnimationFrame(gmLoop)}
 function gmLoop(now){var R=GMR;if(!R||!R.run)return;var dt=Math.min(.05,(now-R.last)/1000);R.last=now;if(R.paused){requestAnimationFrame(gmLoop);return}R.idle=(R.idle||0)+dt;if(R.idle>=GM_IDLE){gmPause("idle");requestAnimationFrame(gmLoop);return}R.el=(R.el||0)+dt;if(R.t0<now-1e6)R.el=Math.max(R.el,(now-R.t0)/1000);var el=R.el;
   var lv=el>=2*R.L?3:el>=R.L?2:1;if(lv!==R.lv){R.lv=lv;gmLv(lv);R.ban=lv===2?{a:"Level 2: Midnight words",b:"Tap only Midnight words.",t:0}:{a:"Level 3: symbols and words",b:"Both together, and faster.",t:0}}if(R.ban)R.ban.t+=dt;
-  R.spawn-=dt;if(R.spawn<=0){gmSpawn(el);R.spawn=R.pl[lv].dt}
+  while(R.ti<R.tl.length&&el>=R.tl[R.ti].t){var e=R.tl[R.ti++];gmSpawn(el,e.lv,e.good)}
   R.items.forEach(function(it){it.y+=it.v*dt;if(it.amp){it.ph+=it.f*dt;it.x=it.bx+Math.sin(it.ph)*it.amp}});
   R.items=R.items.filter(function(it){if(it.y>GMH){if(it.good){R.lk++;R.score--;R.fx.push({x:it.x+it.w/2,y:GMH-10,t:0,txt:"Missed \u22121",col:"#ff6b7d"})}return false}return true});
   R.fx.forEach(function(f){f.t+=dt});R.fx=R.fx.filter(function(f){return f.t<.6});gmDraw();
