@@ -272,6 +272,25 @@ span.pav{font-size:1.6rem!important}
 .mypts span{color:var(--mute);font-size:.9rem}
 .prog{height:4px;background:#262626;border-radius:4px;overflow:hidden;margin-bottom:6px}
 .prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+#agov{position:fixed;inset:0;z-index:9999;background:rgba(3,3,10,.72);display:none;align-items:flex-start;justify-content:center;padding:70px 16px 0}#agov.on{display:flex}
+#agov .agbox{position:relative;width:100%;max-width:380px;background:#14132b;border:1px solid rgba(160,120,255,.4);border-radius:20px;padding:20px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#agov .agx{position:absolute;top:8px;right:10px;font:inherit;font-size:1.6rem;line-height:1;background:none;border:0;color:#aaa;cursor:pointer;padding:4px 8px}
+#agov .agk{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8ff0c8}#agov h3{margin:4px 0 12px;font-size:1.2rem;font-weight:500}
+#agov p{margin:12px 0 0;font-size:.88rem;color:#b9bcd2}#agov p b{color:#fff;font-weight:500}
+#agov .agpic{background:#0b0b18;border:1px solid #2b2950;border-radius:14px;padding:14px}
+#agov .agnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}#agov .agnav .apgo{width:auto;margin:0;padding:10px 22px}
+#agov .hl{color:#fff;box-shadow:0 0 0 2px #7ff0b5,0 0 18px rgba(63,210,139,.6);border-radius:10px;animation:agp 1.4s ease-in-out infinite}
+@keyframes agp{50%{box-shadow:0 0 0 2px #7ff0b5,0 0 4px rgba(63,210,139,.2)}}
+#agov .agbar{display:flex;justify-content:space-between;align-items:center;background:#1d1c33;border-radius:12px;padding:8px 10px}
+#agov .agi{width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:#5d8dff;font-size:1.6rem}#agov .agi svg{width:22px;height:22px}
+#agov .agsheet{background:#1d1c33;border-radius:12px;overflow:hidden}#agov .agrow{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;font-size:.88rem;color:#cfd2e6;border-bottom:1px solid #2b2950}
+#agov .agrow:last-child{border-bottom:0}#agov .agrow span{width:20px;height:20px}#agov .agrow svg{width:20px;height:20px}#agov .agrow.hl{border-radius:8px;margin:2px}
+#agov .agtop{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:#5d8dff;padding:4px 2px 12px}#agov .agtop b{color:#fff;font-weight:500}#agov .agtop .hl{padding:3px 10px;font-weight:600;color:#5d8dff}
+#agov .agapp{display:flex;align-items:center;gap:12px;background:#1d1c33;border-radius:12px;padding:10px}#agov .agapp img{width:48px;height:48px;border-radius:12px}#agov .agapp b{display:block;font-weight:500}#agov .agapp small{color:#8a8ea8}
+#agov .agarrow{position:fixed;left:50%;bottom:14px;width:46px;height:46px;margin-left:-23px;color:#7ff0b5;filter:drop-shadow(0 0 10px rgba(63,210,139,.8));animation:agb 1s ease-in-out infinite}
+@keyframes agb{50%{transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){#agov .hl,#agov .agarrow{animation:none}}
+.aps .apb+.aph{margin-top:2px}
 .apt{margin-top:18px}.apt.hide{display:none}
 .apbody .aptl{margin:0 0 12px;color:var(--mute,#a7abc4);font-size:.92rem}
 .aps{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
@@ -1805,7 +1824,7 @@ function renderApp(){var b=$("apt");if(!b)return;if(GUEST||!USER||!APP.loaded||A
   var sa=appSA(),nf=window.NF_S==="on",pl=appPlat(),pts=APP.pts||APP_PTS,s1="",s2="",cl="";
   if(sa)s1="<span class='apd'>"+APP_OK+"Done</span>";
   else if(APP_PROMPT)s1="<button type='button' class='apb' id='apInst'>Install app</button>";
-  else if(pl==="ios")s1="<span class='aph'>In Safari tap <b>Share</b>, then <b>Add to Home Screen</b>, then <b>Add</b>.</span>";
+  else if(pl==="ios")s1="<button type='button' class='apb' id='apHow'>Show me how</button><span class='aph'>In Safari tap <b>Share</b>, then <b>Add to Home Screen</b>, then <b>Add</b>.</span>";
   else s1="<span class='aph'>Open your browser menu and tap <b>Install app</b> or <b>Add to Home screen</b>.</span>";
   if(nf)s2="<span class='apd'>"+APP_OK+"Done</span>";
   else if(sa&&window.NF_S!=="blocked")s2="<button type='button' class='apb' id='apNf'>Turn on</button>";
@@ -1819,10 +1838,24 @@ function renderApp(){var b=$("apt");if(!b)return;if(GUEST||!USER||!APP.loaded||A
    +(APP.claimed?"":"<div class='aps"+(sa?" ok":"")+"'><i>1</i><div><b>Add the app</b>"+s1+"</div></div>"
    +"<div class='aps"+(nf?" ok":"")+"'><i>2</i><div><b>Turn on notifications</b>"+s2+"</div></div>")+cl+"</div></div>";
   var x=$("apInst");if(x)x.onclick=async function(){if(!APP_PROMPT)return;APP_PROMPT.prompt();try{await APP_PROMPT.userChoice}catch(e){}APP_PROMPT=null;renderApp()};
-  x=$("apNf");if(x)x.onclick=function(){nfOn()};
+  x=$("apNf");if(x)x.onclick=function(){nfOn()};x=$("apHow");if(x)x.onclick=function(){appGuide(0)};
   x=$("apClaim");if(x)x.onclick=async function(){x.disabled=true;x.textContent="Claiming\u2026";try{await sb.rpc("app_ping",{p_platform:appPlat()})}catch(e){}
     var r=await sb.rpc("app_claim");if(r.error){x.disabled=false;x.textContent="Claim +"+pts+" points";var m=r.error.message||"";say("apMsg",/notif/.test(m)?"Turn on notifications in the app first.":/app/.test(m)?"Open the Midnight SL app from your Home Screen to claim.":/already/.test(m)?"You already claimed this.":/season/.test(m)?"Season 1 has ended.":"Could not claim. Try again.");return}
     APP.claimed=true;renderApp();try{loadStats()}catch(e){}}}
+
+/* iPhone: picture guide for Add to Home Screen (Apple allows no button for this) */
+var AG_SHARE="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v12M7.5 7.5L12 3l4.5 4.5'/><path d='M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1'/></svg>";
+var AG_PLUS="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><rect x='3.5' y='3.5' width='17' height='17' rx='4'/><path d='M12 8v8M8 12h8'/></svg>";
+function agPic(i){
+  if(i===0)return "<div class='agbar'><span class='agi'>&lsaquo;</span><span class='agi'>&rsaquo;</span><span class='agi hl'>"+AG_SHARE+"</span><span class='agi'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M5 4h14v16l-7-4-7 4z'/></svg></span><span class='agi'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='4' y='4' width='12' height='12' rx='2'/><rect x='8' y='8' width='12' height='12' rx='2'/></svg></span></div>";
+  if(i===1)return "<div class='agsheet'><div class='agrow'>Copy<span></span></div><div class='agrow'>Add to Reading List<span></span></div><div class='agrow'>Add Bookmark<span></span></div><div class='agrow hl'>Add to Home Screen<span>"+AG_PLUS+"</span></div><div class='agrow'>Find on Page<span></span></div></div>";
+  return "<div class='agadd'><div class='agtop'><span>Cancel</span><b>Add to Home Screen</b><span class='hl'>Add</span></div><div class='agapp'><img src='/assets/icons/icon-192.png' alt=''><div><b>Midnight SL</b><small>midnightsrilanka.xyz</small></div></div></div>"}
+var AG_T=["Tap the Share button","Tap \u201cAdd to Home Screen\u201d","Tap \u201cAdd\u201d"],
+    AG_P=["It\u2019s the square with an arrow, in Safari\u2019s bar at the bottom of the screen (on iPad: top right).","Scroll down the list a little if you don\u2019t see it.","Then open <b>Midnight SL</b> from your Home Screen, turn on notifications and claim your points."];
+function appGuide(i){var o=$("agov");if(!o){o=document.createElement("div");o.id="agov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");document.body.appendChild(o)}
+  o.innerHTML="<div class='agbox'><button type='button' class='agx' id='agX' aria-label='Close'>&times;</button><div class='agk'>Step "+(i+1)+" of 3</div><h3>"+AG_T[i]+"</h3><div class='agpic'>"+agPic(i)+"</div><p>"+AG_P[i]+"</p><div class='agnav'>"+(i>0?"<button type='button' class='apb' id='agB'>Back</button>":"<span></span>")+"<button type='button' class='apgo' id='agN'>"+(i<2?"Next":"Got it")+"</button></div></div>"+(i===0?"<div class='agarrow' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4v15M6 13l6 6 6-6'/></svg></div>":"");
+  o.classList.add("on");$("agX").onclick=function(){o.classList.remove("on")};o.onclick=function(e){if(e.target===o)o.classList.remove("on")};
+  $("agN").onclick=function(){if(i<2)appGuide(i+1);else o.classList.remove("on")};var bb=$("agB");if(bb)bb.onclick=function(){appGuide(i-1)}}
 function nfState(){if(!("serviceWorker" in navigator)||!("Notification" in window))return "nosup";var ios=/iPhone|iPad|iPod/.test(navigator.userAgent),sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(ios&&!sa)return "ios";if(!("PushManager" in window))return "nosup";if(Notification.permission==="denied")return "blocked";return "off"}
 var NF_SIZE="c",NF_FN="https://pesyetsbbjmprpwpdvze.supabase.co/functions/v1/send-push";
 var NF_HOME=null;
