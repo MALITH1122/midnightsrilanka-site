@@ -1819,7 +1819,7 @@ function renderGameCard(){var b=$("gmo");if(!b)return;if(!GM_ON||!QUIZ_OPEN||GUE
   var g=GM||{played:false};if(g.mode==="off"){b.classList.add("hide");return}
   if(g.played&&!(g.test&&g.can_play)){gmDone(g);return}
   gmIntro();
-  if(g.can_play===false){["gmStart"].forEach(function(id){var x=$(id);if(x){x.disabled=true;x.classList.add("gmoff")}});var n=document.createElement("p");n.className="gmtst";n.innerHTML="<b>Practice is open!</b> The scored game opens soon. Try the practice round now.";$("gmOv").appendChild(n)}
+  if(g.can_play===false){["gmStart"].forEach(function(id){var x=$(id);if(x){x.disabled=true;x.classList.add("gmoff")}});var n=document.createElement("p");n.className="gmtst";n.innerHTML="<b>Practice is open!</b> The scored game opens "+(g.opens_at?"at "+new Date(g.opens_at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+(new Date(g.opens_at).toDateString()===new Date().toDateString()?" today":" tonight"):"soon")+". Try the practice round now.";var ms=g.opens_at?new Date(g.opens_at)-Date.now():0;if(ms>0&&ms<864e5){clearTimeout(window.GM_OT);window.GM_OT=setTimeout(loadGame,ms+2000)}$("gmOv").appendChild(n)}
   else if(g.mode==="test"){var n2=document.createElement("p");n2.className="gmtst gmtst2";n2.innerHTML="<b>Test mode</b> \u00b7 only admins can play \u00b7 no points are added"+(g.played?" \u00b7 last test: "+g.points+" / "+(g.total||60):"");$("gmOv").insertBefore(n2,$("gmOv").firstChild)}}
 
 var GM_NT=null;
