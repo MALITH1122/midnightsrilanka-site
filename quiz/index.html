@@ -291,7 +291,7 @@ span.pav{font-size:1.6rem!important}
 @keyframes agb{50%{transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){#agov .hl,#agov .agarrow{animation:none}}
 .aps .apb+.aph{margin-top:2px}
-.apt{margin-top:18px}.apt.hide{display:none}
+.apt{margin-top:18px}.apbody .aptl b{color:#fff;font-weight:500}.apqr{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:#8ff0c8;margin-top:4px}.apqr svg{width:18px;height:18px}.apt.hide{display:none}
 .apbody .aptl{margin:0 0 12px;color:var(--mute,#a7abc4);font-size:.92rem}
 .aps{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
 .aps>i{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.8rem;font-weight:600;background:rgba(255,255,255,.08);color:#cfd2e6}
@@ -1813,7 +1813,7 @@ var NF_BELL="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-w
 /* App task: add the app + turn on notifications = +50 */
 var APP={claimed:false,loaded:false},APP_PROMPT=null,APP_PTS=50;
 function appSA(){return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}
-function appPlat(){var u=navigator.userAgent;return /iPhone|iPad|iPod/.test(u)?"ios":/Android/i.test(u)?"android":"desktop"}
+function appPlat(){var u=navigator.userAgent;return /iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"ios":/Android/i.test(u)?"android":"desktop"}
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();APP_PROMPT=e;try{renderApp()}catch(x){}});
 addEventListener("appinstalled",function(){APP_PROMPT=null;try{renderApp()}catch(x){}});
 async function appLoad(){if(GUEST||!USER)return;if(appSA()){try{await sb.rpc("app_ping",{p_platform:appPlat()})}catch(e){}}
@@ -1822,6 +1822,7 @@ var APP_OK="<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12.5l4.2 4.2
 var APP_PH="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><rect x='6.5' y='2.5' width='11' height='19' rx='2.5'/><path d='M10.5 18.5h3'/></svg>";
 function renderApp(){var b=$("apt");if(!b)return;if(GUEST||!USER||!APP.loaded||APP.open===false&&!APP.claimed){b.classList.add("hide");return}b.classList.remove("hide");
   var sa=appSA(),nf=window.NF_S==="on",pl=appPlat(),pts=APP.pts||APP_PTS,s1="",s2="",cl="";
+  if(pl==="desktop"&&!APP.claimed){b.innerHTML="<div class='task'><div class='ttab'>"+APP_PH+"Task \u00b7 Get the app<span class='c'>+"+pts+"</span></div><div class='tbody glowbox apbody'><p class='aptl'>This task is for phones. Open <b>midnightsrilanka.xyz/quiz</b> on your phone, add the app to your Home Screen, turn on notifications and claim <b>+"+pts+"</b> there.</p><div class='apqr'>"+APP_PH+"<span>Android and iPhone</span></div></div></div>";return}
   if(sa)s1="<span class='apd'>"+APP_OK+"Done</span>";
   else if(APP_PROMPT)s1="<button type='button' class='apb' id='apInst'>Install app</button>";
   else if(pl==="ios")s1="<button type='button' class='apb' id='apHow'>Show me how</button><span class='aph'>In Safari tap <b>Share</b>, then <b>Add to Home Screen</b>, then <b>Add</b>.</span>";
@@ -1840,7 +1841,7 @@ function renderApp(){var b=$("apt");if(!b)return;if(GUEST||!USER||!APP.loaded||A
   var x=$("apInst");if(x)x.onclick=async function(){if(!APP_PROMPT)return;APP_PROMPT.prompt();try{await APP_PROMPT.userChoice}catch(e){}APP_PROMPT=null;renderApp()};
   x=$("apNf");if(x)x.onclick=function(){nfOn()};x=$("apHow");if(x)x.onclick=function(){appGuide(0)};
   x=$("apClaim");if(x)x.onclick=async function(){x.disabled=true;x.textContent="Claiming\u2026";try{await sb.rpc("app_ping",{p_platform:appPlat()})}catch(e){}
-    var r=await sb.rpc("app_claim");if(r.error){x.disabled=false;x.textContent="Claim +"+pts+" points";var m=r.error.message||"";say("apMsg",/notif/.test(m)?"Turn on notifications in the app first.":/app/.test(m)?"Open the Midnight SL app from your Home Screen to claim.":/already/.test(m)?"You already claimed this.":/season/.test(m)?"Season 1 has ended.":"Could not claim. Try again.");return}
+    var r=await sb.rpc("app_claim");if(r.error){x.disabled=false;x.textContent="Claim +"+pts+" points";var m=r.error.message||"";say("apMsg",/phone only/.test(m)?(/notif/.test(m)?"Turn on notifications on this phone first.":"Open the app on your phone to claim."):/notif/.test(m)?"Turn on notifications in the app first.":/app/.test(m)?"Open the Midnight SL app from your Home Screen to claim.":/already/.test(m)?"You already claimed this.":/season/.test(m)?"Season 1 has ended.":"Could not claim. Try again.");return}
     APP.claimed=true;renderApp();try{loadStats()}catch(e){}}}
 
 /* iPhone: picture guide for Add to Home Screen (Apple allows no button for this) */
@@ -1877,7 +1878,7 @@ function nfRender(s){var b=$("nfc");if(!b)return;s=s||nfState();window.NF_S=s;tr
   var g=$("nfGo");if(g)g.onclick=s==="on"?nfOff:s==="ios"?function(){say("nfMsg","On iPhone, add the Quiz to your Home Screen (Share, then Add to Home Screen), open it from there and turn notifications on.")}:nfOn;nfPlace()}
 function nfB64(s){var b=atob((s+"===".slice((s.length+3)%4)).replace(/-/g,"+").replace(/_/g,"/")),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 async function nfKey(){var r=await sb.rpc("push_public_key");if(!r.error&&r.data)return r.data;var f=await fetch(NF_FN);var j=await f.json();return j.key}
-async function nfSave(sub){var j=sub.toJSON();var r=await sb.rpc("push_save",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});return !r.error}
+async function nfSave(sub){var j=sub.toJSON();var r=await sb.rpc("push_save",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_platform:(typeof appPlat==="function"?appPlat():null)});return !r.error}
 async function nfSync(){var s=nfState();if(s==="off"&&Notification.permission==="granted"){try{var reg=await navigator.serviceWorker.getRegistration("/");var sub=reg&&await reg.pushManager.getSubscription();if(sub){s="on";nfSave(sub)}}catch(e){}}nfRender(s)}
 async function nfOn(){var g=$("nfGo");if(g){g.disabled=true;g.textContent="Turning on\u2026"}
   try{var perm=await Notification.requestPermission();if(perm!=="granted"){nfRender(perm==="denied"?"blocked":"off");return}
