@@ -40,7 +40,7 @@ tr.isban td{opacity:.55}tr.isban td:last-child{opacity:1}
 .nqi{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
 .nqi b{display:block;font-weight:500}.nqi small{display:block;color:#8a8a9a;font-size:.8rem}.nqt{display:block;font-size:.75rem;color:#8ff0c8;margin-bottom:2px}
 .nqi.done{opacity:.6}.nqi.done .nqt{color:#8a8a9a}.nqe{color:#8a8a9a;font-size:.85rem;margin:0 0 8px}
-.sxrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;align-items:start}
+.thc{display:block;font-size:.7rem;font-weight:400;color:#8a8a9a;margin-top:2px;white-space:nowrap}.sxrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;align-items:start}
 .sec.sx{margin-top:0;padding:0;overflow:hidden}.sec.sx:not(.closed){grid-column:1/-1}
 .sxh{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;cursor:pointer}
 .sxh b{display:block;font-size:1rem;font-weight:500;color:#fff}.sxh small{display:block;font-size:.78rem;color:#8a8a9a;margin-top:2px}
@@ -139,7 +139,7 @@ td.inv b,td.inv{font-variant-numeric:tabular-nums}td.inv.on{color:#4ade80;font-w
     </div>
     <div class="topact" style="margin-top:26px"><h2>Players</h2><button class="b danger" id="resetAll">Reset ALL points</button></div>
     <div class="bar"><input id="q" type="search" placeholder="Search name, X, Telegram or Discord…" aria-label="Search players"><label><input type="checkbox" id="onlyPts"> Only players with points</label><label><input type="checkbox" id="onlyNew"> Only new Discord accounts</label><label><input type="checkbox" id="onlyPerfect"> Only all 6 topics, all correct</label><button class="b alt" id="copyTg">Copy Telegram list</button><button class="b" id="csv">Download CSV</button></div>
-    <div class="tw"><table><thead><tr><th>#</th><th>Name</th><th class="n">Quiz</th><th class="n">X tasks</th><th class="n">Accounts</th><th class="n">Invites</th><th class="n">Role</th><th class="n">Daily</th><th class="n">Tap game today</th><th class="n">Bonus</th><th class="n">Total</th><th class="n">Topics done</th><th class="n">Invitees</th><th>Contacts</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>#</th><th>Name</th><th class="n">Quiz<small class="thc" id="th_q"></small></th><th class="n">X tasks<small class="thc" id="th_x"></small></th><th class="n">Accounts<small class="thc" id="th_acc"></small></th><th class="n">Invites<small class="thc" id="th_inv"></small></th><th class="n">Role<small class="thc" id="th_role"></small></th><th class="n">Daily<small class="thc" id="th_daily"></small></th><th class="n">Tap game today<small class="thc" id="th_tap"></small></th><th class="n">Bonus</th><th class="n">Total</th><th class="n">Topics done</th><th class="n">Invitees</th><th>Contacts</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
   </div>
 </div>
 <div id="toast"></div>
@@ -160,7 +160,11 @@ function handle(v,url){if(!v){var s=document.createElement("span");s.className="
   if(!url){return document.createTextNode(v)}var a=document.createElement("a");a.href=url+encodeURIComponent(v);a.target="_blank";a.rel="noopener";a.textContent="@"+v;return a}
 function fd(d){return new Date(d).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"})}
 function ago(d){if(!d)return "\u2013";var days=Math.floor((Date.now()-new Date(d))/864e5);if(days<1)return "today";if(days<60)return days+(days===1?" day":" days");var m=Math.floor(days/30.44);if(m<24)return m+" months";return Math.floor(days/365.25)+" years"}
-function render(){
+function thCounts(){var P=ALL.filter(function(r){return !r.is_admin}),n=P.length;function c(f){return P.filter(f).length+"/"+n}
+  var m={q:c(function(r){return (r.topics||0)>0}),x:c(function(r){return (r.c_x||0)>0}),acc:c(function(r){return ((r.c_connect||0)+(r.c_app||0))>0}),inv:c(function(r){return (r.c_ref||0)>0}),
+    role:c(function(r){return (r.c_role||0)>0}),daily:c(function(r){return ((r.c_streak||0)+(r.c_spin||0)+(r.c_game||0))>0}),tap:c(function(r){return r.game_today!=null})};
+  Object.keys(m).forEach(function(k){var e=$("th_"+k);if(e)e.textContent="("+m[k]+")"})}
+function render(){try{thCounts()}catch(e){}
   var q=$("q").value.trim().toLowerCase(),only=$("onlyPts").checked,tb=$("rows");tb.textContent="";var rank=0;
   ALL.filter(function(r){return r.is_admin}).concat(ALL.filter(function(r){return !r.is_admin})).forEach(function(r){
     if(only&&!r.total&&!r.is_admin)return;if($("onlyNew")&&$("onlyNew").checked&&!r.discord_new)return;var perfect=(r.perfect_topics||0)>=6;if($("onlyPerfect")&&$("onlyPerfect").checked&&!perfect)return;
