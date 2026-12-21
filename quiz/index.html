@@ -411,7 +411,7 @@ main{padding-bottom:20px}
 .rs .bt{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
 .rbtn{padding:8px 14px;border-radius:999px;font:inherit;font-size:.86rem;white-space:nowrap;cursor:pointer;border:1px solid #fff;background:#fff;color:#000;text-decoration:none;display:inline-block}
 .rbtn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}.rbtn.alt:hover{border-color:#fff}.rbtn:disabled{opacity:.5;cursor:default}
-.req .rmsg{margin:8px 0 0;color:#c9c6e6;font-size:.88rem;min-height:0}.req .rmsg:empty{display:none}
+.req .rmsg{margin:8px 0 0;color:#c9c6e6;font-size:.88rem;min-height:0}.req .rmsg:empty{display:none}.tgalt{display:block;margin-top:6px;padding:0;background:none;border:0;color:#9fb4ff;font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.tgalt:hover{color:#fff}
 .req.flash{animation:rqf 1.2s}@keyframes rqf{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px #8b9bff}}
 .connrow{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .cchip{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 8px;border:1px solid rgba(74,222,128,.35);background:rgba(34,197,94,.08);border-radius:999px;font-size:.84rem;color:#d7f5e1}
@@ -1701,7 +1701,7 @@ function setTelegram(v,ok){var i=$("pmTg");
   $("pmTgOk").classList.toggle("hide",!ok);$("pmTgConn").classList.toggle("hide",!!ok);$("pmTgConn").disabled=false;if(!ok)loadTgWidget()}
 try{document.body.appendChild($("next"))}catch(e){}
 var TG_BOT_ID=9097591836;
-function tgRedirect(){if(!window.INAPP)return false;
+function tgRedirect(force){if(!window.INAPP&&!force)return false;
   location.href="https://oauth.telegram.org/auth?bot_id="+TG_BOT_ID+"&origin="+encodeURIComponent(location.origin)+"&request_access=&return_to="+encodeURIComponent(location.origin+"/quiz/"+location.search);return true}
 (function(){var h=location.hash||"";if(h.indexOf("#tgAuthResult=")!==0)return;
   var raw=h.slice(14).replace(/-/g,"+").replace(/_/g,"/");while(raw.length%4)raw+="=";
@@ -1711,12 +1711,13 @@ function tgRedirect(){if(!window.INAPP)return false;
   var tries=0;(function go(){tries++;sb.auth.getSession().then(function(r){if(r.data&&r.data.session){onTelegramAuth(user).then(function(){var m=$("pmMsg").textContent;if(m){say("reqMsg",m)}})}else if(tries<20)setTimeout(go,500)})})();
 })();
 function loadTgWidget(){if(window.Telegram&&Telegram.Login||document.getElementById("tgjs"))return;var sc=document.createElement("script");sc.id="tgjs";sc.async=true;sc.onerror=function(){sc.remove()};sc.onload=function(){["pmMsg","reqMsg"].forEach(function(i){var m=$(i);if(m&&/still loading/.test(m.textContent))say(i,"Telegram is ready. Tap Connect again.")})};sc.src="https://telegram.org/js/telegram-widget.js?22";document.head.appendChild(sc)}
+function tgAlt(id){var m=$(id);if(!m||window.INAPP)return;var b=document.createElement("button");b.type="button";b.className="tgalt";b.textContent="Didn\u2019t open? Connect here instead";b.onclick=function(){say(id,"Opening Telegram\u2026");tgRedirect(true)};m.appendChild(b)}
 loadTgWidget();
 $("pmTgConn").onclick=function(){
   if(window.INAPP&&tgRedirect()){say("pmMsg","Opening Telegram\u2026");return}
   if(!(window.Telegram&&Telegram.Login)){say("pmMsg","Telegram is still loading. Try again in a moment.");loadTgWidget();return}
-  var b=this;b.disabled=true;say("pmMsg","Opening Telegram\u2026");
-  Telegram.Login.auth({bot_id:TG_BOT_ID,request_access:false},function(user){b.disabled=false;if(!user){say("pmMsg","Telegram login was cancelled.");return}onTelegramAuth(user)});
+  var b=this;b.disabled=true;say("pmMsg","Opening Telegram\u2026");tgAlt("pmMsg");setTimeout(function(){b.disabled=false},4000);
+  Telegram.Login.auth({bot_id:TG_BOT_ID,request_access:false},function(user){b.disabled=false;if(!user){say("pmMsg","Telegram login was cancelled.");tgAlt("pmMsg");return}onTelegramAuth(user)});
 };
 window.onTelegramAuth=async function(user){
   say("pmMsg","Connecting Telegram\u2026");
@@ -2198,8 +2199,8 @@ $("rDc").onclick=async function(){var b=this;b.disabled=true;say("reqMsg","Openi
 $("rTg").onclick=function(){if(CONTACTS&&CONTACTS.telegram_verified){communityCheck(false,true);return}
   if(window.INAPP){say("reqMsg","Opening Telegram\u2026");tgRedirect();return}
   if(!(window.Telegram&&Telegram.Login)){say("reqMsg","Telegram is still loading. Try again in a moment.");loadTgWidget();return}
-  say("reqMsg","Opening Telegram\u2026");
-  Telegram.Login.auth({bot_id:TG_BOT_ID,request_access:false},function(user){if(!user){say("reqMsg","Telegram login was cancelled.");return}say("reqMsg","");onTelegramAuth(user)})};
+  say("reqMsg","Opening Telegram\u2026");tgAlt("reqMsg");
+  Telegram.Login.auth({bot_id:TG_BOT_ID,request_access:false},function(user){if(!user){say("reqMsg","Telegram login was cancelled.");tgAlt("reqMsg");return}say("reqMsg","");onTelegramAuth(user)})};
 var CHK=false;
 async function communityCheck(auto,manual){
   if(!V2||!USER||CHK)return;
