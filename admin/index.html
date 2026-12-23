@@ -110,6 +110,7 @@ body.lt .cp:hover{color:#12131a}body.lt .msg{color:#3a3d4a}body.lt .msg a{color:
 .lb5{margin:0;padding:0}.lb5 li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);list-style:none;font-size:.95rem}.lb5 li:last-child{border:0}.lb5 li b{font-weight:600}.lb5 li em{font-style:normal;color:var(--mute);margin-right:10px}
 @media (max-width:1100px){.kp{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:1fr}}@media (max-width:600px){.kp{grid-template-columns:1fr 1fr}.pb{grid-template-columns:110px 1fr 56px}.ovtop{margin:0 0 14px;justify-content:flex-start;flex-wrap:wrap}}
 </style>
+<script>window.GTOT=Date.now()>=Date.parse("2026-12-24T00:00:00+05:30")?50:60</script>
 </head>
 <body class="lt">
 <div class="ad">
@@ -216,7 +217,7 @@ function render(){try{thCounts()}catch(e){}
     pc(r.c_ref,[["Friends",(r.c_ref||0)-(r.c_ref_joined||0)],["Joined bonus",r.c_ref_joined]]);
     pc(r.c_role,r.c_role&&r.discord_role?[[String(r.discord_role).replace(/^./,function(c){return c.toUpperCase()}),""]]:[]);
     pc((r.c_streak||0)+(r.c_spin||0)+(r.c_game||0),[["Check-in",r.c_streak],["Spin",r.c_spin],["Game",r.c_game]]);
-    var gt=r.game_today,gc=cell(tr,gt==null?"\u2013":gt===-999?"Not finished":gt+" / 60","n");if(gt!=null&&gt>=60)gc.style.color="#3fd28b";if(gt===-999||gt==null)gc.style.color="#8a8a9a";
+    var gt=r.game_today,gc=cell(tr,gt==null?"\u2013":gt===-999?"Not finished":gt+" / "+GTOT,"n");if(gt!=null&&gt>=GTOT)gc.style.color="#3fd28b";if(gt===-999||gt==null)gc.style.color="#8a8a9a";
     cell(tr,r.bonus?(r.bonus>0?"+":"")+fmt(r.bonus):"\u2013","n");cell(tr,fmt(r.total),"n tot");
     var tdc=cell(tr,(r.topics||0)+" / 7","n");if(r.answered){var ca=document.createElement("div");ca.className="sub";ca.textContent="All correct: "+(r.perfect_topics||0)+" / "+(r.topics||0)+" topics";ca.title=r.correct+" of "+r.answered+" answers right";tdc.appendChild(ca)}if(r.tracked){var lv=document.createElement("div");lv.className="sub";lv.textContent="Left page "+(r.leaves||0)+"\u00d7 \u00b7 avg "+Math.round((r.avg_ms||0)/100)/10+"s";lv.title="Tracked on "+r.tracked+" answers (from 11 Dec, 10 PM)";if((r.leaves||0)>=3)lv.style.color="#ff9fb2";tdc.appendChild(lv)}if(perfect){var pb=document.createElement("span");pb.className="perfb";pb.textContent="6/6 all correct";pb.title="Every answer right in all 6 topics";tdc.appendChild(pb)}
     var inv=cell(tr,String(r.invitees||0),"n inv");inv.title="Friends who joined through this player's link and finished 3 topics";var ij=document.createElement("div");ij.className="sub";ij.textContent=(r.joined_via||0)+" joined";inv.appendChild(ij);if(r.invitees)inv.classList.add("on");
@@ -352,7 +353,7 @@ function draw(){if(typeof ALL==="undefined"||!ALL||!ALL.length||!OV)return;var P
   function c(fn){return P.filter(fn).length}
   var wk=s.slice(-7).reduce(function(a,x){return a+x.signups},0),pts=P.reduce(function(a,r){return a+(r.total||0)},0);
   var K=[["Players",f(n),"+"+wk+" this week",s.map(function(x){return x.signups}),"#4f46e5"],["Active today",f(s.length?s[s.length-1].active:0),"check-in, spin or game",last7.map(function(x){return x.active}),"#16a34a"],
-    ["Tap game today",f(OV.games),OV.game_avg!=null?"avg "+OV.game_avg+" / 60":"no games yet",last7.map(function(x){return x.games}),"#4f46e5"],["Notifications on",f(OV.notif_users),"players",last7.map(function(x){return x.notif}),"#16a34a"],
+    ["Tap game today",f(OV.games),OV.game_avg!=null?"avg "+OV.game_avg+" / "+GTOT:"no games yet",last7.map(function(x){return x.games}),"#4f46e5"],["Notifications on",f(OV.notif_users),"players",last7.map(function(x){return x.notif}),"#16a34a"],
     ["App users",f(OV.app_users),f(OV.app_claimed)+" claimed +50",last7.map(function(x){return x.app}),"#4f46e5"],["Points given",f(pts),"all players",s.map(function(x,i){return i+1}),"#16a34a"]];
   $("ovK").innerHTML=K.map(function(k){return "<div class='oc'><span>"+k[0]+"</span><b>"+k[1]+"</b><small>"+k[2]+"</small>"+sp(k[3],k[4])+"</div>"}).join("");
   var parts=[["Accounts connected",c(function(r){return (r.c_connect||0)>0})],["Quiz played",c(function(r){return (r.topics||0)>0})],["Daily rewards",c(function(r){return ((r.c_streak||0)+(r.c_spin||0)+(r.c_game||0))>0})],["X tasks",c(function(r){return (r.c_x||0)>0})],["Invites",c(function(r){return (r.c_ref||0)>0})],["Discord role",c(function(r){return (r.c_role||0)>0})],["Notifications",OV.notif_users],["App installed",OV.app_users]];
