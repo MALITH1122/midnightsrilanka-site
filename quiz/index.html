@@ -292,6 +292,15 @@ span.pav{font-size:1.6rem!important}
 @media (prefers-reduced-motion:reduce){#agov .hl,#agov .agarrow{animation:none}}
 .aps .apb+.aph{margin-top:2px}
 .xmsg .xgb{margin-left:auto;flex:none;font:inherit;font-weight:500;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:linear-gradient(90deg,#ffe3a3,#ffc861);color:#1d1204;cursor:pointer;box-shadow:0 0 0 0 rgba(255,217,138,.5);animation:xgp 2s ease-out infinite}.xmsg .xgw{margin-left:auto;flex:none;display:flex;gap:8px}.xmsg .xgw i{font-style:normal;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,217,138,.6);color:#ffe3a3;white-space:nowrap}
+.pip{margin:12px 0 0}
+@media(max-width:760px){body:not(.guest) .pfb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin:16px 0 0;padding:12px 10px 8px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.03)}
+body:not(.guest) .pfb .wwho{margin:0;padding:0;border:0;justify-self:start;max-width:100%;gap:10px;font-size:1.05rem;font-weight:500;color:#fff;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfb .wwho .av{width:38px;height:38px;flex:none}
+body:not(.guest) .pfb .nfc.nfp{margin:0;padding:0;border:0;background:none;justify-self:end;gap:10px;justify-content:flex-end}.pfb .nfc.nfp .nfi svg{width:19px;height:19px}
+.pfb .nfc.nf-on .nfl,.pfb .nfc.nf-off .nfl{display:none}.pfb .nfc.nf-on .nfb,.pfb .nfc.nf-off .nfb{position:relative;width:46px!important;height:44px;min-height:0;padding:0;border:0!important;background:none!important;font-size:0;box-shadow:none}
+.pfb .nfc.nf-on .nfb:before,.pfb .nfc.nf-off .nfb:before{content:'';position:absolute;left:0;right:0;top:9px;height:26px;border-radius:99px;background:#3a3b52}.pfb .nfc.nf-on .nfb:before{background:#2fa56c}.pfb .nfc.nf-on .nfb:after,.pfb .nfc.nf-off .nfb:after{content:'';position:absolute;top:12px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}.pfb .nfc.nf-on .nfb:after{left:23px}
+body:not(.guest) .pfb .nfc.nf-ios,body:not(.guest) .pfb .nfc.nf-blocked{grid-column:1/-1;justify-self:start;justify-content:flex-start;order:0}
+body:not(.guest) .pfb .connrow:not(.hide){display:contents}.pfb .cchip{min-width:0;height:38px;padding:0 8px;border-radius:11px;font-size:clamp(.72rem,3.15vw,.82rem);gap:5px}.pfb .cchip svg{width:14px;height:14px}.pfb .cchip span:not(.ck){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pfb .cchip .ck{margin-left:auto}.pfb .cchip.role{justify-content:center;letter-spacing:0}.pfb .cchip.wide{grid-column:1/-1}
+body:not(.guest) .pfb .pip{order:5;margin:0}.pfb .cupd{order:6;justify-self:end;border:0;padding:0;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;min-height:36px;white-space:nowrap;margin-right:2px}.pfb .wwho .dot{flex:none;margin-right:6px}.pfb .pinfo{font-size:.86rem;min-height:36px}}
 .xmsg.xmph{margin:0;padding:16px 18px}
 @keyframes xgp{70%,100%{box-shadow:0 0 0 14px rgba(255,217,138,0)}}
 @media(max-width:640px){.xmsg{flex-wrap:wrap}.xmsg>div:not(.xgw){flex:1 1 60%}.xmsg .xgb{width:100%;margin:0}.xmsg .xgw{margin:0;width:100%}}
@@ -1118,7 +1127,7 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 #xbg .sc{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(46vh,400px)}
 #xbg i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:xsn linear infinite;will-change:transform}
 @keyframes xsn{to{transform:translate3d(var(--x),105vh,0)}}
-@media(max-width:759px){#xbg .sc{opacity:.7;height:300px}}
+@media(max-width:759px){#xbg .sc{opacity:.5;height:300px}}
 #xbg.hold i{animation-play-state:paused}
 #xbg .lt{position:absolute;left:0;right:0;top:0;height:64px;width:100%}
 #xbg .lt circle{animation:xl 2.4s ease-in-out infinite}#xbg .lt circle:nth-of-type(2n){animation-delay:1.2s}#xbg .lt circle:nth-of-type(3n){animation-delay:.6s}@keyframes xl{50%{opacity:.35}}
@@ -1219,16 +1228,18 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
       <p class="wlead"><span id="qLead">Test your crypto knowledge: Bitcoin, wallets, blockchain and staying safe.</span> Each quiz has <span id="n"></span> questions and <span id="sc"></span> seconds per question. Faster answers earn bonus points.</p>
       <div id="gbanner" class="gbanner"><div class="gtx"><b>Sign in to play and earn points</b><span>Look around first, or try the practice round. It takes 10 seconds to sign in with Google, email or Discord.</span></div><button type="button" class="gbtn" id="gsign">Sign in to play</button></div>
       <p class="wsl">Everyone can play. Season 1 rewards are for Sri Lankan community members only.</p>
+      <div class="pfb" id="pfb">
       <button type="button" class="wwho" id="who"></button>
+      <div class="connrow hide" id="connrow" aria-label="Connected accounts"></div>
+      <p class="pip"><button type="button" class="pinfo" id="pinfo">How points work</button></p>
+      </div>
       <div class="req hide" id="req"><div class="rh"><b>Before you play</b><span id="reqN">0 of 2 done</span></div>
         <div class="rs" id="rsDc"><span class="n">1</span><div class="tx"><b>Join the Midnight Discord and connect it</b><small>+30 points. Nightforce members also get a role bonus.</small><span class="st" id="stDc"></span></div><div class="bt"><a class="rbtn alt" href="https://discord.com/invite/midnightnetwork" target="_blank" rel="noopener">Join server ↗</a><button type="button" class="rbtn" id="rDc">Connect Discord</button></div></div>
         <div class="rs" id="rsTg"><span class="n">2</span><div class="tx"><b>Join Midnight Sri Lanka on Telegram and connect it</b><small>+30 points</small><span class="st" id="stTg"></span></div><div class="bt"><a class="rbtn alt" href="https://t.me/MidnightSriLanka" target="_blank" rel="noopener">Join group ↗</a><button type="button" class="rbtn" id="rTg">Connect Telegram</button></div></div>
         <p class="rmsg" id="reqMsg" aria-live="polite"></p>
       </div>
-      <div class="connrow hide" id="connrow" aria-label="Connected accounts"></div>
       <div class="rolebar hide" id="rolebar"><span class="rt" id="roleT"></span><span id="roleP"></span></div>
       <div class="cpb hide" id="cpb"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div><b>Complete your profile</b><span class="ct" id="cpbT"></span><div class="bar"><i id="cpbBar"></i></div></div><button type="button" class="go" id="cpbGo">Open my profile →</button></div>
-      <p style="margin:12px 0 0"><button type="button" class="pinfo" id="pinfo">How points work</button></p>
       <div class="hg hide" id="hg"></div>
     </div>
     <div class="wside">
@@ -1915,7 +1926,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=5,PV_NEW=false,PV_SPIN=false;
+var PV=6,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
@@ -1937,7 +1948,7 @@ function gfTree(nt,pt,who){var C=["#0f4a32","#17653f","#1f7d4e","#0c3a2a"],P=[""
    +"<g class='bra'><g fill='none' stroke-width='2.600' stroke-linecap='round'>"+P.map(function(d,j){return "<path d='"+d+"' stroke='"+C[j]+"'/>"}).join("")+"</g><g>"+[[24,82,"#ffd27a"],[70,100,"#ff8a9b"],[166,110,"#9fb0ff"],[228,118,"#ffd27a"],[330,100,"#7ff0b5"],[378,78,"#ffd27a"]].map(function(b){return "<g class='lt'><circle cx='"+b[0]+"' cy='"+b[1]+"' r='16' fill='url(#gtG)' opacity='.6'/><circle cx='"+b[0]+"' cy='"+b[1]+"' r='5' fill='"+b[2]+"'/></g>"}).join("")+"</g></g></svg>"}
 async function gfLoad(){if(GUEST||!USER){GF={loaded:false};renderGF();return}var r=await sb.rpc("gift_status");if(!r.error&&r.data){GF=r.data;GF.loaded=true}renderGF()}
 function gfPt(){return GF.points!=null}
-function renderGF(){var m=$("xmsg");if(!m)return;var o=m.querySelector(".xgb,.xgw");if(o)o.remove();var sp=m.querySelector("span");if(sp&&!sp.dataset.t)sp.dataset.t=sp.textContent;
+function renderGF(){var m=$("xmsg");if(!m)return;try{xmPlace()}catch(e){}var o=m.querySelector(".xgb,.xgw");if(o)o.remove();var sp=m.querySelector("span");if(sp&&!sp.dataset.t)sp.dataset.t=sp.textContent;
   if(GUEST||!USER||!GF.loaded||!GF.open){if(sp)sp.textContent=sp.dataset.t;return}
   if(gfPt()){sp.textContent="You opened your gift. "+(GF.night?"We'll send your NIGHT with the Season 1 rewards.":"The points are in your total.");var w=document.createElement("div");w.className="xgw";w.innerHTML=(GF.night?"<i>"+GF.night+" NIGHT</i>":"")+"<i>+"+GF.points+" points</i>";m.appendChild(w);return}
   sp.textContent="There is a surprise gift inside for you.";
@@ -1970,7 +1981,7 @@ function lcItems(){var L=[],n=hgCount(),t=Date.now()<HG_END;function a(i,x,p,g){
 function renderLC(){var b=$("lch");if(!b)return;var d=Date.now(),rq=$("req");if(GUEST||!USER||d<LC_A||d>=LC_A+864e5||!APP.loaded||(STREAK_ON&&!STK)||(rq&&!rq.classList.contains("hide"))){b.classList.add("hide");LC_H="";return}
   var L=lcItems(),h=L.length?"<div class='lh'><h2>Last chance</h2><span>"+L.length+" thing"+(L.length>1?"s":"")+" left for you today</span></div><div class='lg'>"+L.map(function(o,i){return "<button type='button' data-i='"+i+"'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>"+LC_I[o.i]+"</svg><b>"+o.x+"</b><em>"+o.p+"</em></button>"}).join("")+"</div>":"<p class='la'>"+APP_OK+"<b>All done. You finished everything for today.</b></p>";
   b.classList.remove("hide");if(h===LC_H)return;LC_H=h;b.innerHTML=h;b.querySelectorAll("button").forEach(function(x){x.onclick=function(){var o=lcItems()[+x.dataset.i];if(o)o.g()}})}
-setInterval(function(){try{renderLC()}catch(e){}},1500);
+setInterval(function(){try{renderLC();xmPlace()}catch(e){}},1500);
 
 /* iPhone: picture guide for Add to Home Screen (Apple allows no button for this) */
 var AG_SHARE="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v12M7.5 7.5L12 3l4.5 4.5'/><path d='M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1'/></svg>";
@@ -2002,7 +2013,7 @@ function nfRender(s){var b=$("nfc");if(!b)return;s=s||nfState();window.NF_S=s;tr
   b.innerHTML="<div class='nfi'>"+NF_BELL+"</div><div class='nft'><b>"+h+"</b>"+(p?"<span>"+p+"</span>":"")+"<em class='nfm' id='nfMsg'></em></div>"+btn;
   var lbl=s==="on"?"Notifications on":s==="ios"?"Get notified":s==="blocked"?"Notifications blocked":"Get notified",act=s==="on"?"Turn off":s==="off"?"Turn on":s==="ios"?"How?":"";
   b.innerHTML="<span class='nfi'>"+NF_BELL+"</span><span class='nfl'></span>"+(act?"<button type='button' class='nfb' id='nfGo'></button>":"")+"<em class='nfm' id='nfMsg'></em>";
-  b.querySelector(".nfl").textContent=lbl;if(act)$("nfGo").textContent=act;b.title=p;
+  b.querySelector(".nfl").textContent=lbl;if(act){$("nfGo").textContent=act;if(s==="on"||s==="off")$("nfGo").setAttribute("aria-label",s==="on"?"Notifications on. Turn off":"Notifications off. Turn on")}b.title=p;
   var g=$("nfGo");if(g)g.onclick=s==="on"?nfOff:s==="ios"?function(){say("nfMsg","On iPhone, add the Quiz to your Home Screen (Share, then Add to Home Screen), open it from there and turn notifications on.")}:nfOn;nfPlace()}
 function nfB64(s){var b=atob((s+"===".slice((s.length+3)%4)).replace(/-/g,"+").replace(/_/g,"/")),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 async function nfKey(){var r=await sb.rpc("push_public_key");if(!r.error&&r.data)return r.data;var f=await fetch(NF_FN);var j=await f.json();return j.key}
@@ -2320,7 +2331,7 @@ function renderReq(d){if(!V2)return;d=d||{};
   if(n===2){var chip=function(svg,label,cls){var c=document.createElement("span");c.className="cchip"+(cls?" "+cls:"");c.innerHTML=svg;var t=document.createElement("span");t.textContent=label;c.appendChild(t);if(!cls){var k=document.createElement("span");k.className="ck";k.textContent="\u2713";c.appendChild(k)}cr.appendChild(c)};
     chip(DCI,"@"+(d.discord||"discord"));chip(TGI,"@"+(d.telegram||"telegram"));if(d.x_verified)chip(XI,"@"+(d.x_handle||"x"));
     if(role)chip("",role+" \u00b7 +"+(PTS[d.discord_role]||0)+" pts","role");
-    var ub=document.createElement("button");ub.type="button";ub.className="cupd";ub.textContent=role?"New role? Update":"Got a Nightforce role? Update";ub.title="Check your Discord role again";ub.onclick=roleRefresh;cr.appendChild(ub)}
+    var ub=document.createElement("button");ub.type="button";ub.className="cupd";ub.textContent=role?"Update role":"Add my role";ub.title="Check your Discord role again";ub.onclick=roleRefresh;cr.appendChild(ub);var cs=cr.querySelectorAll(".cchip");if(cs.length%2)cs[cs.length-1].classList.add("wide")}
   $("rolebar").classList.toggle("hide",!(dOk&&role)||n===2);
   if(role){say("roleT",role);say("roleP","Nightforce role bonus: +"+(PTS[d.discord_role]||0)+" points this season")}
   if(n===2)say("reqMsg","")}
@@ -2671,7 +2682,7 @@ function pine(x,h,c){var s="",w=h*.30,i;for(i=0;i<4;i++){var t=400-h+i*h*.19,b=t
 function R(i){var v=Math.sin(i*91.7+4.1)*43758.5;return v-Math.floor(v)}
 function show(){on=true;document.body.classList.add("xmas");var W=Math.max(innerWidth,360),d=document.createElement("div"),s="",i;d.id="xbg";d.setAttribute("aria-hidden","true");
  for(i=0;i<W/46;i++)s+=pine(i*46+R(i)*30,90+R(i+40)*90,"#0d1546");for(i=0;i<W/92;i++)s+=pine(i*92+R(i+9)*60,150+R(i+70)*110,"#0a1036");
- var tx=W<760?W-58:W-150,th=W<760?120:300;for(i=0;i<W/150;i++){var px=i*150+R(i+21)*90;if(Math.abs(px-tx)>th*.4)s+=pine(px,170+R(i+90)*120,"#060a24")}
+ var tx=W<760?W-58:W-150,th=W<760?84:300;for(i=0;i<W/150;i++){var px=i*150+R(i+21)*90;if(Math.abs(px-tx)>th*.4)s+=pine(px,170+R(i+90)*120,"#060a24")}
  s+=pine(tx,th,"#0e4a3a");var C=["#ffd98a","#ff7b7b","#8fb0ff","#7ff0b5"],n;for(i=0;i<4;i++)for(n=-i-1;n<=i+1;n++){var y=400-th+i*th*.19+th*.28;s+="<circle cx='"+(tx+n*th*.048)+"' cy='"+(y-Math.abs(n)*2)+"' r='"+(th*.0105+1)+"' fill='"+C[(i*2+n+9)%4]+"'/>"}
  var q=th*.05,yy=400-th;s+="<path d='M"+tx+" "+(yy-q)+"l"+q*.3+" "+q*.66+" "+q*.72+" "+q*.1+" -"+q*.52+" "+q*.5+" "+q*.13+" "+q*.72+" -"+q*.63+" -"+q*.35+" -"+q*.63+" "+q*.35+" "+q*.13+" -"+q*.72+" -"+q*.52+" -"+q*.5+" "+q*.72+" -"+q*.1+"z' fill='#ffe39a'/>";
  s+="<path d='M0 372Q"+W*.22+" 340 "+W*.5+" 366T"+W+" 354V400H0z' fill='#c9d3ff' opacity='.20'/><path d='M0 388Q"+W*.3+" 364 "+W*.62+" 384T"+W+" 374V400H0z' fill='#dfe5ff' opacity='.30'/>";
