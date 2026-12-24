@@ -1232,7 +1232,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
   <div class="wbar glowbox pin" style="--i:0">
     <div class="wtxt">
       <h1 id="qTitle">Warm-up Quiz</h1>
-      <p class="wlead"><span id="qLead">Test your crypto knowledge: Bitcoin, wallets, blockchain and staying safe.</span> Each quiz has <span id="n"></span> questions and <span id="sc"></span> seconds per question. Faster answers earn bonus points.</p>
+      <p class="wlead"><span id="qLead">Test your crypto knowledge: Bitcoin, wallets, blockchain and staying safe.</span><span hidden> <span id="n"></span><span id="sc"></span></span></p>
       <div id="gbanner" class="gbanner"><div class="gtx"><b>Sign in to play and earn points</b><span>Look around first, or try the practice round. It takes 10 seconds to sign in with Google, email or Discord.</span></div><button type="button" class="gbtn" id="gsign">Sign in to play</button></div>
       <p class="wsl">Everyone can play. Season 1 rewards are for Sri Lankan community members only.</p>
       <div class="pfb" id="pfb">
@@ -1438,7 +1438,7 @@ crypto:{title:"Warm-up Quiz",lead:"Test your crypto knowledge: Bitcoin, wallets,
 {id:"g_safety",soon:1,name:"Staying Safe",desc:"Spot scams and protect your crypto",tag:"Everyone"},
 {id:"g_defi",soon:1,name:"Tokens and DeFi",desc:"NFTs, staking and decentralized apps",tag:"Holders"}
 ]},
-midnight:{title:"Midnight Quiz Series",lead:"Test what you know about Midnight, privacy and blockchain. Season 1 runs for 2 weeks, until 25 December, so take your time.",cats:[
+midnight:{title:"Midnight Quiz Series",lead:"Test what you know about Midnight, privacy and blockchain. Season 1 runs for 2 weeks, until 25 December.",cats:[
 {id:"basics",name:"Midnight Basics",desc:"What Midnight is and how it works",tag:"Newcomers"},
 {id:"nightdust",name:"NIGHT and DUST",desc:"The two-part token model",tag:"Holders"},
 {id:"compact",name:"Community, Privacy and Use Cases",desc:"Everyday privacy and real-world uses",tag:"Everyone"},
@@ -1933,7 +1933,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=7,PV_NEW=false,PV_SPIN=false;
+var PV=8,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
