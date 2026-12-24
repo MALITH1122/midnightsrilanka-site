@@ -1083,6 +1083,24 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 @keyframes gmLvUp{0%{background:#ffd98a;color:#1a1205;border-color:#ffd98a;transform:scale(1.08)}100%{background:transparent;transform:none}}
 
 .gmo .gmbig .gmof{font-size:.5em;color:#aab0c8;font-weight:400}
+
+/* Christmas Day look, 25 Dec 2026 only */
+#xbg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(90% 60% at 82% 0%,rgba(80,90,255,.30),transparent 60%),radial-gradient(80% 50% at 10% 8%,rgba(32,150,110,.22),transparent 62%),linear-gradient(#050716,#07091f 55%,#0b1030)}
+#xbg .sc{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(46vh,400px)}
+#xbg i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:xsn linear infinite;will-change:transform}
+@keyframes xsn{to{transform:translate3d(var(--x),105vh,0)}}
+@media(max-width:759px){#xbg .sc{opacity:.7;height:300px}}
+#xbg.hold i{animation-play-state:paused}
+#xbg .lt{position:absolute;left:0;right:0;top:0;height:64px;width:100%}
+#xbg .lt circle{animation:xl 2.4s ease-in-out infinite}#xbg .lt circle:nth-of-type(2n){animation-delay:1.2s}#xbg .lt circle:nth-of-type(3n){animation-delay:.6s}@keyframes xl{50%{opacity:.35}}
+body.xmas>*:not(#xbg):not(script):not(style):not(.top):not(header){position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){#xbg i{display:none}#xbg .lt circle{animation:none}}
+.xmsg{display:flex;align-items:center;gap:16px;margin:18px 0 18px;padding:16px 20px;border-radius:18px;border:1px solid rgba(255,217,138,.45);background:linear-gradient(100deg,rgba(20,110,80,.42),rgba(60,50,190,.36));text-align:left}
+.xmsg svg{width:46px;height:46px;flex:none}.xmsg b{display:block;font-weight:500;font-size:1.15rem}.xmsg span{color:#d5daf2;font-size:.92rem}
+.spn.wk.xs{border-color:rgba(255,217,138,.65);background:radial-gradient(circle at 12% 22%,#ffffffb0 1.200px,transparent 2px),radial-gradient(circle at 88% 64%,#ffffffa0 1.400px,transparent 2.200px),radial-gradient(circle at 70% 14%,#ffffff90 1px,transparent 2px),radial-gradient(circle at 30% 88%,#ffffffa0 1.300px,transparent 2px),radial-gradient(100% 120% at 50% 0%,rgba(74,60,220,.55),transparent 65%),#080c2c}
+.spn.xs{position:relative;overflow:hidden;padding-top:44px}.xsn{position:absolute;left:0;top:-1px;width:100%;height:26px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}.xsh{position:absolute;right:14px;top:4px;width:62px}
+.spn.xs .wh>svg.w{filter:drop-shadow(0 0 22px rgba(255,210,120,.35))}.spn.xs .wh{margin-bottom:26px}.spn.xs .wh>svg.w{overflow:visible}.spn.xs .xsh{display:none}.spn.xs .wkb{background:rgba(198,47,69,.32);border-color:rgba(255,217,138,.6);color:#ffe6b0}
+.spn.xs .spb:not(.done):not(.lk){background:linear-gradient(90deg,#c62f45,#e2584a 50%,#d99a35)}
 </style>
 <script src="/assets/practice-q.js?v=2"></script>
 <script>
@@ -1371,7 +1389,7 @@ crypto:{title:"Warm-up Quiz",lead:"Test your crypto knowledge: Bitcoin, wallets,
 {id:"g_safety",soon:1,name:"Staying Safe",desc:"Spot scams and protect your crypto",tag:"Everyone"},
 {id:"g_defi",soon:1,name:"Tokens and DeFi",desc:"NFTs, staking and decentralized apps",tag:"Holders"}
 ]},
-midnight:{title:"Midnight Quiz Series",lead:"Test what you know about Midnight, privacy and blockchain. Season 1 runs for 2 weeks, until 25 December at 7:30 PM, so take your time.",cats:[
+midnight:{title:"Midnight Quiz Series",lead:"Test what you know about Midnight, privacy and blockchain. Season 1 runs for 2 weeks, until 25 December, so take your time.",cats:[
 {id:"basics",name:"Midnight Basics",desc:"What Midnight is and how it works",tag:"Newcomers"},
 {id:"nightdust",name:"NIGHT and DUST",desc:"The two-part token model",tag:"Holders"},
 {id:"compact",name:"Community, Privacy and Use Cases",desc:"Everyday privacy and real-world uses",tag:"Everyone"},
@@ -1488,10 +1506,10 @@ function renderHG(){var b=$("hg");if(!b)return;var rq=$("req");if(GUEST||!USER||
     "<button type='button' class='hgt' id='hgQ'><span>Quiz topics</span><b>"+n.qd+" / "+n.qt+"</b><i><u style='width:"+(n.qt?n.qd/n.qt*100:0)+"%'></u></i><em>"+(n.ql?n.ql+" pts left \u00b7 Play next":"All done")+"</em></button>"+
     "<button type='button' class='hgt' id='hgC'><span>Community tasks</span><b>"+n.cd+" / "+n.ct+"</b><i><u style='width:"+(n.ct?n.cd/n.ct*100:0)+"%'></u></i><em>"+(n.cl?n.cl+" pts left \u00b7 Go":"All done")+"</em></button>"+
     "<button type='button' class='hgt"+(sk.today?" ok":"")+"' id='hgS'><span>Daily check-in</span><b>"+(sk.today?"Done":"+"+(sk.next||5))+"</b><em>"+cks+"</em></button>"+
-    "<div class='hgt cdn'><span>Season ends</span><b id='hgCd'>"+cd+"</b><em>25 Dec, 7:30 PM</em></div></div>"}
+    "<div class='hgt cdn'><span>Season ends</span><b id='hgCd'>"+cd+"</b><em>25 Dec</em></div></div>"}
   else if(HG_V==="b"){var st=[];if(n.next)st.push(["Finish the "+n.next.name+" topic","up to +"+MAXQ,"hgQ"]);if(n.nt)st.push(["Do Task "+taskNo(n.nt)+" on X","+"+n.cl+" waiting","hgC"]);if(!sk.today)st.push(["Check in today","+"+(sk.next||5),"hgS"]);
     b.innerHTML="<p class='hgk'>Your next steps</p><ol class='hgl'>"+st.map(function(s,i){return "<li><button type='button' id='"+s[2]+"'><i>"+(i+1)+"</i><span>"+hgEsc(s[0])+"</span><b>"+s[1]+"</b></button></li>"}).join("")+"</ol><p class='hgf'>Season ends in <b id='hgCd'>"+cd+"</b></p>"}
-  else{b.innerHTML="<div class='hgc'><div class='cdb'><span>Season 1 ends in</span><div id='hgCd2'>"+[["days",lf.d],["hours",lf.h],["min",lf.m]].map(function(x){return "<p><b>"+x[1]+"</b><small>"+x[0]+"</small></p>"}).join("")+"</div><em>25 Dec, 7:30 PM</em></div>"+
+  else{b.innerHTML="<div class='hgc'><div class='cdb'><span>Season 1 ends in</span><div id='hgCd2'>"+[["days",lf.d],["hours",lf.h],["min",lf.m]].map(function(x){return "<p><b>"+x[1]+"</b><small>"+x[0]+"</small></p>"}).join("")+"</div><em>25 Dec</em></div>"+
     "<div class='top3'><span>Top 3 right now</span>"+LBTOP.map(function(v,i){return "<p><i class='m"+i+"'>"+(i+1)+"</i><span>"+hgEsc(v.name)+"</span><b>"+v.total+"</b></p>"}).join("")+"<button type='button' id='hgLB'>Full leaderboard \u2192</button></div></div>"}
   var q=$("hgQ");if(q)q.onclick=function(){hgGoQuiz(n.next)};var c=$("hgC");if(c)c.onclick=function(){hgGoTask(n.nt)};var s=$("hgS");if(s)s.onclick=hgGoStk;
   var l=$("hgLB");if(l)l.onclick=function(){var e=$("lblist");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})};
@@ -1774,7 +1792,7 @@ function renderStreak(){var b=$("stk");if(!b)return;if(!STREAK_ON||!QUIZ_OPEN){b
   for(var k=st;k<st+6;k++)ch+="<span id='skc"+k+"' class='"+(k<=d.day?"on":(k===d.day+1&&!d.today?"nx":""))+"'><small>Day "+k+"</small>+"+(k*5)+"</span>";
   var t,sub,btn;
   if(GUEST||!USER){t="Daily check-in";sub="Day 1 gives +5 points, and each day in a row adds +5 more. Miss a day and it starts again at +5.";btn="<button type='button' class='skb' id='skGo'>Sign in to start your streak</button>"}
-  else if(d.today){t="Day "+d.day+" streak";sub=FEST()?"Merry check-in. Come back tomorrow for +"+d.next+" points.":"Checked in for today. Come back tomorrow for +"+d.next+" points.";if(SPIN_ON&&QUIZ_OPEN&&!(SPN&&SPN.today))sub+=" <a href='#spn' class='skgo2'>Your free spin is ready \u2193</a>";btn="<button type='button' class='skb done' disabled>Checked in \u2713</button>"}
+  else if(d.today){t="Day "+d.day+" streak";sub=SP_WK==="x"?"Merry check-in! That was the last one this season.":FEST()?"Merry check-in. Come back tomorrow for +"+d.next+" points.":"Checked in for today. Come back tomorrow for +"+d.next+" points.";if(SPIN_ON&&QUIZ_OPEN&&!(SPN&&SPN.today))sub+=" <a href='#spn' class='skgo2'>Your free spin is ready \u2193</a>";btn="<button type='button' class='skb done' disabled>Checked in \u2713</button>"}
   else{t=d.day?"Day "+d.day+" streak":"Start your streak";sub="Check in now for +"+d.next+" points. Miss a day and it starts again at +5.";btn="<button type='button' class='skb' id='skGo'>Check in +"+d.next+"</button>"}
   var fest=FEST(),tree=!!(d.today&&!GUEST&&USER&&fest);b.classList.toggle('xm',fest);b.innerHTML=(fest?SK_GAR:'')+"<div class='sk1'><span class='skic' id='skIc'>"+(tree?SK_TREE:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/><path d=\"m9 15 2 2 4-4\"/></svg>")+"</span><div class='skt'><b>"+t+"</b><small>"+sub+"</small></div>"+btn+"</div><div class='skc'>"+ch+"</div><p class='skm' id='skMsg'></p><canvas class='skfx' id='skCv'></canvas>";
   var g=$("skGo");if(g)g.onclick=(GUEST||!USER)?goAuth:doCheckin;var l=b.querySelector(".skgo2");if(l)l.onclick=function(e){e.preventDefault();$("spn").scrollIntoView({behavior:"smooth",block:"center"})};renderSpin()}
@@ -2027,8 +2045,9 @@ async function gmEnd(){var R=GMR;R.run=false;R.ended=true;var pr=GM_PR;GM_PR=fal
   if(r.error){say("gmSv","We couldn\u2019t save this game. Please tell an admin.")}else{var p=r.data&&typeof r.data.points==="number"?r.data.points:pts;$("gmSv").innerHTML="";var s=document.createElement("b");s.textContent=r.data&&r.data.test?"Test game: "+p+" points (not added)":(p>0?"+":"")+p+" points "+(p<0?"removed":"added");$("gmSv").appendChild(s);GM=Object.assign({},GM||{},{played:true,finished:true,points:p,total:R.tot,test:!!(r.data&&r.data.test)})}
   var ok=$("gmOk");ok.classList.remove("hide");ok.onclick=function(){GMR=null;renderGameCard();try{loadStats();loadLB()}catch(e){}}}
 /* ---- lucky spin (line-art wheel) ---- */
-function spWk(){var d=new Date(Date.now()+19800000),w=d.getUTCDay();return (w===0||w===6)&&d.getTime()<Date.UTC(2026,11,25,14,0)}
-var SP_WK=spWk(),SP_VAL=SP_WK?[20,60,30,80,40,100,50,70]:[0,30,5,15,10,50,5,20],SP_TOP=SP_WK?100:50,SP_T=null;
+/* "x" = Christmas Day 2026, true = weekend, false = normal day */
+function spWk(){var d=new Date(Date.now()+19800000),w=d.getUTCDay();if(d.toISOString().slice(0,10)==="2026-12-25")return "x";return (w===0||w===6)&&d.getTime()<Date.UTC(2026,11,25,14,0)}
+var SP_WK=spWk(),SP_X=SP_WK==="x",SP_VAL=SP_WK?[20,60,30,80,40,100,50,70]:[0,30,5,15,10,50,5,20],SP_TOP=SP_WK?100:50,SP_T=null;
 function setSpin(v){SPIN_ON=v;if(v&&USER&&!GUEST)loadSpin();else renderSpin()}
 async function loadSpin(){if(!USER||!SPIN_ON){renderSpin();return}var r=await sb.rpc("my_spin");if(!r.error&&r.data)SPN=r.data;renderSpin();renderStreakOnly()}
 function renderStreakOnly(){var b=$("stk");if(b&&!b.classList.contains("hide")&&STK&&STK.today){var l=b.querySelector(".skgo2");if(l&&SPN&&SPN.today)l.remove()}}
@@ -2050,28 +2069,32 @@ function spFx(v){var b=$("spn"),cv=$("spCv"),w=b&&b.querySelector(".wh");if(!b||
   var won=b.querySelector(".won");if(won&&won.animate)won.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:500,easing:"ease-out"});
   var sl=b.querySelector("#spRot path[stroke='#b9c3ff']");if(sl&&sl.animate)sl.animate([{opacity:1},{opacity:.35},{opacity:1}],{duration:420,iterations:3})}
 function spWkLeft(){var n=Date.now(),sl=n+19800000,d=new Date(sl),w=d.getUTCDay(),end=Math.floor(sl/86400000+(w===6?2:1))*86400000-19800000,m=Math.max(0,Math.floor((end-n)/60000));return[Math.floor(m/60),m%60]}
-function spCd(){var l=spWkLeft();return "<div class='cd'><div hidden><b id='cdH'>"+l[0]+"</b><span>hours</span></div><div hidden><b id='cdM'>"+(l[1]<10?"0":"")+l[1]+"</b><span>min</span></div><div><b>+100</b><span>top prize</span></div></div>"}
+function spCd(){var l=spWkLeft();return "<div class='cd'><div hidden><b id='cdH'>"+l[0]+"</b><span>hours</span></div><div hidden><b id='cdM'>"+(l[1]<10?"0":"")+l[1]+"</b><span>min</span></div><div><b>+"+SP_TOP+"</b><span>top prize</span></div></div>"}
+var XS_ART="<svg class='xsn' viewBox='0 0 600 40' preserveAspectRatio='none' aria-hidden='true'><path d='M0 0H600V14Q585 32 566 17Q548 8 530 22Q505 40 482 18Q460 8 438 24Q414 34 394 16Q370 6 346 25Q322 38 300 17Q276 6 252 22Q230 36 206 17Q184 7 160 25Q136 36 114 17Q92 7 70 23Q46 36 26 17Q12 10 0 18Z' fill='#f4f7ff'/></svg><svg class='xsh' viewBox='0 0 80 70' aria-hidden='true'><path d='M40 34C26 10 8 14 4 30c8-2 8 4 14 4-2 6 4 6 4 10 8-6 14-2 18-10zM40 34c14-24 32-20 36-4-8-2-8 4-14 4 2 6-4 6-4 10-8-6-14-2-18-10z' fill='#1c8a62' stroke='#0c4b37' stroke-width='1.500'/><circle cx='34' cy='38' r='6.500' fill='#e2344c'/><circle cx='46' cy='38' r='6.500' fill='#c62f45'/><circle cx='40' cy='47' r='6.500' fill='#f0506a'/></svg>";
 function spPt(a,r){a=a*Math.PI/180;return(120+Math.cos(a)*r).toFixed(2)+" "+(120+Math.sin(a)*r).toFixed(2)}
 function spWheel(){var s="<div class='wh'><svg class='ptr' viewBox='0 0 22 26' aria-hidden='true'><path d='M11 25 2 4Q11-1 20 4z' fill='#07080f' stroke='#fff' stroke-width='1.6'/></svg><svg class='w' viewBox='0 0 240 240' role='img' aria-label='Lucky spin wheel'>";
   s+="<circle cx='120' cy='120' r='110' fill='none' stroke='rgba(185,195,255,.5)'/><circle cx='120' cy='120' r='118' fill='none' stroke='rgba(185,195,255,.15)'/>";
-  if(SP_WK){for(var i=0;i<24;i++){var q=spPt(i*15,114.5).split(" ");s+="<circle class='bulb"+(i%2?" o":"")+"' cx='"+q[0]+"' cy='"+q[1]+"' r='3.2'/>"}}
+  if(SP_X){var L="",wq=[["#0f5a40",0,0],["#1c8a62",5,2.500],["#2fae7c",2,-2.500]];wq.forEach(function(g,k){for(var i=0;i<40;i++){var an=i*9+g[1],q=spPt(an,115+g[2]).split(" ");L+="<ellipse cx='"+q[0]+"' cy='"+q[1]+"' rx='11' ry='3.800' fill='"+g[0]+"' transform='rotate("+(an+90+(i%2?34:-34))+" "+q[0]+" "+q[1]+")'/>"}});
+    for(var i=0;i<12;i++){var q=spPt(i*30+15,115).split(" ");L+="<circle cx='"+q[0]+"' cy='"+q[1]+"' r='5.200' fill='"+["#e2344c","#ffd98a","#8fb0ff"][i%3]+"'/><circle cx='"+(q[0]-1.6)+"' cy='"+(q[1]-1.6)+"' r='1.400' fill='#fff' opacity='.8'/>"}
+    s+=L}
+  else if(SP_WK){for(var i=0;i<24;i++){var q=spPt(i*15,114.5).split(" ");s+="<circle class='bulb"+(i%2?" o":"")+"' cx='"+q[0]+"' cy='"+q[1]+"' r='3.2'/>"}}
   else for(var i=0;i<72;i++){var a=spPt(i*5,113.5).split(" "),b=spPt(i*5,i%2?116:118).split(" ");s+="<line x1='"+a[0]+"' y1='"+a[1]+"' x2='"+b[0]+"' y2='"+b[1]+"' stroke='rgba(185,195,255,.3)'/>"}
   s+="<g id='spRot'>";
-  for(var i=0;i<8;i++){var a0=i*45-112.5,a1=a0+45;s+="<path id='sps"+i+"' d='M120 120L"+spPt(a0,110)+"A110 110 0 0 1 "+spPt(a1,110)+"Z' fill='transparent' stroke='rgba(185,195,255,.28)'/>"}
-  for(var i=0;i<8;i++){var c=spPt(i*45-90,81.4).split(" ");s+="<text x='"+c[0]+"' y='"+c[1]+"' transform='rotate("+(i*45)+" "+c[0]+" "+c[1]+")' text-anchor='middle' dominant-baseline='central' font-family='Outfit' font-weight='300' font-size='"+(SP_VAL[i]===SP_TOP?(SP_WK?19:21):SP_VAL[i]===0?12:17)+"' fill='"+(SP_VAL[i]===SP_TOP?"#ffd98a":SP_VAL[i]>=(SP_WK?70:30)?"#c9b6ff":SP_VAL[i]===0?"#8a90a8":"#fff")+"'>"+(SP_VAL[i]?"+"+SP_VAL[i]:"No luck")+"</text>"}
-  s+="</g><circle id='spJp' cx='120' cy='120' r='118' fill='none' stroke='#ffd98a' stroke-width='2' opacity='0'/><circle cx='120' cy='120' r='28' fill='#0b0d1a' stroke='rgba(185,195,255,.5)'/><circle id='spDot' cx='120' cy='120' r='4' fill='#8b9bff'/></svg><div class='cen' id='spCen'></div></div>";return s}
+  for(var i=0;i<8;i++){var a0=i*45-112.5,a1=a0+45;s+="<path id='sps"+i+"' d='M120 120L"+spPt(a0,110)+"A110 110 0 0 1 "+spPt(a1,110)+"Z' fill='"+(SP_X?(i%2?"#141a5c":"#3a1f7a"):"transparent")+"' stroke='"+(SP_X?"#ffe6b0":"rgba(185,195,255,.28)")+"'/>"}
+  for(var i=0;i<8;i++){var c=spPt(i*45-90,81.4).split(" ");s+="<text x='"+c[0]+"' y='"+c[1]+"' transform='rotate("+(i*45)+" "+c[0]+" "+c[1]+")' text-anchor='middle' dominant-baseline='central' font-family='Outfit' font-weight='"+(SP_X?500:300)+"' font-size='"+(SP_VAL[i]===SP_TOP?(SP_WK?19:21):SP_VAL[i]===0?12:17)+"' fill='"+(SP_X?(SP_VAL[i]===SP_TOP?"#ffe39a":"#fff"):SP_VAL[i]===SP_TOP?"#ffd98a":SP_VAL[i]>=(SP_WK?70:30)?"#c9b6ff":SP_VAL[i]===0?"#8a90a8":"#fff")+"'>"+(SP_VAL[i]?"+"+SP_VAL[i]:"No luck")+"</text>"}
+  s+="</g><circle id='spJp' cx='120' cy='120' r='118' fill='none' stroke='#ffd98a' stroke-width='2' opacity='0'/><circle cx='120' cy='120' r='28' fill='#0b0d1a' stroke='"+(SP_X?"#ffd98a' stroke-width='2":"rgba(185,195,255,.5)")+"'/>"+(SP_X?"<g id='spDot'><path d='M120 103l4.700 11 11.900 1-9 7.900 2.700 11.700-10.300-6.200-10.300 6.200 2.700-11.700-9-7.900 11.900-1z' fill='#ffd98a'/></g><g style='display:none'><rect x='107' y='119' width='26' height='15' rx='2' fill='#c62f45'/><rect x='105' y='113' width='30' height='7' rx='2' fill='#e2584a'/><rect x='117.500' y='113' width='5' height='21' fill='#ffd98a'/><path d='M120 113c-2-7-10-7-9-2.500 .5 2.500 5 2.500 9 2.500zm0 0c2-7 10-7 9-2.500-.5 2.500-5 2.500-9 2.500z' fill='none' stroke='#ffd98a' stroke-width='2'/></g>":"<circle id='spDot' cx='120' cy='120' r='4' fill='#8b9bff'/>")+(SP_X?"<g transform='translate(120 234)'><path d='M0 0C-14-16-38-14-36 2s24 12 36-2zM0 0c14-16 38-14 36 2s-24 12-36-2z' fill='#d7354c' stroke='#8f1d30' stroke-width='1.200'/><path d='M-3 2l-14 24 9-2 4 7 6-26zM3 2l14 24-9-2-4 7-6-26z' fill='#c62f45' stroke='#8f1d30' stroke-width='1'/><circle r='6.500' fill='#e9566a' stroke='#8f1d30'/></g>":"")+"</svg><div class='cen' id='spCen'></div></div>";return s}
 function spHit(i,instant){var r=$("spRot");if(!r)return;if(instant){r.style.transition="none";r.style.transform="rotate("+(-i*45)+"deg)";r.getBoundingClientRect();r.style.transition=""}
-  var p=$("sps"+i);if(p){p.setAttribute("fill","rgba(139,155,255,.14)");p.setAttribute("stroke","#b9c3ff");p.setAttribute("stroke-width","1.6");p.parentNode.insertBefore(p,p.parentNode.querySelector("text"))}
-  var v=SP_VAL[i],c=$("spCen"),d=$("spDot");if(p&&v===0){p.setAttribute("fill","rgba(138,144,168,.12)");p.setAttribute("stroke","#8a90a8")}if(p&&v===SP_TOP){p.setAttribute("fill","rgba(255,217,138,.14)");p.setAttribute("stroke","#ffd98a")}
+  var p=$("sps"+i);if(p){p.setAttribute("fill",SP_X?"#1c8a62":"rgba(139,155,255,.14)");p.setAttribute("stroke","#b9c3ff");p.setAttribute("stroke-width","1.6");p.parentNode.insertBefore(p,p.parentNode.querySelector("text"))}
+  var v=SP_VAL[i],c=$("spCen"),d=$("spDot");if(p&&v===0){p.setAttribute("fill","rgba(138,144,168,.12)");p.setAttribute("stroke","#8a90a8")}if(p&&v===SP_TOP){p.setAttribute("fill",SP_X?"#1c8a62":"rgba(255,217,138,.14)");p.setAttribute("stroke","#ffd98a")}
   if(c){c.innerHTML=v?"+"+v:"<small>No luck</small>";c.className="cen"+(v===SP_TOP?" jp":v===0?" nl":"")}if(d)d.style.opacity=0;var j=$("spJp");if(j&&v===SP_TOP)j.setAttribute("opacity","1");var b=$("spn");if(b)b.classList.toggle("jp",v===SP_TOP)}
 function renderSpin(){var b=$("spn");if(!b)return;if(!SPIN_ON||!QUIZ_OPEN){b.classList.add("hide");return}b.classList.remove("hide");
-  var t=SP_WK?"Weekend spin":"Lucky spin",sub,btn,locked=false,won="";
+  var t=SP_X?"Christmas spin":SP_WK?"Weekend spin":"Lucky spin",sub,btn,locked=false,won="";
   if(GUEST||!USER){locked=true;sub="Check in every day and get one free spin to win bonus points.";btn="<button type='button' class='spb lk' id='spGo'>Sign in to spin</button>"}
-  else if(SPN&&SPN.today){var pv=SPN.points|0;t=pv===SP_TOP?"Jackpot!":pv===0?"No luck today":SP_WK?"Weekend spin":"Lucky spin";sub=pv===SP_TOP?"You hit the top prize. Come back tomorrow after your check-in for another spin.":pv===0?"Not this time. Try again tomorrow after your check-in.":"Nice spin. Come back tomorrow after your check-in for another one.";btn="<button type='button' class='spb done' disabled>Spun today \u2713</button>";won=(pv?"<span class='won'>+"+pv+" <small>points added</small></span>":"")+"<p class='spnx'>Next spin in <span id='spNx'>"+spLeft()+"</span></p>"}
+  else if(SPN&&SPN.today){var pv=SPN.points|0;t=pv===SP_TOP?"Jackpot!":pv===0?"No luck today":SP_X?"Christmas spin":SP_WK?"Weekend spin":"Lucky spin";sub=SP_X?"Merry Christmas! Your gift is added to your points. This was the last spin of the season.":pv===SP_TOP?"You hit the top prize. Come back tomorrow after your check-in for another spin.":pv===0?"Not this time. Try again tomorrow after your check-in.":"Nice spin. Come back tomorrow after your check-in for another one.";btn="<button type='button' class='spb done' disabled>Spun today \u2713</button>";won=(pv?"<span class='won'>+"+pv+" <small>points added</small></span>":"")+(SP_X?"":"<p class='spnx'>Next spin in <span id='spNx'>"+spLeft()+"</span></p>")}
   else if(!(STK&&STK.today)){locked=true;sub="Check in above to unlock today's free spin.";btn="<button type='button' class='spb lk' id='spGo'>Check in first \u2191</button>"}
-  else{sub=SP_WK?"Big rewards this weekend. Every spin wins between +20 and +100 points.":"You checked in today, so you get one free spin.";btn="<button type='button' class='spb' id='spGo'>Spin</button>"}
-  b.classList.toggle("locked",locked);b.classList.toggle("wk",SP_WK);
-  b.innerHTML=spWheel()+"<div class='tx'>"+(SP_WK?"<span class='wkb'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 2l2.6 6.4L21 9.2l-5 4.4 1.5 6.6L12 16.8 6.5 20.2 8 13.6 3 9.2l6.4-.8z' fill='currentColor'/></svg>Weekend special<i>Ends Sunday midnight</i></span>":"")+"<b>"+t+"</b>"+(SP_WK?spCd():"")+"<small>"+sub+"</small>"+btn+won+"<p class='skm' id='spMsg'></p></div><canvas class='spfx' id='spCv'></canvas>";if(SP_T){clearInterval(SP_T);SP_T=null}if($("spNx")||$("cdH"))SP_T=setInterval(function(){var e=$("spNx"),h=$("cdH");if(h){if(spWk()!==SP_WK){location.reload();return}var l=spWkLeft();h.textContent=l[0];$("cdM").textContent=(l[1]<10?"0":"")+l[1]}if(e)e.textContent=spLeft();if(!e&&!h){clearInterval(SP_T);SP_T=null}},30000);
+  else{sub=SP_X?"A Christmas gift for you. Every spin wins between +20 and +100 points.":SP_WK?"Big rewards this weekend. Every spin wins between +20 and +100 points.":"You checked in today, so you get one free spin.";btn="<button type='button' class='spb' id='spGo'>Spin</button>"}
+  b.classList.toggle("locked",locked);b.classList.toggle("wk",!!SP_WK);b.classList.toggle("xs",SP_X);
+  b.innerHTML=(SP_X?XS_ART:"")+spWheel()+"<div class='tx'>"+(SP_WK?"<span class='wkb'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 2l2.6 6.4L21 9.2l-5 4.4 1.5 6.6L12 16.8 6.5 20.2 8 13.6 3 9.2l6.4-.8z' fill='currentColor'/></svg>"+(SP_X?"Christmas special<i>Today only</i>":"Weekend special<i>Ends Sunday midnight</i>")+"</span>":"")+"<b>"+t+"</b>"+(SP_WK?spCd():"")+"<small>"+sub+"</small>"+btn+won+"<p class='skm' id='spMsg'></p></div><canvas class='spfx' id='spCv'></canvas>";if(SP_T){clearInterval(SP_T);SP_T=null}if($("spNx")||$("cdH"))SP_T=setInterval(function(){var e=$("spNx"),h=$("cdH");if(h){if(spWk()!==SP_WK){location.reload();return}var l=spWkLeft();h.textContent=l[0];$("cdM").textContent=(l[1]<10?"0":"")+l[1]}if(e)e.textContent=spLeft();if(!e&&!h){clearInterval(SP_T);SP_T=null}},30000);
   if(SPN&&SPN.today&&SPN.idx!=null)spHit(SPN.idx,true);
   var g=$("spGo");if(g)g.onclick=(GUEST||!USER)?goAuth:(STK&&STK.today)?doSpin:function(){$("stk").scrollIntoView({behavior:"smooth",block:"center"})}}
 async function doSpin(){var g=$("spGo");if(!g)return;if(spWk()!==SP_WK){location.reload();return}g.disabled=true;g.textContent="Spinning\u2026";
@@ -2531,5 +2554,23 @@ function tick(){if(isNaN(T))return;var d=T-Date.now();if(d<=0){w.classList.add("
   ["copy","cut","contextmenu","dragstart"].forEach(function(ev){document.addEventListener(ev,function(e){var p=document.getElementById("play");if(p&&!p.classList.contains("hide")&&p.contains(e.target))e.preventDefault()},true)});
 })();
 </script>
+<script>/* Christmas Day look: switches on at 12:00 AM on 25 Dec 2026 (Sri Lanka) and off at the next midnight */
+(function(){var A=Date.parse("2026-12-25T00:00:00+05:30"),B=A+86400000,on=false;
+function pine(x,h,c){var s="",w=h*.30,i;for(i=0;i<4;i++){var t=400-h+i*h*.19,b=t+h*.34,k=w*(.42+i*.2);s+="M"+x+" "+t+"L"+(x-k)+" "+b+"Q"+x+" "+(b-h*.05)+" "+(x+k)+" "+b+"Z"}return "<path d='"+s+"M"+(x-h*.022)+" 380h"+h*.044+"v24h-"+h*.044+"z' fill='"+c+"'/>"}
+function R(i){var v=Math.sin(i*91.7+4.1)*43758.5;return v-Math.floor(v)}
+function show(){on=true;document.body.classList.add("xmas");var W=Math.max(innerWidth,360),d=document.createElement("div"),s="",i;d.id="xbg";d.setAttribute("aria-hidden","true");
+ for(i=0;i<W/46;i++)s+=pine(i*46+R(i)*30,90+R(i+40)*90,"#0d1546");for(i=0;i<W/92;i++)s+=pine(i*92+R(i+9)*60,150+R(i+70)*110,"#0a1036");
+ var tx=W<760?W-58:W-150,th=W<760?120:300;for(i=0;i<W/150;i++){var px=i*150+R(i+21)*90;if(Math.abs(px-tx)>th*.4)s+=pine(px,170+R(i+90)*120,"#060a24")}
+ s+=pine(tx,th,"#0e4a3a");var C=["#ffd98a","#ff7b7b","#8fb0ff","#7ff0b5"],n;for(i=0;i<4;i++)for(n=-i-1;n<=i+1;n++){var y=400-th+i*th*.19+th*.28;s+="<circle cx='"+(tx+n*th*.048)+"' cy='"+(y-Math.abs(n)*2)+"' r='"+(th*.0105+1)+"' fill='"+C[(i*2+n+9)%4]+"'/>"}
+ var q=th*.05,yy=400-th;s+="<path d='M"+tx+" "+(yy-q)+"l"+q*.3+" "+q*.66+" "+q*.72+" "+q*.1+" -"+q*.52+" "+q*.5+" "+q*.13+" "+q*.72+" -"+q*.63+" -"+q*.35+" -"+q*.63+" "+q*.35+" "+q*.13+" -"+q*.72+" -"+q*.52+" -"+q*.5+" "+q*.72+" -"+q*.1+"z' fill='#ffe39a'/>";
+ s+="<path d='M0 372Q"+W*.22+" 340 "+W*.5+" 366T"+W+" 354V400H0z' fill='#c9d3ff' opacity='.20'/><path d='M0 388Q"+W*.3+" 364 "+W*.62+" 384T"+W+" 374V400H0z' fill='#dfe5ff' opacity='.30'/>";
+ var L="",cs=["#ffd98a","#ff7b7b","#7ff0b5","#8fb0ff"],seg=W<760?W/2:W/4;var path="M0 4",k;for(k=0;k*seg<W;k++)path+="Q"+(k+.5)*seg+" 62 "+(k+1)*seg+" 4";for(k=0;k*seg<W;k++)for(i=1;i<8;i++){var u=i/8;L+="<circle cx='"+(k+u)*seg+"' cy='"+(4+4*u*(1-u)*29+5)+"' r='4' fill='"+cs[(k+i)%4]+"'/>"}
+ d.innerHTML="<svg class='sc' viewBox='0 0 "+W+" 400' preserveAspectRatio='xMidYMax slice'>"+s+"</svg>";
+ var N=W<760?26:46;for(i=0;i<N;i++){var f=document.createElement("i"),z=1.5+Math.random()*3;f.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;opacity:"+(.35+Math.random()*.5)+";--x:"+(Math.random()*80-40)+"px;animation-duration:"+(9+Math.random()*10)+"s;animation-delay:-"+Math.random()*19+"s";d.appendChild(f)}
+ document.body.insertBefore(d,document.body.firstChild);
+ var k2=document.getElementById("stk");if(k2&&!document.getElementById("xmsg")){var m=document.createElement("div");m.id="xmsg";m.className="xmsg";m.innerHTML="<svg viewBox='0 0 48 48' aria-hidden='true'><rect x='7' y='21' width='34' height='22' rx='3' fill='#c62f45'/><rect x='4' y='14' width='40' height='9' rx='2.5' fill='#e2584a'/><rect x='21' y='14' width='6' height='29' fill='#ffd98a'/><path d='M24 14c-3-9-14-10-13-4 .6 3.500 7 4 13 4zm0 0c3-9 14-10 13-4-.6 3.500-7 4-13 4z' fill='none' stroke='#ffd98a' stroke-width='2.600'/></svg><div><b>Merry Christmas!</b><span>Today is the last day of Season 1. Finish your tasks and spin for your gift.</span></div>";k2.parentNode.insertBefore(m,k2)}
+ setInterval(function(){var g=false;try{g=!!(GMR&&GMR.run)}catch(e){}d.classList.toggle("hold",g||document.hidden)},700)}
+function t(){var n=Date.now();if(!on&&n>=A&&n<B)show();else if(on&&n>=B){var e=document.getElementById("xbg"),m=document.getElementById("xmsg");e&&e.remove();m&&m.remove();document.body.classList.remove("xmas");on=false}}
+t();setInterval(t,5000)})();</script>
 </body>
 </html>
