@@ -292,6 +292,7 @@ span.pav{font-size:1.6rem!important}
 @media (prefers-reduced-motion:reduce){#agov .hl,#agov .agarrow{animation:none}}
 .aps .apb+.aph{margin-top:2px}
 .xmsg .xgb{margin-left:auto;flex:none;font:inherit;font-weight:500;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:linear-gradient(90deg,#ffe3a3,#ffc861);color:#1d1204;cursor:pointer;box-shadow:0 0 0 0 rgba(255,217,138,.5);animation:xgp 2s ease-out infinite}.xmsg .xgw{margin-left:auto;flex:none;display:flex;gap:8px}.xmsg .xgw i{font-style:normal;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,217,138,.6);color:#ffe3a3;white-space:nowrap}
+.xmsg.xmph{margin:0;padding:16px 18px}
 @keyframes xgp{70%,100%{box-shadow:0 0 0 14px rgba(255,217,138,0)}}
 @media(max-width:640px){.xmsg{flex-wrap:wrap}.xmsg>div:not(.xgw){flex:1 1 60%}.xmsg .xgb{width:100%;margin:0}.xmsg .xgw{margin:0;width:100%}}
 #xgo{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,4,18,.86)}
@@ -1520,7 +1521,11 @@ function hgGoTask(p){var el=p&&$("xt"+p.id);if(el)el.scrollIntoView({behavior:"s
 function hgGoStk(){var el=$("stk");if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}
 function hgEsc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var STK_HOME=null;
-function placeStk(inHero){var s=$("stk"),b=$("hg");if(!s||!b)return;if(!STK_HOME){STK_HOME=document.createComment("stk");s.parentNode.insertBefore(STK_HOME,s)}
+function xmPlace(){var m=$("xmsg"),r=$("sRank"),sc=r&&r.closest(".scard"),w=sc&&sc.closest(".wbar"),h=$("lch");if(!m)return;
+  if(sc&&w&&sc.getClientRects().length&&sc.offsetWidth>w.offsetWidth*.6){if(m.previousElementSibling!==sc)sc.parentNode.insertBefore(m,sc.nextSibling);m.classList.add("xmph")}
+  else if(m.classList.contains("xmph")){m.classList.remove("xmph");if(h)h.parentNode.insertBefore(m,h)}}
+function placeStk(inHero){placeStk0(inHero);try{xmPlace()}catch(e){}}
+function placeStk0(inHero){var s=$("stk"),b=$("hg");if(!s||!b)return;if(!STK_HOME){STK_HOME=document.createComment("stk");s.parentNode.insertBefore(STK_HOME,s)}
   var sc=document.querySelector(".scard");
   if(inHero){b.className="hg hg-s";if(s.parentNode!==b){b.innerHTML="";b.appendChild(s)}
     var stacked=sc&&Math.abs(sc.getBoundingClientRect().left-b.getBoundingClientRect().left)<40;
@@ -1910,7 +1915,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=4,PV_NEW=false,PV_SPIN=false;
+var PV=5,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
@@ -2674,7 +2679,7 @@ function show(){on=true;document.body.classList.add("xmas");var W=Math.max(inner
  d.innerHTML="<svg class='sc' viewBox='0 0 "+W+" 400' preserveAspectRatio='xMidYMax slice'>"+s+"</svg>";
  var N=W<760?26:46;for(i=0;i<N;i++){var f=document.createElement("i"),z=1.5+Math.random()*3;f.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;opacity:"+(.35+Math.random()*.5)+";--x:"+(Math.random()*80-40)+"px;animation-duration:"+(9+Math.random()*10)+"s;animation-delay:-"+Math.random()*19+"s";d.appendChild(f)}
  document.body.insertBefore(d,document.body.firstChild);
- var k2=document.getElementById("stk");if(k2&&!document.getElementById("xmsg")){var m=document.createElement("div");m.id="xmsg";m.className="xmsg";m.innerHTML="<svg viewBox='0 0 48 48' aria-hidden='true'><rect x='7' y='21' width='34' height='22' rx='3' fill='#c62f45'/><rect x='4' y='14' width='40' height='9' rx='2.5' fill='#e2584a'/><rect x='21' y='14' width='6' height='29' fill='#ffd98a'/><path d='M24 14c-3-9-14-10-13-4 .6 3.500 7 4 13 4zm0 0c3-9 14-10 13-4-.6 3.500-7 4-13 4z' fill='none' stroke='#ffd98a' stroke-width='2.600'/></svg><div><b>Merry Christmas!</b><span>Today is the last day of Season 1. Finish your tasks and spin for your gift.</span></div>";k2.parentNode.insertBefore(m,k2);try{if(USER)gfLoad()}catch(e){}}
+ var k2=document.getElementById("stk");if(k2&&!document.getElementById("xmsg")){var m=document.createElement("div");m.id="xmsg";m.className="xmsg";m.innerHTML="<svg viewBox='0 0 48 48' aria-hidden='true'><rect x='7' y='21' width='34' height='22' rx='3' fill='#c62f45'/><rect x='4' y='14' width='40' height='9' rx='2.5' fill='#e2584a'/><rect x='21' y='14' width='6' height='29' fill='#ffd98a'/><path d='M24 14c-3-9-14-10-13-4 .6 3.500 7 4 13 4zm0 0c3-9 14-10 13-4-.6 3.500-7 4-13 4z' fill='none' stroke='#ffd98a' stroke-width='2.600'/></svg><div><b>Merry Christmas!</b><span>Today is the last day of Season 1. Finish your tasks and spin for your gift.</span></div>";k2.parentNode.insertBefore(m,k2);try{xmPlace()}catch(e){}try{if(USER)gfLoad()}catch(e){}}
  setInterval(function(){var g=false;try{g=!!(GMR&&GMR.run)}catch(e){}d.classList.toggle("hold",g||document.hidden)},700)}
 function t(){var n=Date.now();if(!on&&n>=A&&n<B)show();else if(on&&n>=B){var e=document.getElementById("xbg"),m=document.getElementById("xmsg");e&&e.remove();m&&m.remove();document.body.classList.remove("xmas");on=false}}
 t();setInterval(t,5000)})();</script>
