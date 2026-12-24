@@ -1093,7 +1093,7 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 #xbg.hold i{animation-play-state:paused}
 #xbg .lt{position:absolute;left:0;right:0;top:0;height:64px;width:100%}
 #xbg .lt circle{animation:xl 2.4s ease-in-out infinite}#xbg .lt circle:nth-of-type(2n){animation-delay:1.2s}#xbg .lt circle:nth-of-type(3n){animation-delay:.6s}@keyframes xl{50%{opacity:.35}}
-body.xmas>*:not(#xbg):not(script):not(style):not(.top):not(header){position:relative;z-index:1}
+:where(body.xmas>*:not(#xbg):not(script):not(style):not(.top):not(header)){position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){#xbg i{display:none}#xbg .lt circle{animation:none}}
 .xmsg{display:flex;align-items:center;gap:16px;margin:18px 0 18px;padding:16px 20px;border-radius:18px;border:1px solid rgba(255,217,138,.45);background:linear-gradient(100deg,rgba(20,110,80,.42),rgba(60,50,190,.36));text-align:left}
 .xmsg svg{width:46px;height:46px;flex:none}.xmsg b{display:block;font-weight:500;font-size:1.15rem}.xmsg span{color:#d5daf2;font-size:.92rem}
