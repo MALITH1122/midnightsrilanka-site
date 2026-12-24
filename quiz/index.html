@@ -309,7 +309,7 @@ body:not(.guest) .pfb .connrow:not(.hide){display:contents}.pfb .cchip{min-width
 body:not(.guest) .pfb .pip{order:5;margin:0}.pfb .cupd{order:6;justify-self:end;border:0;padding:0;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;min-height:36px;white-space:nowrap;margin-right:2px}.pfb .wwho .dot{flex:none;margin-right:6px}.pfb .pinfo{font-size:.86rem;min-height:36px}}
 .xmsg.xmph{margin:0;padding:16px 18px}
 #xmsg#xmsg{position:relative;display:block;overflow:hidden;min-height:132px;padding:43px 136px 12px 18px;border:1px solid rgba(255,217,138,.5);border-radius:18px;background:radial-gradient(220px 170px at calc(100% - 70px) 62%,#2b3592,rgba(27,32,102,.6) 60%,transparent),#101338}#xmsg.xmph{margin:0}
-#xmsg>svg{display:none}#xmsg .xart{position:absolute;inset:0;pointer-events:none}#xmsg .xart svg{position:absolute;left:0;top:0;width:auto;height:auto}#xmsg>div:not(.xart){position:relative;z-index:1}#xmsg b{display:block;font-size:1.15rem;font-weight:600;line-height:1.2;white-space:nowrap}#xmsg span{display:block;color:#cfd4ee;font-size:.82rem;line-height:1.3;margin-top:3px}
+#xmsg#xmsg.hide{display:none}#xmsg>svg{display:none}#xmsg .xart{position:absolute;inset:0;pointer-events:none}#xmsg .xart svg{position:absolute;left:0;top:0;width:auto;height:auto}#xmsg>div:not(.xart){position:relative;z-index:1}#xmsg b{display:block;font-size:1.15rem;font-weight:600;line-height:1.2;white-space:nowrap}#xmsg span{display:block;color:#cfd4ee;font-size:.82rem;line-height:1.3;margin-top:3px}
 #xmsg .xgb{position:relative;z-index:1;display:block;width:142px;min-height:38px;margin:8px 0 0 -3px;padding:0 10px;font-size:.92rem;font-weight:600}#xmsg.op .xgw{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #xmsg .lt{animation:xtw 1.8s ease-in-out infinite}#xmsg .lt:nth-child(2n){animation-delay:-.9s}#xmsg .sw{animation:xsw 4.4s ease-in-out infinite;transform-box:view-box}#xmsg .sw.s2{animation-delay:-1.7s}
 @media(max-width:379px){#xmsg#xmsg{padding-left:14px;padding-right:112px}#xmsg b{font-size:1rem}#xmsg .xgb{width:132px}}
@@ -1498,7 +1498,7 @@ function applySet(name){if(!SETS[name])name="crypto";var changed=name!==QSET||!$
 buildRows();
 var SB_URL="https://pesyetsbbjmprpwpdvze.supabase.co",SB_KEY="sb_publishable_aMZJN7rKW2or4of-FdoV_g_hu8Zi3hK";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
-sb.from("app_settings").select("key,value").in("key",["quiz_set","quiz_seconds","rules_v2","points_v2","quiz_open_at","bonus_on","streak_on","spin_on"]).then(function(r){var oa=null;(r.data||[]).forEach(function(x){if(x.key==="quiz_open_at")oa=x.value;});if(window.setOpenAt)window.setOpenAt(oa);(r.data||[]).forEach(function(x){if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="points_v2"&&x.value)PTS=x.value;if(x.key==="rules_v2")setV2(x.value===true);if(x.key==="bonus_on")setBonus(x.value===true);if(x.key==="streak_on")setStreak(x.value===true);if(x.key==="spin_on")setSpin(x.value===true)})},function(){});
+sb.from("app_settings").select("key,value").in("key",["quiz_set","quiz_seconds","rules_v2","points_v2","quiz_open_at","bonus_on","streak_on","spin_on","gift_on"]).then(function(r){var oa=null;(r.data||[]).forEach(function(x){if(x.key==="quiz_open_at")oa=x.value;});if(window.setOpenAt)window.setOpenAt(oa);(r.data||[]).forEach(function(x){if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="points_v2"&&x.value)PTS=x.value;if(x.key==="rules_v2")setV2(x.value===true);if(x.key==="bonus_on")setBonus(x.value===true);if(x.key==="streak_on")setStreak(x.value===true);if(x.key==="spin_on")setSpin(x.value===true);if(x.key==="gift_on")setGift(x.value===true)})},function(){});
 var USER=null,NAME="",PLAYED={},SCORES={},POSTS=[],CLAIMED={},ST={quiz:0,community:0,total:0,rank:null};var MAXQ=250;
 /* points v2 (server setting rules_v2): Discord + Telegram required, speed tiers, role bonus, referrals */
 var V2=false,READY=true,PTS={discord:30,telegram:30,x:30},CC=null,DC_SCOPE="identify email guilds.members.read";
@@ -1591,7 +1591,7 @@ function renderCProg(){var b=$("cpr");if(!b)return;if(GUEST||!USER||!POSTS.lengt
 }
 var PROG={},QUIZ_OPEN=true,INVLEFT=0,INVMAX=0;
 async function loadPlayed(){
-  try{var st=await sb.from("app_settings").select("key,value").in("key",["quiz_open","quiz_set","quiz_seconds","rules_v2","points_v2","bonus_on","streak_on","spin_on"]);(st.data||[]).forEach(function(x){if(x.key==="quiz_open")QUIZ_OPEN=x.value!==false;if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="rules_v2")setV2(x.value===true);if(x.key==="points_v2"&&x.value)PTS=x.value;if(x.key==="bonus_on")setBonus(x.value===true);if(x.key==="streak_on")setStreak(x.value===true);if(x.key==="spin_on")setSpin(x.value===true)})}catch(e){}
+  try{var st=await sb.from("app_settings").select("key,value").in("key",["quiz_open","quiz_set","quiz_seconds","rules_v2","points_v2","bonus_on","streak_on","spin_on","gift_on"]);(st.data||[]).forEach(function(x){if(x.key==="quiz_open")QUIZ_OPEN=x.value!==false;if(x.key==="quiz_set")applySet(x.value);if(x.key==="quiz_seconds")setSecs(x.value);if(x.key==="rules_v2")setV2(x.value===true);if(x.key==="points_v2"&&x.value)PTS=x.value;if(x.key==="bonus_on")setBonus(x.value===true);if(x.key==="streak_on")setStreak(x.value===true);if(x.key==="spin_on")setSpin(x.value===true);if(x.key==="gift_on")setGift(x.value===true)})}catch(e){}
   if(GUEST){renderCards();return}
   var r=await sb.rpc("my_played");
   PLAYED={};
@@ -1939,7 +1939,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=11,PV_NEW=false,PV_SPIN=false;
+var PV=12,GIFT_ON=false,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
@@ -1973,7 +1973,8 @@ function xmArt(){var m=$("xmsg");if(!m)return;var w=Math.round(m.clientWidth),op
   d.innerHTML="<svg width='"+w+"' height='134' viewBox='0 0 "+w+" 134'><defs><linearGradient id='gcA'><stop offset='0' stop-color='#fff0c4'/><stop offset='.5' stop-color='#ffd27a'/><stop offset='1' stop-color='#e2a23a'/></linearGradient><linearGradient id='gcP' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='#e0435a'/><stop offset='1' stop-color='#8f1a35'/></linearGradient><linearGradient id='gcL' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='#f2637a'/><stop offset='1' stop-color='#c42f48'/></linearGradient><radialGradient id='gcG'><stop offset='0' stop-color='#fff6da'/><stop offset='.35' stop-color='#ffd98a' stop-opacity='.55'/><stop offset='1' stop-color='#ffd98a' stop-opacity='0'/></radialGradient><radialGradient id='gcB' cx='.34' cy='.28' r='.85'><stop offset='0' stop-color='#8f9bff'/><stop offset='.35' stop-color='#3a45e0'/><stop offset='1' stop-color='#10125a'/></radialGradient><radialGradient id='gcR' cx='.34' cy='.28' r='.85'><stop offset='0' stop-color='#ff9aa8'/><stop offset='.35' stop-color='#d23350'/><stop offset='1' stop-color='#5f0d26'/></radialGradient></defs>"+S+G+"<g fill='none' stroke-width='2' stroke-linecap='round'>"+P.map(function(q,j){return "<path d='"+q+"' stroke='"+C[j]+"'/>"}).join("")+"</g><g>"+L+"</g></svg>"}
 async function gfLoad(){if(GUEST||!USER){GF={loaded:false};renderGF();return}var r=await sb.rpc("gift_status");if(!r.error&&r.data){GF=r.data;GF.loaded=true}renderGF()}
 function gfPt(){return GF.points!=null}
-function renderGF(){renderGF0();try{xmArt()}catch(e){}}
+function setGift(v){var c=GIFT_ON!==v;GIFT_ON=v;if(c&&v&&USER)gfLoad();else renderGF()}
+function renderGF(){var gm=$("xmsg");if(gm)gm.classList.toggle("hide",!GIFT_ON);if(!GIFT_ON)return;renderGF0();try{xmArt()}catch(e){}}
 function renderGF0(){var m=$("xmsg");if(!m)return;try{xmPlace()}catch(e){}var o=m.querySelector(".xgb,.xgw");if(o)o.remove();var sp=m.querySelector("div:not(.xart)>span");if(sp&&!sp.dataset.t)sp.dataset.t=sp.textContent;
   if(GUEST||!USER||!GF.loaded||!GF.open){if(sp)sp.textContent=sp.dataset.t;return}
   if(gfPt()){sp.textContent=GF.night?"Your NIGHT comes with the Season 1 rewards.":"Your points are in your total.";var w=document.createElement("div");w.className="xgw";w.innerHTML=(GF.night?"<i>"+GF.night+" NIGHT</i>":"")+"<i>+"+GF.points+" points</i>";m.appendChild(w);return}
@@ -1995,7 +1996,7 @@ function lcGo(id){var e=$(id);if(e)e.scrollIntoView({behavior:"smooth",block:"ce
 function lcItems(){var L=[],n=hgCount(),t=Date.now()<HG_END;function a(i,x,p,g){L.push({i:i,x:x,p:p,g:g})}
   if(STREAK_ON&&STK&&!STK.today)a("cal","Daily check-in","+"+STK.next,hgGoStk);
   if(SPIN_ON&&SPN&&!SPN.today)a("spin","Christmas spin","+"+Math.min.apply(null,SP_VAL)+" to +"+SP_TOP,function(){lcGo("spn")});
-  if(GF.loaded&&GF.open&&!gfPt()&&$("xmsg"))a("gift","Christmas gift","Surprise",function(){lcGo("xmsg");setTimeout(gfShow,500)});
+  if(GIFT_ON&&GF.loaded&&GF.open&&!gfPt()&&$("xmsg"))a("gift","Christmas gift","Surprise",function(){lcGo("xmsg");setTimeout(gfShow,500)});
   if(!t)return L;
   if(QUIZ_OPEN&&n.qt>n.qd)a("quiz",(n.qt-n.qd)+" quiz topic"+(n.qt-n.qd>1?"s":"")+" left","up to +"+n.ql,function(){var c=n.next;if(c&&c.row)c.row.scrollIntoView({behavior:"smooth",block:"center"})});
   if(GM&&!GM.played&&GM.can_play!==false&&GM.mode!=="off")a("tap","Midnight Tap","up to +"+gmTot(),function(){lcGo("gmo")});
@@ -2718,7 +2719,7 @@ function show(){on=true;document.body.classList.add("xmas");var W=Math.max(inner
  d.innerHTML="<svg class='sc' viewBox='0 0 "+W+" 400' preserveAspectRatio='xMidYMax slice'>"+s+"</svg>";
  var N=W<760?26:46;for(i=0;i<N;i++){var f=document.createElement("i"),z=1.5+Math.random()*3;f.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;opacity:"+(.35+Math.random()*.5)+";--x:"+(Math.random()*80-40)+"px;animation-duration:"+(9+Math.random()*10)+"s;animation-delay:-"+Math.random()*19+"s";d.appendChild(f)}
  document.body.insertBefore(d,document.body.firstChild);
- var k2=document.getElementById("stk");if(k2&&!document.getElementById("xmsg")){var m=document.createElement("div");m.id="xmsg";m.className="xmsg";m.innerHTML="<svg viewBox='0 0 48 48' aria-hidden='true'><rect x='7' y='21' width='34' height='22' rx='3' fill='#c62f45'/><rect x='4' y='14' width='40' height='9' rx='2.5' fill='#e2584a'/><rect x='21' y='14' width='6' height='29' fill='#ffd98a'/><path d='M24 14c-3-9-14-10-13-4 .6 3.500 7 4 13 4zm0 0c3-9 14-10 13-4-.6 3.500-7 4-13 4z' fill='none' stroke='#ffd98a' stroke-width='2.600'/></svg><div><b>Merry Christmas!</b><span>A surprise gift is waiting for players.</span></div>";k2.parentNode.insertBefore(m,k2);try{xmPlace();xmArt()}catch(e){}try{if(USER)gfLoad()}catch(e){}}
+ var k2=document.getElementById("stk");if(k2&&!document.getElementById("xmsg")){var m=document.createElement("div");m.id="xmsg";m.className="xmsg";m.innerHTML="<svg viewBox='0 0 48 48' aria-hidden='true'><rect x='7' y='21' width='34' height='22' rx='3' fill='#c62f45'/><rect x='4' y='14' width='40' height='9' rx='2.5' fill='#e2584a'/><rect x='21' y='14' width='6' height='29' fill='#ffd98a'/><path d='M24 14c-3-9-14-10-13-4 .6 3.500 7 4 13 4zm0 0c3-9 14-10 13-4-.6 3.500-7 4-13 4z' fill='none' stroke='#ffd98a' stroke-width='2.600'/></svg><div><b>Merry Christmas!</b><span>A surprise gift is waiting for players.</span></div>";k2.parentNode.insertBefore(m,k2);m.classList.toggle("hide",!GIFT_ON);try{xmPlace();xmArt()}catch(e){}try{if(USER)gfLoad()}catch(e){}}
  setInterval(function(){var g=false;try{g=!!(GMR&&GMR.run)}catch(e){}d.classList.toggle("hold",g||document.hidden)},700)}
 function t(){var n=Date.now();if(!on&&n>=A&&n<B)show();else if(on&&n>=B){var e=document.getElementById("xbg"),m=document.getElementById("xmsg");e&&e.remove();m&&m.remove();document.body.classList.remove("xmas");on=false}}
 t();setInterval(t,5000)})();</script>
