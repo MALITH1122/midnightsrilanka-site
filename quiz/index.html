@@ -1234,7 +1234,6 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
       <h1 id="qTitle">Warm-up Quiz</h1>
       <p class="wlead"><span id="qLead">Test your crypto knowledge: Bitcoin, wallets, blockchain and staying safe.</span><span hidden> <span id="n"></span><span id="sc"></span></span></p>
       <div id="gbanner" class="gbanner"><div class="gtx"><b>Sign in to play and earn points</b><span>Look around first, or try the practice round. It takes 10 seconds to sign in with Google, email or Discord.</span></div><button type="button" class="gbtn" id="gsign">Sign in to play</button></div>
-      <p class="wsl">Everyone can play. Season 1 rewards are for Sri Lankan community members only.</p>
       <div class="pfb" id="pfb">
       <button type="button" class="wwho" id="who"></button>
       <div class="connrow hide" id="connrow" aria-label="Connected accounts"></div>
@@ -1933,7 +1932,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=8,PV_NEW=false,PV_SPIN=false;
+var PV=9,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
