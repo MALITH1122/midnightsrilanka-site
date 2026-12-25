@@ -1534,7 +1534,7 @@ function renderStats(){
 
 
 /* ---- hero: season at a glance ---- */
-var HG_V="s",LBTOP=[],HG_END=Date.parse("2026-12-25T19:30:00+05:30"),HG_T=null;
+var HG_V="s",LBTOP=[],HG_END=Date.parse("2026-12-26T00:00:00+05:30"),HG_T=null;
 function hgLeft(){var m=Math.max(0,Math.floor((HG_END-Date.now())/60000));return{d:Math.floor(m/1440),h:Math.floor(m%1440/60),m:m%60}}
 function hgCount(){var L=ACT(),d=L.filter(function(c){return PLAYED[c.id]}).length,tot=0,dn=0,cp=0,next=null,nt=null;
   POSTS.slice().sort(function(a,b){return a.id-b.id}).forEach(function(p){KINDS.forEach(function(k){if(p["pts_"+k]==null)return;tot++;if(CLAIMED[p.id+":"+k])dn++;else{cp+=p["pts_"+k];if(!nt)nt=p}})});
@@ -1857,7 +1857,7 @@ function renderStreak(){var b=$("stk");if(!b)return;if(!STREAK_ON||!QUIZ_OPEN){b
   else{t=d.day?"Day "+d.day+" streak":"Start your streak";sub=SP_WK==="x"?"This is the last check-in of the season.":"Check in now for +"+d.next+" points. Miss a day and it starts again at +5.";btn="<button type='button' class='skb' id='skGo'>Check in +"+d.next+"</button>"}
   var fest=FEST(),tree=!!(d.today&&!GUEST&&USER&&fest);b.classList.toggle('xm',fest);b.innerHTML=(fest?SK_GAR:'')+"<div class='sk1'><span class='skic' id='skIc'>"+(tree?SK_TREE:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/><path d=\"m9 15 2 2 4-4\"/></svg>")+"</span><div class='skt'><b>"+t+"</b><small>"+sub+"</small></div>"+btn+"</div><div class='skc'>"+ch+"</div><p class='skm' id='skMsg'></p><canvas class='skfx' id='skCv'></canvas>";
   var g=$("skGo");if(g)g.onclick=(GUEST||!USER)?goAuth:doCheckin;var l=b.querySelector(".skgo2");if(l)l.onclick=function(e){e.preventDefault();$("spn").scrollIntoView({behavior:"smooth",block:"center"})};renderSpin()}
-var SK_END=new Date("2026-12-25T19:30:00+05:30").getTime();
+var SK_END=new Date("2026-12-26T00:00:00+05:30").getTime();
 function FEST(){return Date.now()<SK_END}
 var SK_TREE='<svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5 7 11h3l-4 5h12l-4-5h3z"/><path d="M12 16v4"/><path d="m12 2.2.7 1.6 1.7.1-1.3 1.1.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.1 1.7-.1z" fill="#ffd36b" stroke="#ffd36b" stroke-width=".6"/></svg>';
 var SK_GAR=(function(){var s='<svg class="gar" viewBox="0 0 800 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q100 14 200 4T400 4T600 4T800 4" fill="none" stroke="#2d6b4a" stroke-width="1.5"/>',cl=["#ff5a6e","#ffd36b","#6ee7a8","#8b9bff"];for(var i=0;i<16;i++)s+='<circle class="bulb" cx="'+(25+i*50)+'" cy="'+(i%2?11:7)+'" r="3.2" fill="'+cl[i%4]+'" style="animation-delay:'+(i*.13)+'s"/>';return s+"</svg>"})();
@@ -1939,7 +1939,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=13,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
+var PV=14,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
@@ -2521,7 +2521,7 @@ function renderTasks(){setTimeout(markNewHead,0);setTimeout(syncCols,30);
       if(res.error){
         var m=res.error.message||"";
         cm.className="msg err";
-        cm.textContent=m.indexOf("reply url used")>=0?"That reply link has already been used.":m.indexOf("bad reply url")>=0?"Check your reply link and try again.":"Could not claim right now. Try again.";
+        cm.textContent=/season ended/.test(m)?"Season 1 has ended.":m.indexOf("reply url used")>=0?"That reply link has already been used.":m.indexOf("bad reply url")>=0?"Check your reply link and try again.":"Could not claim right now. Try again.";
         upd();return
       }
       celebrate(typeof res.data==="number"?res.data:0,p);
@@ -2578,7 +2578,7 @@ async function begin(c){
   var r=await sb.rpc("start_quiz",{p_category:c.id});
   S.busy=false;
   if(r.error){
-    var em=r.error.message||"";say("lbmsg",r.error.code==="23505"?"You have already played this topic.":/quiz closed/.test(em)?"The quiz is closed right now. Check back soon!":/not active/.test(em)?"This quiz changed. Refresh the page to see the new topics.":/banned/.test(em)?"Your account can\u2019t play the quiz.":/need discord/.test(em)?"Connect Discord and join the Midnight server first.":/need telegram/.test(em)?"Join Midnight Sri Lanka on Telegram and connect it first.":"Could not start the quiz. Try again.");if(/need (discord|telegram)/.test(em)){READY=false;renderCards();focusReq("")}if(/quiz closed/.test(em)){QUIZ_OPEN=false;renderCards()}
+    var em=r.error.message||"";say("lbmsg",r.error.code==="23505"?"You have already played this topic.":/season ended/.test(em)?"Season 1 has ended.":/quiz closed/.test(em)?"The quiz is closed right now. Check back soon!":/not active/.test(em)?"This quiz changed. Refresh the page to see the new topics.":/banned/.test(em)?"Your account can\u2019t play the quiz.":/need discord/.test(em)?"Connect Discord and join the Midnight server first.":/need telegram/.test(em)?"Join Midnight Sri Lanka on Telegram and connect it first.":"Could not start the quiz. Try again.");if(/need (discord|telegram)/.test(em)){READY=false;renderCards();focusReq("")}if(/quiz closed/.test(em)){QUIZ_OPEN=false;renderCards()}
     loadPlayed();return
   }
   applyLang();S.cat=c;S.attempt=r.data;S.answered=!!PROG[c.id];$("play").classList.add("loading");say("q","");$("opts").innerHTML="";say("fb","");say("prog","");$("clock").textContent="";show("play");nextQ()
