@@ -98,7 +98,7 @@
 #play.loading .qbody{opacity:0;transform:translateY(6px)}
 #play.loading .bar i{transition:none}
 .inv{visibility:hidden}
-.send{margin:16px 0;padding:18px 20px;border:1px solid rgba(255,217,138,.4);border-radius:14px;background:linear-gradient(100deg,rgba(255,217,138,.13),rgba(91,99,255,.1))}.send b{display:block;font-size:1.25rem;font-weight:600;color:#ffe3a0}.send p{margin:6px 0 0;color:#d5daff;font-size:.98rem;line-height:1.5}body.sover #xtasks .acts,body.sover #xtasks .claim{opacity:.45;pointer-events:none}body.sover #cpr{display:none!important}body.sover #lch,body.sover #hg,body.sover .sovh{display:none!important}
+.send{margin:16px 0;padding:18px 20px;border:1px solid rgba(255,217,138,.4);border-radius:14px;background:linear-gradient(100deg,rgba(255,217,138,.13),rgba(91,99,255,.1))}.send b{display:block;font-size:1.25rem;font-weight:600;color:#ffe3a0}.send p{margin:6px 0 0;color:#d5daff;font-size:.98rem;line-height:1.5}body.sover #xtasks .acts,body.sover #xtasks .claim{opacity:.45;pointer-events:none}body.sover #cpr{display:none!important}body.sover #lch,body.sover #hg,body.sover .sovh,body.scut #lch,body.scut .sovh{display:none!important}
 .qclosed{margin:10px 0 0;padding:10px 14px;border:1px solid #5a4a1a;border-radius:10px;background:#1f1a0b;color:#ffd27a;font-size:.92rem}
 .mdl{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .2s}
 .mdl.on{opacity:1;pointer-events:auto}
@@ -1507,11 +1507,17 @@ var V2=false,READY=true,PTS={discord:30,telegram:30,x:30},CC=null,DC_SCOPE="iden
 function say(id,t){$(id).textContent=t}
 function cleanName(v){return (v||"").trim()}
 function ACT(){return CATS.filter(function(c){return !c.soon})}
-/* Season over: say so, and keep only the Christmas gift going until it closes */
-function sOver(){var o=!QUIZ_OPEN&&Date.now()>=HG_END,e=$("sEnd");document.body.classList.toggle("sover",o);if(!e)return;e.classList.toggle("hide",!o);
+/* The Season 1 ranking is frozen from S1_CUT (server: app_settings.season1_cut). Until HG_END people can still play,
+   and points from then on are kept apart. Always say so on the page. After HG_END only the "season has ended" note stays. */
+var S1_CUT=Date.parse("2026-12-25T21:30:00+05:30");
+function s1c(){return Date.now()>=S1_CUT}
+function sOver(){var n=Date.now(),o=n>=HG_END,c=!o&&s1c(),e=$("sEnd");document.body.classList.toggle("sover",o);document.body.classList.toggle("scut",c);if(!e)return;e.classList.toggle("hide",!o&&!c);
   ["sLeft","qLeft","cLeft"].forEach(function(i){var x=$(i);if(x)x.parentNode.classList.add("sovh")});
-  if(o)$("sEndP").textContent="Thank you for playing! Final results are coming soon."+(GIFT_ON&&Date.now()<Date.parse("2026-12-26T00:00:00+05:30")?" The Christmas gift box stays open until midnight tonight.":"")}
-function renderCards(){try{sOver()}catch(e){}
+  if(o){e.firstChild.textContent="Season 1 has ended";$("sEndP").textContent="Thank you for playing! Final results are coming soon."}
+  else if(c){e.firstChild.textContent="The Season 1 ranking is closed";$("sEndP").textContent="You can still play until midnight. Points you earn now are saved separately and don\u2019t change the Season 1 ranking."+(ST&&ST.later?" You have +"+ST.later+" there so far.":"")}}
+function sEndNow(){if(Date.now()<HG_END||!QUIZ_OPEN)return;QUIZ_OPEN=false;try{if(!GUEST&&USER){renderCards();renderSpin();renderStreak();renderGameCard()}else sOver()}catch(e){}}
+setInterval(sEndNow,15000);
+function renderCards(){if(Date.now()>=HG_END)QUIZ_OPEN=false;try{sOver()}catch(e){}
   var n=0;
   var qc=$("qclosed");if(qc)qc.classList.toggle("hide",QUIZ_OPEN);
   var lock=V2&&!READY;
@@ -1539,7 +1545,7 @@ function renderStats(){
 
 
 /* ---- hero: season at a glance ---- */
-var HG_V="s",LBTOP=[],HG_END=Date.parse("2026-12-25T20:31:00+05:30"),HG_T=null;
+var HG_V="s",LBTOP=[],HG_END=Date.parse("2026-12-26T00:00:00+05:30"),HG_T=null;
 function hgLeft(){var m=Math.max(0,Math.floor((HG_END-Date.now())/60000));return{d:Math.floor(m/1440),h:Math.floor(m%1440/60),m:m%60}}
 function hgCount(){var L=ACT(),d=L.filter(function(c){return PLAYED[c.id]}).length,tot=0,dn=0,cp=0,next=null,nt=null;
   POSTS.slice().sort(function(a,b){return a.id-b.id}).forEach(function(p){KINDS.forEach(function(k){if(p["pts_"+k]==null)return;tot++;if(CLAIMED[p.id+":"+k])dn++;else{cp+=p["pts_"+k];if(!nt)nt=p}})});
@@ -1862,7 +1868,7 @@ function renderStreak(){var b=$("stk");if(!b)return;if(!STREAK_ON||!QUIZ_OPEN){b
   else{t=d.day?"Day "+d.day+" streak":"Start your streak";sub=spWk()==="x"?"This is the last check-in of the season.":"Check in now for +"+d.next+" points. Miss a day and it starts again at +5.";btn="<button type='button' class='skb' id='skGo'>Check in +"+d.next+"</button>"}
   var fest=FEST(),tree=!!(d.today&&!GUEST&&USER&&fest);b.classList.toggle('xm',fest);b.innerHTML=(fest?SK_GAR:'')+"<div class='sk1'><span class='skic' id='skIc'>"+(tree?SK_TREE:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/><path d=\"m9 15 2 2 4-4\"/></svg>")+"</span><div class='skt'><b>"+t+"</b><small>"+sub+"</small></div>"+btn+"</div><div class='skc'>"+ch+"</div><p class='skm' id='skMsg'></p><canvas class='skfx' id='skCv'></canvas>";
   var g=$("skGo");if(g)g.onclick=(GUEST||!USER)?goAuth:doCheckin;var l=b.querySelector(".skgo2");if(l)l.onclick=function(e){e.preventDefault();$("spn").scrollIntoView({behavior:"smooth",block:"center"})};renderSpin()}
-var SK_END=new Date("2026-12-25T20:31:00+05:30").getTime();
+var SK_END=new Date("2026-12-26T00:00:00+05:30").getTime();
 function FEST(){return Date.now()<SK_END}
 var SK_TREE='<svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5 7 11h3l-4 5h12l-4-5h3z"/><path d="M12 16v4"/><path d="m12 2.2.7 1.6 1.7.1-1.3 1.1.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.1 1.7-.1z" fill="#ffd36b" stroke="#ffd36b" stroke-width=".6"/></svg>';
 var SK_GAR=(function(){var s='<svg class="gar" viewBox="0 0 800 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q100 14 200 4T400 4T600 4T800 4" fill="none" stroke="#2d6b4a" stroke-width="1.5"/>',cl=["#ff5a6e","#ffd36b","#6ee7a8","#8b9bff"];for(var i=0;i<16;i++)s+='<circle class="bulb" cx="'+(25+i*50)+'" cy="'+(i%2?11:7)+'" r="3.2" fill="'+cl[i%4]+'" style="animation-delay:'+(i*.13)+'s"/>';return s+"</svg>"})();
@@ -1888,7 +1894,7 @@ async function doCheckin(){var g=$("skGo");if(g){g.disabled=true;g.textContent="
   var r=await sb.rpc("daily_checkin");
   if(r.error){var m=r.error.message||"";if(/already/.test(m)){await loadStreak();return}
     say("skMsg",/need discord|need telegram/.test(m)?"Connect Discord and Telegram above first, then check in.":/closed|ended/.test(m)?"Check-ins are closed right now.":"Could not check in. Try again.");if(g){g.disabled=false;g.textContent="Check in +"+((STK&&STK.next)||5)}return}
-  var skB=g?skRel(g):null;STK={today:true,day:r.data.day,next:r.data.next};renderStreak();say("skMsg","+"+r.data.points+" points added.");if(skB&&FEST()){var ii=$("skIc");try{skFx(skB,skRel(ii),r.data.points,"skc"+r.data.day)}catch(e){}}try{loadStats();loadLB()}catch(e){}}
+  var skB=g?skRel(g):null;STK={today:true,day:r.data.day,next:r.data.next};renderStreak();say("skMsg","+"+r.data.points+(s1c()?" points saved separately.":" points added."));if(skB&&FEST()){var ii=$("skIc");try{skFx(skB,skRel(ii),r.data.points,"skc"+r.data.day)}catch(e){}}try{loadStats();loadLB()}catch(e){}}
 
 function goAuth(){show("auth")}
 
@@ -1944,7 +1950,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=20,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
+var PV=21,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
@@ -1993,7 +1999,7 @@ function renderGF(){var gm=$("xmsg");if(gm)gm.classList.toggle("hide",!GIFT_ON&&
 function renderGF0(){var m=$("xmsg");if(!m)return;try{xmPlace()}catch(e){}var o=m.querySelector(".xgb,.xgw");if(o)o.remove();var sp=m.querySelector("div:not(.xart)>span");if(sp&&!sp.dataset.t)sp.dataset.t=sp.textContent;
   if(GIFT_SOON){sp.textContent="A surprise gift is inside.";var sb0=document.createElement("button");sb0.type="button";sb0.className="xgb";sb0.textContent="Open my gift";sb0.onclick=gfSoon;m.appendChild(sb0);return}
   if(GUEST||!USER||!GF.loaded||!GF.open){if(sp)sp.textContent=sp.dataset.t;return}
-  if(gfPt()){sp.textContent=GF.night?"Your NIGHT comes with the Season 1 rewards.":"Your points are in your total.";var w=document.createElement("div");w.className="xgw";w.innerHTML=(GF.night?"<i>"+GF.night+" NIGHT</i>":"")+"<i>+"+GF.points+" points</i>";m.appendChild(w);return}
+  if(gfPt()){sp.textContent=GF.night?"Your NIGHT comes with the Season 1 rewards.":s1c()?"Your points are saved separately.":"Your points are in your total.";var w=document.createElement("div");w.className="xgw";w.innerHTML=(GF.night?"<i>"+GF.night+" NIGHT</i>":"")+"<i>+"+GF.points+" points</i>";m.appendChild(w);return}
   sp.textContent="A surprise gift is inside.";
   var b=document.createElement("button");b.type="button";b.className="xgb";b.textContent="Open my gift";b.onclick=gfShow;m.appendChild(b)}
 /* what is still missing, as words: "Connect X", "Connect Discord and X, and join the newsletter" */
@@ -2007,7 +2013,7 @@ async function gfShow(){if($("xgo"))return;if(!GF.linked){await gfLoad();if($("x
   var go=async function(){if(d.dataset.b)return;d.dataset.b=1;$("xgK").disabled=true;d.classList.add("shake");var t=Date.now(),r=await sb.rpc(GF_T?"gift_test_open":"gift_open");var w=1000-(Date.now()-t);if(w>0)await new Promise(function(q){setTimeout(q,w)});d.classList.remove("shake");
     if(r.error){var m=r.error.message||"";delete d.dataset.b;$("xgK").disabled=false;$("xgN").textContent=/connect/.test(m)?"Connect Discord, Telegram and X first.":/newsletter/.test(m)?"Join the newsletter first.":/not today/.test(m)?"The Christmas gift is only for 25 December.":/joined today/.test(m)?"This gift is for players who joined before today.":/duplicate|23505/.test(m+r.error.code)?"You already opened your gift.":"Could not open it. Try again.";if(r.error.code==="23505")gfLoad();return}
     GF.points=r.data.points;GF.night=r.data.night|0;d.classList.add("open");$("xgB").disabled=true;renderGF();try{loadStats();loadLB()}catch(e){}
-    setTimeout(function(){if(!d.isConnected)return;$("xgT").innerHTML=gfTree(GF.night,GF.points);$("xgP").hidden=false;$("xgH").textContent="Merry Christmas!";$("xgP").textContent=GF.night?"Two gifts from your tree":"A gift from your tree";$("xgN").textContent=GF.night?"Points are added now. Your NIGHT comes with the Season 1 rewards.":"The points are added to your total.";var k=$("xgK");k.disabled=false;k.textContent="Nice, thank you!";k.onclick=cl;d.classList.remove("open");d.classList.add("got");k.focus({preventScroll:true})},850)};
+    setTimeout(function(){if(!d.isConnected)return;$("xgT").innerHTML=gfTree(GF.night,GF.points);$("xgP").hidden=false;$("xgH").textContent="Merry Christmas!";$("xgP").textContent=GF.night?"Two gifts from your tree":"A gift from your tree";$("xgN").textContent=GF.night?(s1c()?"Points are saved separately.":"Points are added now.")+" Your NIGHT comes with the Season 1 rewards.":s1c()?"The points are saved separately from Season 1.":"The points are added to your total.";var k=$("xgK");k.disabled=false;k.textContent="Nice, thank you!";k.onclick=cl;d.classList.remove("open");d.classList.add("got");k.focus({preventScroll:true})},850)};
   $("xgK").onclick=need==="link"?function(){cl();var m=GF.miss||{};if(gfNews()){lcGo("nlt");return}if(m.x&&!m.discord&&!m.telegram){openProfile();return}try{focusReq()}catch(e){lcGo("req")}}:go;if(!need)$("xgB").onclick=go;$("xgK").focus()}
 
 /* Last day: what this player still has to do */
@@ -2095,7 +2101,7 @@ function gm2(n){return (n<10?"0":"")+n}
 function gmDone(g){var o=$("gmOv"),f=g.finished,p=g.points|0,tot=g.total||gmTot(),L=gmLeft(),ok="<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>",wn="<svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='9' fill='none' stroke='currentColor' stroke-width='2'/><path d='M12 7.5v5.5M12 16.5v.5' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'/></svg>";
   o.classList.add("gmdn");
   o.innerHTML="<div class='gmdb "+(f?"":"gmdw")+"'>"+(f?ok+"Today's game done":wn+"Game not finished")+"</div>"
-   +(f?"<div class='gmbig'>"+p+"<span class='gmof'> / "+tot+"</span></div><p>"+(p>0?"<b>+"+p+" points</b> added to your total.":p<0?"<b>"+p+" points</b> this time.":"No points this time.")+"</p>"
+   +(f?"<div class='gmbig'>"+p+"<span class='gmof'> / "+tot+"</span></div><p>"+(p>0?"<b>+"+p+" points</b> "+(s1c()?"saved separately from Season 1.":"added to your total."):p<0?"<b>"+p+" points</b> this time.":"No points this time.")+"</p>"
       :"<h3>This game counts as 0</h3><p>The game was closed before the minute ended, so no points were added or removed.</p>")
    +(Date.now()>=LC_A?"<p class='gmlast'>That was the last game of Season 1.</p>":"<div class='gmnt'><span>Next game in</span><div><p><b id='gmH'>"+gm2(L[0])+"</b><small>hours</small></p><i>:</i><p><b id='gmM'>"+gm2(L[1])+"</b><small>min</small></p><i>:</i><p><b id='gmSc'>"+gm2(L[2])+"</b><small>sec</small></p></div><em>New game at 12:00 AM (Sri Lanka time)</em></div>")
    +"<button type='button' class='gmgo gmg2' id='gmPrac'>Practice round \u00b7 no points</button>";
@@ -2262,7 +2268,7 @@ var SP_LK=null;
 function renderSpin(){SP_LK=spLock();var b=$("spn");if(!b)return;if(!SPIN_ON||!QUIZ_OPEN){b.classList.add("hide");return}b.classList.remove("hide");
   var ex=!!(SPN&&SPN.extra),t=ex?"Extra spin":SP_X?"Christmas spin":SP_WK?"Weekend spin":"Lucky spin",sub,btn,locked=false,won="";
   if(GUEST||!USER){locked=true;sub="Get one free spin every day to win bonus points.";btn="<button type='button' class='spb lk' id='spGo'>Sign in to spin</button>"}
-  else if(SPN&&SPN.today){var pv=SPN.points|0;t=pv===SP_TOP?"Jackpot!":pv===0?"No luck today":ex?"Extra spin":SP_X?"Christmas spin":SP_WK?"Weekend spin":"Lucky spin";sub=ex?(pv?"Your extra spin is added to your points.":"Not this time. Thanks for playing!"):SP_X?"Merry Christmas! Your gift is added to your points. This was the last spin of the season.":pv===SP_TOP?"You hit the top prize. Come back tomorrow for another spin.":pv===0?"Not this time. Try again tomorrow.":"Nice spin. Come back tomorrow for another one.";btn="<button type='button' class='spb done' disabled>Spun today \u2713</button>";won=(pv?"<span class='won'>+"+pv+" <small>points added</small></span>":"")+(SP_X||ex?"":"<p class='spnx'>Next spin in <span id='spNx'>"+spLeft()+"</span></p>")}
+  else if(SPN&&SPN.today){var pv=SPN.points|0;t=pv===SP_TOP?"Jackpot!":pv===0?"No luck today":ex?"Extra spin":SP_X?"Christmas spin":SP_WK?"Weekend spin":"Lucky spin";sub=s1c()&&pv?"Nice spin! This was the last day of the season.":ex?(pv?"Your extra spin is added to your points.":"Not this time. Thanks for playing!"):SP_X?"Merry Christmas! Your gift is added to your points. This was the last spin of the season.":pv===SP_TOP?"You hit the top prize. Come back tomorrow for another spin.":pv===0?"Not this time. Try again tomorrow.":"Nice spin. Come back tomorrow for another one.";btn="<button type='button' class='spb done' disabled>Spun today \u2713</button>";won=(pv?"<span class='won'>+"+pv+" <small>"+(s1c()?"saved separately":"points added")+"</small></span>":"")+(SP_X||ex?"":"<p class='spnx'>Next spin in <span id='spNx'>"+spLeft()+"</span></p>")}
   else if(spLock()){locked=true;sub="Connect Discord and Telegram to unlock your free spin.";btn="<button type='button' class='spb lk' id='spGo'>Connect first \u2191</button>"}
   else{sub=ex?"One more free spin for you today.":SP_X?"A Christmas gift for you. Every spin wins between +20 and +100 points.":SP_WK?"Big rewards this weekend. Every spin wins between +20 and +100 points.":"You get one free spin every day.";btn="<button type='button' class='spb' id='spGo'>Spin</button>"}
   b.classList.toggle("locked",locked);b.classList.toggle("wk",!!SP_WK);b.classList.toggle("xs",SP_X);
@@ -2554,7 +2560,7 @@ function celebrate(pts,p){
   var old=document.getElementById("cel");if(old)old.remove();
   var ov=document.createElement("div");ov.id="cel";ov.setAttribute("role","dialog");ov.setAttribute("aria-live","polite");
   var left=0;POSTS.forEach(function(q){KINDS.forEach(function(k){if(q["pts_"+k]!=null&&!CLAIMED[q.id+":"+k]&&!(q.id===p.id&&OPENED[q.id+":"+k]))left++})});
-  ov.innerHTML="<canvas></canvas><div class='celp'><div class='celi'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg></div><h3>Task completed</h3><p class='cels'>Your points were added to your score.</p><div class='celn'>+"+pts+" <span>points</span></div><div class='celb'><button type='button' class='celx'>Close</button></div></div>";
+  ov.innerHTML="<canvas></canvas><div class='celp'><div class='celi'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg></div><h3>Task completed</h3><p class='cels'>"+(s1c()?"Your points are saved separately from Season 1.":"Your points were added to your score.")+"</p><div class='celn'>+"+pts+" <span>points</span></div><div class='celb'><button type='button' class='celx'>Close</button></div></div>";
   document.body.appendChild(ov);
   var close=function(){ov.classList.add("out");setTimeout(function(){ov.remove()},220)};
   ov.querySelector(".celx").onclick=close;ov.addEventListener("click",function(e){if(e.target===ov)close()});
