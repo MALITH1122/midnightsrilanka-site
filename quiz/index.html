@@ -713,6 +713,7 @@ body.cs #soon{padding-top:76px!important}
 .wside{flex:none;width:330px;display:flex;flex-direction:column;gap:14px}
 .wside .scard{width:auto}
 .wside .invc{margin:0;padding:16px 18px}
+.wside .apt{flex:none;margin:0;--acc:#8b45f5}.wside .apt .task,.wside .apt .tbody{flex:none}.wside .apt .ttab{background:#8b45f5}.wside .apt .tbody{background:#150f28;border-color:#33246a;border-top-color:#8b45f5}
 .wside .invc p{font-size:.86rem;line-height:1.4}
 #inv{display:flex;flex-direction:column;padding:14px 16px;position:relative}#inv.hide{display:none}#inv .ih{align-items:center}#inv h3{margin:0}#inv p{margin:4px 0 0;font-size:.82rem}#inv p b{color:#fff;font-weight:500}#inv .msr:not(.hide){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));order:1;margin:10px 0 0}#inv .msr .ms{flex-direction:column;gap:0;padding:5px 4px;text-align:center;font-size:.76rem;line-height:1.35;position:relative}#inv .msr .ms b{font-size:.92rem}#inv .msr .ms svg{position:absolute;bottom:8px;right:7px}#inv .cnt{order:2;margin-top:8px}#inv .cnt.z,#inv .dots,#inv .msn{display:none}#inv .ln{order:3;margin:10px 0 0}#inv #invLink{position:absolute;left:0;bottom:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}#inv #invCopy{flex:1;min-height:42px}
 @media (max-width:900px){.wside{width:auto}}
@@ -1298,6 +1299,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
     </div>
     <div class="wside">
     <div class="scard" aria-live="polite"><div class="st1"><span class="sl">Your total score</span><span class="srk hide" id="sRank">Play to get ranked</span></div><div class="sbig"><b id="sTot">0</b><small>points</small></div><div class="sbar"><i id="sBar"></i></div><div class="ss"><b id="sLeft">0</b> <span class="wf">more points waiting for you</span><span class="ws">still to earn</span></div></div>
+<div class="tasks apt hide" id="apt"></div>
 <div class="invc hide" id="inv"><div class="ih"><h3>Invite friends</h3><span class="upto" id="invUp"></span></div><p><b>+<span id="invEach">10</span> each</b> when a friend finishes 3 topics.<span id="invFr" hidden></span><span id="invMax" hidden></span></p>
         <div class="ln"><input id="invLink" readonly aria-label="Your invite link"><button type="button" class="rbtn" id="invCopy">Copy link</button></div>
         <div class="cnt"><span class="dots" id="invDots"></span><span id="invTxt">0 of 10 friends</span></div>
@@ -1326,7 +1328,6 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
       <div class="mypts"><div><b id="cEarn">0</b><span>Points earned</span></div><div><b id="cLeft">0</b><span>Still up for grabs</span></div></div>
       <div class="prog"><i id="cProg"></i></div>
       <div class="qpr hide" id="cpr"></div>
-      <div class="tasks apt hide" id="apt"></div>
       <div class="tasks" id="xtasks"><p class="mute">Loading tasks…</p></div>
       <div class="xnav hide" id="xnav"><button type="button" id="xPrev" aria-label="Previous task"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span id="xCnt" aria-live="polite" aria-atomic="true"></span><button type="button" id="xNext" aria-label="Next task"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
     </div>
@@ -1552,9 +1553,8 @@ function cleanName(v){return (v||"").trim()}
 function ACT(){return CATS.filter(function(c){return !c.soon})}
 /* Season 1 is over and its ranking is fixed. While the server says quiz_open, everything can be played and all new points
    go to the Total leaderboard only (server: points after app_settings.season1_cut never reach leaderboard_s1). */
-function sOver(){var e=$("sEnd");if(!e)return;e.classList.remove("hide");
-  if(QUIZ_OPEN){e.firstChild.textContent="The quizzes are open again";$("sEndP").textContent="New points go to the Total leaderboard. The Season 1 ranking is final and will not change. This is for fun and practice, with no rewards for now."}
-  else{e.firstChild.textContent="Season 1 has ended";$("sEndP").textContent="Thank you for playing! See the final ranking below. Winners will be announced soon."}}
+function sOver(){var e=$("sEnd");if(!e)return;e.classList.toggle("hide",!!QUIZ_OPEN);
+  if(!QUIZ_OPEN){e.firstChild.textContent="Season 1 has ended";$("sEndP").textContent="Thank you for playing! See the final ranking below. Winners will be announced soon."}}
 function renderCards(){try{sOver()}catch(e){}
   var n=0;
   var qc=$("qclosed");if(qc)qc.classList.toggle("hide",QUIZ_OPEN);
@@ -1653,7 +1653,7 @@ async function loadPlayed(){
 }
 function lbAv(a){a=String(a||"");if(/^https:\/\//.test(a))return a;var m=a.match(/^a([1-9])$/);return "/assets/avatars/a"+(m?m[1]:"1")+".jpg"}
 /* Two boards: Season 1 (fixed for good) and Total (every point from every season). */
-var LBV="s1",LBN=0,LBI={s1:["leaderboard_s1","Season 1 final ranking","Season 1 ended on 25 December 2026. NIGHT shows tokens won in the Christmas gift box.","name,quiz,community,role,role_name,total,av,night,badges"],all:["leaderboard_total","Total points","All points from every season. New points are added here every day.","name,quiz,community,role,role_name,total,av,badges"]};
+var LBV="s1",LBN=0,LBI={s1:["leaderboard_s1","Season 1 final ranking","Season 1 ended on 25 December 2026. NIGHT shows tokens won in the Christmas gift box.","name,quiz,community,role,role_name,total,av,night,badges"],all:["leaderboard_total","Total points","All points from every season. New points are added here every day. No rewards for now.","name,quiz,community,role,role_name,total,av,badges"]};
 function lbTab(v){LBV=v;var a=v==="all";$("lbS1").setAttribute("aria-selected",String(!a));$("lbAll").setAttribute("aria-selected",String(a));$("lbp").setAttribute("aria-labelledby",a?"lbAll":"lbS1");$("lbT").textContent=LBI[v][1];$("lbP").textContent=LBI[v][2];loadLB()}
 $("lbSign").onclick=function(){goAuth()};$("lbS1").onclick=function(){lbTab("s1")};$("lbAll").onclick=function(){lbTab("all")};
 /* community numbers (server: community_stats) and badges (server: my_badges, leaderboard "badges") */
@@ -1980,7 +1980,10 @@ async function appLoad(){if(GUEST||!USER)return;if(appSA()){try{await sb.rpc("ap
   var r=await sb.rpc("app_status");if(!r.error&&r.data){APP.claimed=!!r.data.claimed;APP.pts=r.data.points||APP_PTS;APP.open=r.data.open!==false}APP.loaded=true;renderApp()}
 var APP_OK="<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>";
 var APP_PH="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><rect x='6.5' y='2.5' width='11' height='19' rx='2.5'/><path d='M10.5 18.5h3'/></svg>";
-function renderApp(){var b=$("apt");if(!b)return;if(GUEST||!USER||!APP.loaded||APP.open===false&&!APP.claimed){b.classList.add("hide");return}b.classList.remove("hide");
+/* phones: the app task sits above the invite box; computers: in the community tasks column */
+function appPlace(){var b=$("apt"),x=window.matchMedia("(min-width:901px)").matches?$("xtasks"):$("inv");if(b&&x&&b.nextElementSibling!==x)x.parentNode.insertBefore(b,x)}
+window.addEventListener("resize",appPlace);
+function renderApp(){var b=$("apt");if(!b)return;appPlace();if(GUEST||!USER||!APP.loaded||APP.open===false&&!APP.claimed){b.classList.add("hide");return}b.classList.remove("hide");
   var sa=appSA(),nf=window.NF_S==="on",pl=appPlat(),pts=APP.pts||APP_PTS,s1="",s2="",cl="";
   if(pl==="desktop"&&!APP.claimed){b.innerHTML="<div class='task'><div class='ttab'>"+APP_PH+"Task \u00b7 Get the app<span class='c'>+"+pts+"</span></div><div class='tbody glowbox apbody'><p class='aptl'>This task is for phones. Open <b>midnightsrilanka.xyz/quiz</b> on your phone, add the app to your Home Screen, turn on notifications and claim <b>+"+pts+"</b> there.</p><div class='apqr'>"+APP_PH+"<span>Android and iPhone</span></div></div></div>";return}
   if(sa)s1="<span class='apd'>"+APP_OK+"Done</span>";
@@ -2019,7 +2022,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=32,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
+var PV=33,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
@@ -2377,7 +2380,7 @@ async function guestLeft(){var e=document.getElementById("gLeft");if(!e)return;
     var x=0;r.data.forEach(function(q){x+=(q.pts_reply||0)+(q.pts_retweet||0)+(q.pts_like||0)+(q.pts_follow||0)});
     var P=PTS||{};var tot=MAXQ*ACT().length+(P.discord||0)+(P.telegram||0)+(P.ref_max||0)*(P.ref_inviter||0)+220+x;if(tot>0&&GUEST)e.textContent=tot.toLocaleString("en-US");var gx=$("gXp");if(gx&&x>0)gx.textContent="up to +"+x}catch(_){}}
 /* visitors see the spin and the game before the quiz and community tasks; players keep the normal order */
-function spgPlace(){var t=document.querySelector("#home .two"),g=document.querySelector("#home .spg");if(!t||!g)return;if(GUEST){if(t.previousElementSibling!==g)t.parentNode.insertBefore(g,t)}else if(t.nextElementSibling!==g)t.parentNode.insertBefore(g,t.nextSibling)}
+function spgPlace(){var t=document.querySelector("#home .two"),g=document.querySelector("#home .spg");if(t&&g&&t.previousElementSibling!==g)t.parentNode.insertBefore(g,t)}
 function guestHome(){spgPlace();loadCS().catch(function(){});
   show("home");STK=null;SPN=null;renderStreak();
   var x=$("xtasks");$("xnav").classList.add("hide");if(x)x.classList.remove("xsw");if(x)x.innerHTML="<div class='gtk'><p><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='4' y='10' width='16' height='11' rx='2'/><path d='M8 10V7a4 4 0 0 1 8 0v3'/></svg>These open after you sign in</p><ul><li><span>Like, repost, reply and follow on X</span><b id='gXp'></b></li><li><span>Get the app on your phone</span><b>+50</b></li><li><span>Join the monthly newsletter</span><b>+50</b></li><li><span>Invite friends</span><b>+10 each</b></li></ul></div>";
@@ -2548,8 +2551,6 @@ async function loadPosts(){
   POSTS=r.data||[];XORD=null;await loadStats();xOrder();renderTasks()
 }
 function isNewPost(p){var t=Date.parse(p.created_at||"");return !isNaN(t)&&Date.now()-t<3*86400000}
-function markNewHead(){var h=$("cNewH");if(!h){var hs=document.querySelectorAll("h2.sec2");for(var i=0;i<hs.length;i++)if(/Community tasks/.test(hs[i].textContent)){h=document.createElement("span");h.id="cNewH";h.className="newh";h.textContent="NEW TASK";hs[i].appendChild(h)}}
-  if(!h)return;var any=!GUEST&&POSTS.some(function(p){if(!isNewPost(p))return false;return KINDS.some(function(k){return p["pts_"+k]!=null&&!CLAIMED[p.id+":"+k]})});h.classList.toggle("hide",!any)}
 /* phones: unfinished tasks first, finished ones last. The order is set once per page load, so cards never move while someone is using them */
 var XORD=null,XCUR=null;
 function xswOn(){return window.matchMedia("(max-width:860px)").matches}
@@ -2563,7 +2564,7 @@ function xCount(){var c=xCards(),n=c.length,h=GUEST||n<2;$("xnav").classList.tog
 function xBack(){if(!xswOn())return;var c=xCards(),id=XCUR;if(!id)try{id=sessionStorage.getItem("msl_xt")}catch(e){}var i=c.findIndex(function(e){return e.id===id});if(i>0&&!(XCUR===null&&c[i].classList.contains("alldone")))xGo(i,true);xCount()}
 (function(){var b=$("xtasks"),t,w=0;b.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(xCount,90)},{passive:true});$("xPrev").onclick=function(){xGo(xAt()-1)};$("xNext").onclick=function(){xGo(xAt()+1)};
   try{new ResizeObserver(function(){if(b.clientWidth!==w){w=b.clientWidth;if(w&&b.classList.contains("xsw"))xBack()}}).observe(b)}catch(e){}})();
-function renderTasks(){setTimeout(markNewHead,0);setTimeout(syncCols,30);
+function renderTasks(){setTimeout(syncCols,30);
   var box=$("xtasks");box.innerHTML="";
   if(!POSTS.length){box.innerHTML="";for(var z=0;z<2;z++){var cs=document.createElement("div");cs.className="csoon";cs.innerHTML="<div class='cb'><i></i><i></i><i></i></div><div class='lockb'><em>\uD83D\uDD12 Coming soon</em></div>";cs.setAttribute("aria-label","Community task, coming soon");box.appendChild(cs)}var cn=document.createElement("p");cn.className="mute";cn.textContent="New community tasks open with the real quiz. Check back soon.";box.appendChild(cn);renderStats();return}
   box.classList.add("xsw");
@@ -2575,7 +2576,6 @@ function renderTasks(){setTimeout(markNewHead,0);setTimeout(syncCols,30);
     t.querySelector(".c").textContent=done+"/"+kinds.length;
  if(done>0){t.classList.add("prt");t.addEventListener("click",function(){t.classList.add("lit")})}
  if(done===kinds.length&&kinds.length){t.classList.add("alldone");var dn=document.createElement("span");dn.className="dn";dn.textContent="\u2713 All done";t.querySelector(".tlrow").appendChild(dn)}
- if(isNewPost(p)&&done<kinds.length){var nt=document.createElement("span");nt.className="newt";nt.textContent="NEW";t.querySelector(".ttab").appendChild(nt);t.classList.add("isnew")}
     var tot=kinds.reduce(function(a,k){return a+(p["pts_"+k]||0)},0),got=kinds.reduce(function(a,k){return a+(CLAIMED[p.id+":"+k]?(p["pts_"+k]||0):0)},0);
     setUpto(t.querySelector(".upto"),got,tot);
     t.querySelector(".avatar").textContent=(p.author_name||"?").charAt(0).toUpperCase();
