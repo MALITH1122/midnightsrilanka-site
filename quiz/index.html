@@ -926,6 +926,18 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 #xtasks .ttab .c{opacity:.95;font-variant-numeric:tabular-nums}
 #xtasks .tbody,#xtasks .tbody.glowbox{background:#101014!important;border:1px solid #2a2a33!important;border-top-color:#2d50ea!important;border-radius:0 12px 12px 12px;box-shadow:none!important;animation:none!important;padding:14px}
 #xtasks .tbody::before,#xtasks .tbody::after{display:none!important}
+.xnav{display:none}
+/* phones: one X task at a time, swipe sideways for the others */
+@media(max-width:860px){
+#xtasks.xsw{flex-direction:row;align-items:flex-start;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+#xtasks.xsw::-webkit-scrollbar{display:none}
+#xtasks.xsw .task{flex:0 0 90%;min-width:0;scroll-snap-align:start}#xtasks.xsw .task:last-child{scroll-snap-align:end}#xtasks.xsw .task:only-child{flex-basis:100%}
+#xtasks.xsw .task.prt:not(.lit):not(:hover):not(:focus-within){opacity:1;filter:none}
+#xtasks .claimwrap{padding-top:0;margin-top:14px}#xtasks.xsw .acts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}#xtasks.xsw .ab{min-height:42px;justify-content:center;padding:7px 6px!important}
+.xnav:not(.hide){display:flex;justify-content:center;align-items:center;gap:18px;margin-top:14px}
+.xnav span{min-width:52px;text-align:center;font-size:.95rem;color:#d4d4dc;font-variant-numeric:tabular-nums}
+.xnav button{width:46px;height:46px;display:grid;place-items:center;padding:0;border-radius:10px;border:1px solid #2a2a33;background:#1b1b22;color:#fff;cursor:pointer}.xnav button:disabled{opacity:.35;cursor:default}.xnav svg{width:20px;height:20px}
+}
 #xtasks .tweet{background:transparent!important;border:1px solid #2a2a33!important;border-radius:10px;padding:12px 14px;box-shadow:none!important}
 #xtasks .ttext{font-size:.88rem;color:#d4d4dc;line-height:1.5}
 #xtasks .who2 b{font-size:.9rem}
@@ -1314,6 +1326,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
       <div class="qpr hide" id="cpr"></div>
       <div class="tasks apt hide" id="apt"></div>
       <div class="tasks" id="xtasks"><p class="mute">Loading tasks…</p></div>
+      <div class="xnav hide" id="xnav"><button type="button" id="xPrev" aria-label="Previous task"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span id="xCnt" aria-live="polite" aria-atomic="true"></span><button type="button" id="xNext" aria-label="Next task"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
     </div>
   </div>
   <div class="spg">
@@ -2004,7 +2017,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=30,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
+var PV=31,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
@@ -2365,7 +2378,7 @@ async function guestLeft(){var e=document.getElementById("gLeft");if(!e)return;
 function spgPlace(){var t=document.querySelector("#home .two"),g=document.querySelector("#home .spg");if(!t||!g)return;if(GUEST){if(t.previousElementSibling!==g)t.parentNode.insertBefore(g,t)}else if(t.nextElementSibling!==g)t.parentNode.insertBefore(g,t.nextSibling)}
 function guestHome(){spgPlace();loadCS().catch(function(){});
   show("home");STK=null;SPN=null;renderStreak();
-  var x=$("xtasks");if(x)x.innerHTML="<div class='gtk'><p><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='4' y='10' width='16' height='11' rx='2'/><path d='M8 10V7a4 4 0 0 1 8 0v3'/></svg>These open after you sign in</p><ul><li><span>Like, repost, reply and follow on X</span><b id='gXp'></b></li><li><span>Get the app on your phone</span><b>+50</b></li><li><span>Join the monthly newsletter</span><b>+50</b></li><li><span>Invite friends</span><b>+10 each</b></li></ul></div>";
+  var x=$("xtasks");$("xnav").classList.add("hide");if(x)x.classList.remove("xsw");if(x)x.innerHTML="<div class='gtk'><p><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='4' y='10' width='16' height='11' rx='2'/><path d='M8 10V7a4 4 0 0 1 8 0v3'/></svg>These open after you sign in</p><ul><li><span>Like, repost, reply and follow on X</span><b id='gXp'></b></li><li><span>Get the app on your phone</span><b>+50</b></li><li><span>Join the monthly newsletter</span><b>+50</b></li><li><span>Invite friends</span><b>+10 each</b></li></ul></div>";
   var sd=document.querySelector(".wside");if(sd){var gs=$("gside");if(!gs){gs=document.createElement("div");gs.id="gside";sd.insertBefore(gs,sd.firstChild)}var gb=$("gbanner");if(gb.parentNode!==gs)gs.appendChild(gb);guestLeft()}
   loadPlayed().then(function(){if(GUEST){renderCards();guestLeft();loadGame()}}).catch(function(){});
   loadLB()
@@ -2530,15 +2543,29 @@ async function loadPosts(){
   OPENED=lsGet();
   var r=await sb.from("x_posts").select("id,tweet_id,handle,author_name,post_text,pts_reply,pts_retweet,pts_like,pts_follow,created_at").order("sort").order("id",{ascending:false});
   if(r.error){$("xtasks").innerHTML="<p class='mute'>Tasks can’t be loaded right now. Refresh to try again.</p>";return}
-  POSTS=r.data||[];await loadStats();renderTasks()
+  POSTS=r.data||[];XORD=null;await loadStats();xOrder();renderTasks()
 }
 function isNewPost(p){var t=Date.parse(p.created_at||"");return !isNaN(t)&&Date.now()-t<3*86400000}
 function markNewHead(){var h=$("cNewH");if(!h){var hs=document.querySelectorAll("h2.sec2");for(var i=0;i<hs.length;i++)if(/Community tasks/.test(hs[i].textContent)){h=document.createElement("span");h.id="cNewH";h.className="newh";h.textContent="NEW TASK";hs[i].appendChild(h)}}
   if(!h)return;var any=!GUEST&&POSTS.some(function(p){if(!isNewPost(p))return false;return KINDS.some(function(k){return p["pts_"+k]!=null&&!CLAIMED[p.id+":"+k]})});h.classList.toggle("hide",!any)}
+/* phones: unfinished tasks first, finished ones last. The order is set once per page load, so cards never move while someone is using them */
+var XORD=null,XCUR=null;
+function xswOn(){return window.matchMedia("(max-width:860px)").matches}
+function xDone(p){return KINDS.every(function(k){return p["pts_"+k]==null||CLAIMED[p.id+":"+k]})}
+function xList(){if(!xswOn()||!XORD)return POSTS;return POSTS.slice().sort(function(a,b){return XORD.indexOf(a.id)-XORD.indexOf(b.id)})}
+function xOrder(){XORD=POSTS.filter(function(p){return !xDone(p)}).concat(POSTS.filter(xDone)).map(function(p){return p.id})}
+function xCards(){return[].slice.call($("xtasks").querySelectorAll(".task"))}
+function xAt(){var b=$("xtasks"),c=xCards(),i=0,m=1e9;if(b.scrollLeft+b.clientWidth>=b.scrollWidth-4)return c.length-1;c.forEach(function(e,j){var d=Math.abs(e.offsetLeft-c[0].offsetLeft-b.scrollLeft);if(d<m){m=d;i=j}});return i}
+function xGo(i,now){var b=$("xtasks"),c=xCards();if(!c[i])return;b.scrollTo({left:c[i].offsetLeft-c[0].offsetLeft,behavior:now||matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"})}
+function xCount(){var c=xCards(),n=c.length,h=GUEST||n<2;$("xnav").classList.toggle("hide",h);if(h||!$("xtasks").clientWidth||!xswOn())return;var i=xAt();$("xCnt").textContent=(i+1)+" / "+n;$("xPrev").disabled=i===0;$("xNext").disabled=i===n-1;XCUR=c[i].id;try{sessionStorage.setItem("msl_xt",XCUR)}catch(e){}}
+function xBack(){if(!xswOn())return;var c=xCards(),id=XCUR;if(!id)try{id=sessionStorage.getItem("msl_xt")}catch(e){}var i=c.findIndex(function(e){return e.id===id});if(i>0&&!(XCUR===null&&c[i].classList.contains("alldone")))xGo(i,true);xCount()}
+(function(){var b=$("xtasks"),t,w=0;b.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(xCount,90)},{passive:true});$("xPrev").onclick=function(){xGo(xAt()-1)};$("xNext").onclick=function(){xGo(xAt()+1)};
+  try{new ResizeObserver(function(){if(b.clientWidth!==w){w=b.clientWidth;if(w&&b.classList.contains("xsw"))xBack()}}).observe(b)}catch(e){}})();
 function renderTasks(){setTimeout(markNewHead,0);setTimeout(syncCols,30);
   var box=$("xtasks");box.innerHTML="";
   if(!POSTS.length){box.innerHTML="";for(var z=0;z<2;z++){var cs=document.createElement("div");cs.className="csoon";cs.innerHTML="<div class='cb'><i></i><i></i><i></i></div><div class='lockb'><em>\uD83D\uDD12 Coming soon</em></div>";cs.setAttribute("aria-label","Community task, coming soon");box.appendChild(cs)}var cn=document.createElement("p");cn.className="mute";cn.textContent="New community tasks open with the real quiz. Check back soon.";box.appendChild(cn);renderStats();return}
-  POSTS.forEach(function(p){
+  box.classList.add("xsw");
+  xList().forEach(function(p){
     var kinds=KINDS.filter(function(k){return p["pts_"+k]!=null});
     var done=kinds.filter(function(k){return CLAIMED[p.id+":"+k]}).length;
     var t=document.createElement("div");t.className="task";
@@ -2606,6 +2633,7 @@ function renderTasks(){setTimeout(markNewHead,0);setTimeout(syncCols,30);
     };
     upd();t.id="xt"+p.id;box.appendChild(t)
   });
+  xBack();
   renderStats()
 }
 
