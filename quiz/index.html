@@ -1870,7 +1870,7 @@ $("pmSave").onclick=async function(){
   if(CONTACTS&&!CONTACTS.x_verified){CONTACTS.x_handle=x||null;setX(x,false)}
   say("pmMsg","Saved \u2713");setTimeout(closeProfile,700)
 };
-function afterProfile(n){NAME=n;renderWho();CONTACTS=null;fetchContacts().then(function(){communityCheck(true)}).catch(function(){});applyRef();loadRefs();setTimeout(function(){afterX().then(function(h){if(!h)afterLink()})},0);renderCards();show("home");loadPlayed();loadLB();loadPosts();loadStreak()}
+function afterProfile(n){NAME=n;spgPlace();renderWho();CONTACTS=null;fetchContacts().then(function(){communityCheck(true)}).catch(function(){});applyRef();loadRefs();setTimeout(function(){afterX().then(function(h){if(!h)afterLink()})},0);renderCards();show("home");loadPlayed();loadLB();loadPosts();loadStreak()}
 var GUEST=false;
 function setBonus(v){if(v===BONUS_ON)return;BONUS_ON=v;if(!SETS[QSET])return;CATS=curCats(QSET);buildRows();try{renderCards()}catch(e){}}
 function setStreak(v){STREAK_ON=v;if(v&&USER&&!GUEST)loadStreak();else renderStreak()}
@@ -1967,7 +1967,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=28,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
+var PV=29,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
@@ -2324,7 +2324,9 @@ async function guestLeft(){var e=document.getElementById("gLeft");if(!e)return;
   try{var r=await sb.from("x_posts").select("pts_reply,pts_retweet,pts_like,pts_follow").eq("active",true);if(r.error||!r.data)return;
     var x=0;r.data.forEach(function(q){x+=(q.pts_reply||0)+(q.pts_retweet||0)+(q.pts_like||0)+(q.pts_follow||0)});
     var P=PTS||{};var tot=MAXQ*ACT().length+(P.discord||0)+(P.telegram||0)+(P.ref_max||0)*(P.ref_inviter||0)+220+x;if(tot>0&&GUEST)e.textContent=tot.toLocaleString("en-US");var gx=$("gXp");if(gx&&x>0)gx.textContent="up to +"+x}catch(_){}}
-function guestHome(){
+/* visitors see the spin and the game before the quiz and community tasks; players keep the normal order */
+function spgPlace(){var t=document.querySelector("#home .two"),g=document.querySelector("#home .spg");if(!t||!g)return;if(GUEST){if(t.previousElementSibling!==g)t.parentNode.insertBefore(g,t)}else if(t.nextElementSibling!==g)t.parentNode.insertBefore(g,t.nextSibling)}
+function guestHome(){spgPlace();
   show("home");STK=null;SPN=null;renderStreak();
   var x=$("xtasks");if(x)x.innerHTML="<div class='gtk'><p><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='4' y='10' width='16' height='11' rx='2'/><path d='M8 10V7a4 4 0 0 1 8 0v3'/></svg>These open after you sign in</p><ul><li><span>Like, repost, reply and follow on X</span><b id='gXp'></b></li><li><span>Get the app on your phone</span><b>+50</b></li><li><span>Join the monthly newsletter</span><b>+50</b></li><li><span>Invite friends</span><b>+10 each</b></li></ul></div>";
   var sd=document.querySelector(".wside");if(sd){var gs=$("gside");if(!gs){gs=document.createElement("div");gs.id="gside";sd.insertBefore(gs,sd.firstChild)}var gb=$("gbanner");if(gb.parentNode!==gs)gs.appendChild(gb);guestLeft()}
