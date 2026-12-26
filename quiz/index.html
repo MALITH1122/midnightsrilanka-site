@@ -1019,6 +1019,8 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 .qpr .qpc{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(139,155,255,.35);background:rgba(255,255,255,.04);color:#e8eaf6;border-radius:999px;padding:7px 8px 7px 14px;font:inherit;font-size:.88rem;cursor:pointer;min-height:36px}
 .qpr .qpc em{font-style:normal;font-weight:500;font-size:.8rem;padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,#1f3fd1,#5b45f5);color:#fff}
 .qpr .qpc:hover{border-color:rgba(139,155,255,.7)}
+.qpr .qps{display:none}
+@media(max-width:860px){#cpr{padding:12px 14px}#cpr:not(.all) .qpt span{display:none}#cpr .qpt b{font-size:.95rem}#cpr .qpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;margin-top:10px}#cpr .qpc{flex-direction:column;justify-content:center;gap:1px;padding:5px 2px;min-height:46px;border-radius:10px;line-height:1.2}#cpr .qpc>span,#cpr .qpc>em{display:none}#cpr .qps{display:block;font-size:.8rem;color:#c3c8e0;white-space:nowrap}#cpr .qps b{display:block;font-weight:500;font-size:.92rem;color:#fff}}
 
 .hg{margin-top:22px;max-width:640px}
 .hg .hgk{margin:0 0 10px;font-size:.82rem;color:#9ea4c4}
@@ -1626,13 +1628,13 @@ function taskNo(p){var s=POSTS.slice().sort(function(a,b){return a.id-b.id});ret
 function renderCProg(){var b=$("cpr");if(!b)return;if(GUEST||!USER||!POSTS.length){b.classList.add("hide");return}
   var tot=0,dn=0,pts=0,L=[];
   POSTS.forEach(function(p){var k=KINDS.filter(function(x){return p["pts_"+x]!=null}),l=k.filter(function(x){return !CLAIMED[p.id+":"+x]});tot+=k.length;dn+=k.length-l.length;
-    var lp=0;l.forEach(function(x){lp+=p["pts_"+x]});pts+=lp;if(l.length)L.push({p:p,n:l.length,pts:lp,no:taskNo(p)})});L.sort(function(a,b){return a.no-b.no});
+    var lp=0;l.forEach(function(x){lp+=p["pts_"+x]});pts+=lp;if(l.length)L.push({p:p,n:l.length,pts:lp,no:taskNo(p)})});L.sort(function(a,b){return xswOn()?b.no-a.no:a.no-b.no});
   b.classList.remove("hide");b.classList.toggle("all",!L.length);b.innerHTML="";
   var h=document.createElement("div");h.className="qph";var tt=document.createElement("div");tt.className="qpt";tt.innerHTML="<b></b><span></span>";
   tt.querySelector("b").textContent=dn+" of "+tot+" community tasks done";
   tt.querySelector("span").textContent=L.length?((tot-dn)+((tot-dn)===1?" task":" tasks")+" left \u00b7 "+pts+" points waiting"):"All community tasks done. Great work!";
   h.appendChild(tt);b.appendChild(h);
-  if(L.length){var w=document.createElement("div");w.className="qpl";L.forEach(function(o){var x=document.createElement("button");x.type="button";x.className="qpc";x.innerHTML="<span></span><em>Go</em>";
+  if(L.length){var w=document.createElement("div");w.className="qpl";L.forEach(function(o){var x=document.createElement("button");x.type="button";x.className="qpc";x.innerHTML="<span></span><em>Go</em><i class='qps' style='font-style:normal'>Task "+o.no+"<b>+"+o.pts+"</b></i>";x.setAttribute("aria-label","Go to task "+o.no+", "+o.n+" left, "+o.pts+" points");
     x.querySelector("span").textContent="Task "+o.no+" \u00b7 "+o.n+" left \u00b7 +"+o.pts;
     x.onclick=function(){var el=$("xt"+o.p.id);if(el)el.scrollIntoView({behavior:"smooth",block:"center"})};w.appendChild(x)});b.appendChild(w)}
 }
@@ -2017,7 +2019,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=31,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
+var PV=32,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
