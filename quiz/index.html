@@ -1515,11 +1515,11 @@ function cleanName(v){return (v||"").trim()}
 function ACT(){return CATS.filter(function(c){return !c.soon})}
 /* The Season 1 ranking is frozen from S1_CUT (server: app_settings.season1_cut). Until HG_END people can still play,
    and points from then on are kept apart. Always say so on the page. After HG_END only the "season has ended" note stays. */
-var S1_CUT=Date.parse("2026-12-25T20:30:00+05:30");
+var S1_CUT=Date.parse("2026-12-25T21:30:00+05:30");
 function s1c(){return Date.now()>=S1_CUT}
 function sOver(){var n=Date.now(),o=n>=HG_END,c=!o&&s1c(),e=$("sEnd");document.body.classList.toggle("sover",o);document.body.classList.toggle("scut",c);if(!e)return;e.classList.toggle("hide",!o&&!c);
   ["sLeft","qLeft","cLeft"].forEach(function(i){var x=$(i);if(x)x.parentNode.classList.add("sovh")});
-  if(o){e.firstChild.textContent="Season 1 has ended";$("sEndP").textContent="Thank you for playing! Final results are coming soon."}
+  if(o){e.firstChild.textContent="Season 1 has ended";$("sEndP").textContent="Thank you for playing! See the final ranking below. Winners will be announced soon."}
   else if(c){e.firstChild.textContent="The Season 1 ranking is closed";$("sEndP").textContent="You can still play until midnight. Points you earn now are saved separately and don\u2019t change the Season 1 ranking."+(ST&&ST.later?" You have +"+ST.later+" there so far.":"")}}
 function sEndNow(){if(Date.now()<HG_END||!QUIZ_OPEN)return;QUIZ_OPEN=false;try{if(!GUEST&&USER){renderCards();renderSpin();renderStreak();renderGameCard()}else sOver()}catch(e){}}
 setInterval(sEndNow,15000);
@@ -1961,7 +1961,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=22,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
+var PV=23,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
