@@ -400,6 +400,10 @@ body:not(.guest) .pfb .pip{order:5;margin:0}.pfb .cupd{order:6;justify-self:end;
 .claim.ready{background:var(--acc);border-color:var(--acc);color:#fff;cursor:pointer}
 .claim.ready:hover{background:var(--acchov)}
 .claim:focus-visible,.ab:focus-visible,.qb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lbtb{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.lbtb button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;color:var(--mute);font:inherit;font-weight:500;cursor:pointer}
+.lbtb button[aria-selected=true]{background:#0000fe;color:#fff}.lbtb button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lbin{margin:16px 0 0}.lbin b{display:block;font-size:1.15rem;font-weight:600;color:#fff}.lbin span{display:block;margin-top:3px;color:var(--mute);font-size:.95rem;line-height:1.45}
 .lbn{display:flex;align-items:center;gap:10px;min-width:0}.lbn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lbav{flex:none;width:30px;height:30px;border-radius:50%;object-fit:cover;background:#222;border:1px solid var(--line2)}
 .lbt tr:nth-child(1) .lbav{border:2px solid #f4c542}.lbt tr:nth-child(2) .lbav{border:2px solid #c9ced8}.lbt tr:nth-child(3) .lbav{border:2px solid #cd7f32}
@@ -943,6 +947,7 @@ button:not(:disabled):active,.btn:active{transform:scale(.98)}
 .lbnw{display:flex;flex-direction:column;min-width:0;line-height:1.2}.lbnw span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lbrn{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;color:#b9a6e8;margin-top:2px;font-weight:400}
 .lbrn:before{content:"";width:6px;height:6px;border-radius:50%;background:#8b45f5}
+.lbt .lbrn{display:none}@media (max-width:560px){.lbt th.rl,.lbt td.rl{display:none}.lbt .lbrn{display:inline-flex}.lb.card{padding:20px 16px}}
 .lbrn.r-alpha{color:#9fb4ff}.lbrn.r-alpha:before{background:#2d50ea}
 
 .lbt .rlp{display:inline-flex;align-items:center;gap:7px;min-width:0;padding:3px 10px 3px 9px}
@@ -1302,9 +1307,10 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
   </div>
   <h2 class="sec h2">Leaderboard</h2>
   <div class="lb card" id="lb" style="border-radius:18px">
-    <p class="mute">Ranked by total points (quiz + community).</p>
+    <div class="lbtb" role="tablist" aria-label="Leaderboard"><button type="button" role="tab" id="lbS1" aria-selected="true" aria-controls="lbp">Season 1</button><button type="button" role="tab" id="lbAll" aria-selected="false" aria-controls="lbp">Total</button></div>
+    <div id="lbp" role="tabpanel" aria-labelledby="lbS1"><p class="lbin"><b id="lbT">Season 1 final ranking</b><span id="lbP">Season 1 ended on 25 December 2026.</span></p>
     <p class="mute" id="lbmsg" aria-live="polite" style="margin-top:8px"></p>
-    <table class="lbt"><thead><tr><th>#</th><th>Name</th><th class="lo">Quiz</th><th class="lo">Community</th><th class="rl">Roles</th><th>Total points</th></tr></thead><tbody id="lblist"></tbody></table>
+    <table class="lbt"><thead><tr><th>#</th><th>Name</th><th class="lo">Quiz</th><th class="lo">Community</th><th class="rl">Roles</th><th>Total points</th></tr></thead><tbody id="lblist"></tbody></table></div>
   </div>
   <div class="tasks apt nlt hide" id="nlt"></div>
   </div>
@@ -1509,7 +1515,7 @@ function cleanName(v){return (v||"").trim()}
 function ACT(){return CATS.filter(function(c){return !c.soon})}
 /* The Season 1 ranking is frozen from S1_CUT (server: app_settings.season1_cut). Until HG_END people can still play,
    and points from then on are kept apart. Always say so on the page. After HG_END only the "season has ended" note stays. */
-var S1_CUT=Date.parse("2026-12-25T21:30:00+05:30");
+var S1_CUT=Date.parse("2026-12-25T20:30:00+05:30");
 function s1c(){return Date.now()>=S1_CUT}
 function sOver(){var n=Date.now(),o=n>=HG_END,c=!o&&s1c(),e=$("sEnd");document.body.classList.toggle("sover",o);document.body.classList.toggle("scut",c);if(!e)return;e.classList.toggle("hide",!o&&!c);
   ["sLeft","qLeft","cLeft"].forEach(function(i){var x=$(i);if(x)x.parentNode.classList.add("sovh")});
@@ -1614,15 +1620,20 @@ async function loadPlayed(){
   renderCards()
 }
 function lbAv(a){a=String(a||"");if(/^https:\/\//.test(a))return a;var m=a.match(/^a([1-9])$/);return "/assets/avatars/a"+(m?m[1]:"1")+".jpg"}
+/* Two boards: Season 1 (fixed for good) and Total (every point from every season). */
+var LBV="s1",LBN=0,LBI={s1:["leaderboard_s1","Season 1 final ranking","Season 1 ended on 25 December 2026."],all:["leaderboard_total","Total points","All points from every season. This keeps growing in the next season."]};
+function lbTab(v){LBV=v;var a=v==="all";$("lbS1").setAttribute("aria-selected",String(!a));$("lbAll").setAttribute("aria-selected",String(a));$("lbp").setAttribute("aria-labelledby",a?"lbAll":"lbS1");$("lbT").textContent=LBI[v][1];$("lbP").textContent=LBI[v][2];loadLB()}
+$("lbS1").onclick=function(){lbTab("s1")};$("lbAll").onclick=function(){lbTab("all")};
 async function loadLB(){
-  var r=await sb.from("leaderboard_v4").select("name,quiz,community,role,role_name,total,av").limit(1000);
+  var no=++LBN,r=await sb.from(LBI[LBV][0]).select("name,quiz,community,role,role_name,total,av").limit(1000);
+  if(no!==LBN)return;
   if(r.error){say("lbmsg","The leaderboard can\u2019t be reached right now. Try again in a moment.");return}
   var tb=$("lblist");tb.innerHTML="";
   say("lbmsg",r.data.length?"":"No scores yet. Finish a quiz or a task to be first.");
   LBTOP=r.data.slice(0,3);try{renderHG()}catch(e){}
   r.data.forEach(function(v,i){
     var tr=document.createElement("tr");if(v.name===NAME)tr.className="me";
-    [i+1,v.name,v.quiz,v.community,v.role,v.total].forEach(function(x,j){var td=document.createElement("td");if(j===1){var im=document.createElement("img");im.className="lbav";im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";im.src=lbAv(v.av);im.onerror=function(){im.onerror=null;im.src="/assets/avatars/a1.jpg"};var sp=document.createElement("span");sp.textContent=x;var dv=document.createElement("div");dv.className="lbn";dv.append(im,sp);td.appendChild(dv)}else if(j===4){td.className="rl";var rn=(v.role_name||"").replace(/[^a-z]/gi,"");td.innerHTML=x?"<span class='rlp r-"+rn.toLowerCase()+"'><i>"+(rn?rn.charAt(0).toUpperCase()+rn.slice(1).toLowerCase():"Role")+"</i>"+x+"</span>":"<span class='rl0'>0</span>"}else td.textContent=x;if(j===2||j===3)td.className="lo";tr.appendChild(td)});
+    [i+1,v.name,v.quiz,v.community,v.role,v.total].forEach(function(x,j){var td=document.createElement("td");if(j===1){var im=document.createElement("img");im.className="lbav";im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";im.src=lbAv(v.av);im.onerror=function(){im.onerror=null;im.src="/assets/avatars/a1.jpg"};var sp=document.createElement("span");sp.textContent=x;var dv=document.createElement("div"),nw=document.createElement("div"),rl=String(v.role_name||"").replace(/[^a-z]/gi,"").toLowerCase();dv.className="lbn";nw.className="lbnw";nw.appendChild(sp);if(rl&&v.role>0){var rs=document.createElement("span");rs.className="lbrn r-"+rl;rs.textContent=rl.charAt(0).toUpperCase()+rl.slice(1);nw.appendChild(rs)}dv.append(im,nw);td.appendChild(dv)}else if(j===4){td.className="rl";var rn=(v.role_name||"").replace(/[^a-z]/gi,"");td.innerHTML=x?"<span class='rlp r-"+rn.toLowerCase()+"'><i>"+(rn?rn.charAt(0).toUpperCase()+rn.slice(1).toLowerCase():"Role")+"</i>"+x+"</span>":"<span class='rl0'>0</span>"}else td.textContent=x;if(j===2||j===3)td.className="lo";tr.appendChild(td)});
     tb.appendChild(tr)
   })
 }
@@ -1950,7 +1961,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=21,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
+var PV=22,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
