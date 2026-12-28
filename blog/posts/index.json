@@ -1,5 +1,19 @@
 [
  {
+  "slug": "night-and-dust-one-year",
+  "title": "Everything about NIGHT and DUST: NIGHT launch වෙලා අවුරුද්දකට පස්සේ",
+  "date": "2026-12-28T12:10:00+05:30",
+  "cover": "/blog/posts/img/night-and-dust-one-year-v3.jpg",
+  "summary": "NIGHT එකෙන් DUST හැදෙන හැටි, DUST sponsorship, fees plan කරන හැටි සහ public/private state ගැන Midnight blog එකේ අලුත් explainer එකේ සරල සිංහල සාරාංශය."
+ },
+ {
+  "slug": "state-of-the-network-december",
+  "title": "State of the Network: December 2026",
+  "date": "2026-12-28T12:00:00+05:30",
+  "cover": "/blog/posts/img/state-of-the-network-december-v3.jpg",
+  "summary": "NIGHT එකේ පළමු අවුරුද්ද, Nightforce Awards 2026, post-quantum සැලසුම, GeroWallet Android, DIA සහ Sig Network mainnet එකට, සහ developers ලට අලුත් releases."
+ },
+ {
   "slug": "mgbp-deposit-protections",
   "title": "mGBP: bank deposit ආරක්ෂාව public blockchain එකේත් තියාගන්න හැටි",
   "date": "2026-12-18T11:00:00+05:30",
