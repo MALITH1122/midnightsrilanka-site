@@ -1686,7 +1686,7 @@ function b32ok(a,net){var N=RWN[net],i=a.lastIndexOf("1"),A="qpzry9x8gf2tvdw0s3j
 function rwWhy(a,net){var N=RWN[net];if(!a)return "";if(/\s/.test(a)&&a.trim().split(/\s+/).length>5)return "Stop! That looks like a seed phrase. Never share it with anyone. Paste only your address.";
   if(a.indexOf("mn_shield-addr")===0)return "That is a shielded address. NIGHT needs your unshielded address, starting with mn_addr1.";if(a.indexOf("mn_dust")===0)return "That is a DUST address. Use your unshielded address, starting with mn_addr1.";
   if(/^(mn_addr|addr)_/.test(a))return "That is a test network address. Switch your wallet to mainnet.";if(a.indexOf("stake1")===0)return "That is a staking address. Use the one that starts with addr1.";
-  if(a.indexOf(N.hrp+"1")!==0)return "Use your "+N.n+" address. It starts with "+N.hrp+"1.";return b32ok(a,net)?"":"This address isn\u2019t complete or has a mistake. Copy it again from your wallet."}
+  if(a.indexOf(N.hrp+"1")!==0)return a.indexOf("addr1")===0?"That is a Cardano address. On an exchange, choose the Midnight network. The address starts with mn_addr1.":"Use your "+N.n+" address. It starts with "+N.hrp+"1.";return b32ok(a,net)?"":"This address isn\u2019t complete or has a mistake. Copy it again from your wallet."}
 function rwShort(a){return a.slice(0,14)+"\u2026"+a.slice(-6)}
 async function loadRw(){if(GUEST||!USER){RW=null;renderRw();return}var r=await sb.rpc("my_reward");RW=!r.error&&r.data&&r.data.won?r.data:null;renderRw()}
 function renderRw(){var b=$("rwd");b.classList.toggle("hide",GUEST||!RW);if(GUEST||!RW){b.innerHTML="";return}
@@ -1698,7 +1698,7 @@ function renderRw(){var b=$("rwd");b.classList.toggle("hide",GUEST||!RW);if(GUES
   if(!RW.sent)h+="<p class='rws'>"+(!RW.open&&!has?"The time to add your details has ended. Message the Midnight Sri Lanka team on Telegram.":(un&&RW.open?(has&&!edit?"You can change them until ":"Add them before ")+un+". ":"")+"Only the Midnight Sri Lanka team can see them. We never ask for your seed phrase, password or a login code.")+"</p>";
   b.innerHTML=h;var e=$("rwE");if(e)e.onclick=function(){RWE=true;renderRw();$("rwA").focus()};if(!edit)return;
   var A=$("rwA"),L=$("rwL"),C=$("rwC"),S=$("rwS"),x=$("rwX");if(RWE){A.value=RW.address||"";L.value=RW.binance||""}if(x)x.onclick=function(){RWE=false;renderRw()};
-  function chk(){var a=A.value.trim(),w=rwWhy(a,net),m=$("rwAm"),l=L.value.replace(/\s/g,""),lm=$("rwLm"),lo=/^[0-9]{6,12}$/.test(l);m.className=!a?"":w?"er":"ok";m.textContent=!a?"Starts with mn_addr1. Copy it from your Midnight wallet.":w||"The format is correct.";
+  function chk(){var a=A.value.trim(),w=rwWhy(a,net),m=$("rwAm"),l=L.value.replace(/\s/g,""),lm=$("rwLm"),lo=/^[0-9]{6,12}$/.test(l);m.className=!a?"":w?"er":"ok";m.textContent=!a?"Starts with mn_addr1. Copy it from your Midnight wallet, or use your NIGHT deposit address from an exchange (choose the Midnight network).":w||"The format is correct.";
     lm.className=!l?"":lo?"ok":"er";lm.textContent=!l?"The number on your Binance profile, not your email or phone.":lo?"Looks right.":/[^0-9]/.test(l)?"Use numbers only.":"Check the number. It has 6 to 12 digits.";S.disabled=!((a||l)&&!w&&(!l||lo)&&C.checked)}
   A.oninput=L.oninput=C.onchange=chk;chk();
   S.onclick=async function(){S.disabled=true;S.textContent="Saving\u2026";var q=await sb.rpc("save_reward_details",{p_address:A.value.trim()||null,p_binance:L.value.replace(/\s/g,"")||null});if(q.error){S.textContent="Save my details";var em=q.error.message||"";$("rwM").textContent=/closed/.test(em)?"The time to add your details has ended.":/already sent/.test(em)?"Your reward was already sent.":/bad (address|binance)/.test(em)?"Check your details and try again.":"Could not save. Check your connection and try again.";chk();return}RWE=false;await loadRw();$("rwd").scrollIntoView({block:"nearest"})}}
@@ -2068,7 +2068,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=39,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
+var PV=40,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
