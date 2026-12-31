@@ -1,5 +1,12 @@
 [
  {
+  "slug": "night-dust-one-year",
+  "title": "NIGHT සහ DUST: launch වෙලා අවුරුද්දකට පස්සේ දැනගන්න ඕන හැමදේම",
+  "date": "2026-12-22T12:00:00+05:30",
+  "cover": "/blog/posts/img/night-dust-one-year-v3.jpg",
+  "summary": "NIGHT වලින් DUST හැදෙන හැටි, DUST battery එකක් වගේ recharge වෙන හැටි, dual-state ledger එක සහ DUST sponsorship: Midnight blog එකේ NIGHT/DUST සම්පූර්ණ guide එකේ සරල සිංහල සාරාංශය."
+ },
+ {
   "slug": "mgbp-deposit-protections",
   "title": "mGBP: bank deposit ආරක්ෂාව public blockchain එකේත් තියාගන්න හැටි",
   "date": "2026-12-18T11:00:00+05:30",
@@ -12,6 +19,13 @@
   "date": "2026-12-18T11:10:00+05:30",
   "cover": "/blog/posts/img/after-midnight-episode-3-v1.jpg",
   "summary": "After Midnight Episode 3 NIGHT launch වෙලා අවුරුද්දක් සැමරුවා: පළමු භාගයේ අවුරුද්ද ආපහු බැලීම, දෙවෙනි භාගයේ Nightmode demo එක."
+ },
+ {
+  "slug": "state-of-the-network-december-2026",
+  "title": "Midnight දෙසැම්බර් 2026: NIGHT අවුරුද්ද සහ මාසයේ ලොකුම updates",
+  "date": "2026-12-16T12:00:00+05:30",
+  "cover": "/blog/posts/img/state-of-the-network-december-2026-v3.jpg",
+  "summary": "NIGHT එකට අවුරුද්දයි, හැම NIGHT එකක්ම thaw වෙලා (අවසාන දින 90 claim window), Nightforce Awards, GeroWallet Android, DIA සහ Sig Network mainnet එකට."
  },
  {
   "slug": "post-quantum-clock",
