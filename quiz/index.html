@@ -500,6 +500,7 @@ main{padding-bottom:20px}
 .rbtn{padding:8px 14px;border-radius:999px;font:inherit;font-size:.86rem;white-space:nowrap;cursor:pointer;border:1px solid #fff;background:#fff;color:#000;text-decoration:none;display:inline-block}
 .rbtn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}.rbtn.alt:hover{border-color:#fff}.rbtn:disabled{opacity:.5;cursor:default}
 @media(max-width:380px){.req .rh b{font-size:.98rem}.req .rh span{font-size:.78rem;white-space:nowrap}}
+.lbt.cut tr.xr{display:none}.lbmr{display:block;width:100%;margin:16px 0 0;padding:12px;border:1px solid rgba(185,195,255,.35);border-radius:12px;background:none;color:#fff;font:inherit;font-size:.95rem;cursor:pointer}.lbmr:hover{border-color:#fff}.lbmr.hide{display:none}
 .req .rmsg{margin:8px 0 0;color:#c9c6e6;font-size:.88rem;min-height:0}.req .rmsg:empty{display:none}.tgalt{display:block;margin-top:6px;padding:0;background:none;border:0;color:#9fb4ff;font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.tgalt:hover{color:#fff}
 .req.flash{animation:rqf 1.2s}@keyframes rqf{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px #8b9bff}}
 .connrow{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
@@ -1363,7 +1364,7 @@ window.IS_IOS=ios;window.IS_ANDROID=/Android/i.test(u);})();
     <div id="lbp" role="tabpanel" aria-labelledby="lbS1"><p class="lbin"><b id="lbT">Season 1 final ranking</b><span id="lbP">Season 1 ended on 25 December 2026. NIGHT shows tokens won in the Christmas gift box.</span></p>
     <p class="mute" id="lbmsg" aria-live="polite" style="margin-top:8px"></p>
     <div class="lbgs hide" id="lbgs"><div><b>Points are hidden</b><span>Sign in or sign up to see everyone’s points and your own place.</span></div><button type="button" class="gbtn" id="lbSign">Sign in</button></div>
-    <table class="lbt" id="lbtb"><thead><tr><th>#</th><th>Name</th><th class="lo">Quiz</th><th class="lo">Community</th><th class="rl">Roles</th><th class="nt">NIGHT</th><th>Total<span class="lop"> points</span></th></tr></thead><tbody id="lblist"></tbody></table></div>
+    <table class="lbt" id="lbtb"><thead><tr><th>#</th><th>Name</th><th class="lo">Quiz</th><th class="lo">Community</th><th class="rl">Roles</th><th class="nt">NIGHT</th><th>Total<span class="lop"> points</span></th></tr></thead><tbody id="lblist"></tbody></table><button type="button" class="lbmr hide" id="lbMore"></button></div>
   </div>
   <div class="tasks apt nlt hide" id="nlt"></div>
   </div>
@@ -1720,7 +1721,7 @@ async function loadMoon(c){var r=await sb.from("leaderboard_total_names").select
   c.innerHTML="<div class='ft'><h2 id='chlH'>"+N+" players make this moon</h2><p>Every picture is a real player from our leaderboard. There is a place for you in the middle.</p><button type='button' class='ghb'>Take my place</button></div>";c.insertBefore(f,c.firstChild);c.querySelector(".ghb").onclick=goAuth;if(GUEST)c.classList.remove("hide")}
 async function loadCS(){var r=await sb.rpc("community_stats");if(!r.error&&r.data)CS=r.data;if(!GUEST&&USER){var m=await sb.rpc("my_badges");MB=!m.error&&m.data?m.data:null}renderCS()}
 function renderCS(){var a=$("cst"),c=$("chl"),y=$("yvc");a.classList.toggle("hide",!GUEST||!CS);c.classList.toggle("hide",!GUEST||!CS||!c.innerHTML);y.classList.toggle("hide",GUEST||!CS||!MB);if(!CS)return;
-  if(GUEST){var L=$("cstL");if(!L.children.length)[["Players",CS.players],["Questions answered",CS.answers],["Topics finished",CS.topics],["Items caught in Midnight Tap",CS.caught]].forEach(function(x){var d=document.createElement("div"),t=document.createElement("dt"),v=document.createElement("dd");t.textContent=x[0];d.append(v,t);L.appendChild(d);cNum(v,x[1])});
+  if(GUEST){var L=$("cstL");if(!L.children.length)[["Players",CS.players],["Questions answered",CS.answers],["Topics finished",CS.topics],["Points given",CS.points||0]].forEach(function(x){var d=document.createElement("div"),t=document.createElement("dt"),v=document.createElement("dd");t.textContent=x[0];d.append(v,t);L.appendChild(d);cNum(v,x[1])});
     if(!c.dataset.on){c.dataset.on="1";loadMoon(c).catch(function(){c.dataset.on="";c.classList.add("hide")})}return}
   if(!MB)return;var me=MB.pct,av=CS.pct,got=(MB.badges||[]).filter(function(k){return BDG[k]}),pr=MB.n||{},n=got.length,ks=Object.keys(BDG),q=2*Math.PI*44/4,h;
   h="<div><div class='lvh'><div class='lvr'><svg viewBox='-50 -50 100 100' aria-hidden='true'>"+ks.map(function(k,i){var on=got.indexOf(k)>=0;return "<circle class='b-"+k+"' r='44' fill='none' style='stroke:var("+(on?"--b":"--f")+")' stroke-opacity='"+(on?1:.42)+"' stroke-width='7' stroke-linecap='round' stroke-dasharray='"+(q-13).toFixed(1)+" 300' transform='rotate("+(i*90-81.500)+")'/>"}).join("")+"</svg><img alt='' referrerpolicy='no-referrer'></div><div><small>Your level<span class='lvp'>: <b id='lvPts'></b> points</span></small><h2>"+LVL[n]+"</h2><p>"+(n===4?"You have all four badges.":"Next: "+LVL[n+1]+", with "+(n?"one more badge":"your first badge"))+"</p></div></div>"+
@@ -1729,14 +1730,17 @@ function renderCS(){var a=$("cst"),c=$("chl"),y=$("yvc");a.classList.toggle("hid
   lvPlace();y.innerHTML=h;$("lvPts").textContent=$("sTot").textContent;var im=y.querySelector("img");im.onerror=function(){im.onerror=null;im.src=mavUrl()};im.src=avatarUrl()||mavUrl();
   y.querySelectorAll(".lvb li button").forEach(function(b){b.onclick=function(){var k=b.dataset.k,t=$("lvt"),op=b.getAttribute("aria-expanded")==="true";y.querySelectorAll(".lvb li button").forEach(function(x){x.setAttribute("aria-expanded","false")});t.classList.toggle("hide",op);if(op)return;b.setAttribute("aria-expanded","true");t.firstChild.textContent=BDG[k][1];t.lastChild.classList.toggle("hide",got.indexOf(k)>=0);t.lastChild.onclick=function(){lcGo(k==="streak"?"stk":k==="tap"?"gmo":"grid")}}})}
 async function loadLB(){
-  var gs=GUEST,no=++LBN,r=await sb.from(LBI[LBV][0]+(gs?"_names":"")).select(gs?"name,role_name,av":LBI[LBV][3]).limit(1000);
+  var gs=GUEST,no=++LBN,r=await sb.from(LBI[LBV][0]+(gs?"_names":"")).select(gs?"name,role_name,av,low":LBI[LBV][3]).limit(1000);
   if(no!==LBN)return;
   if(r.error){say("lbmsg","The leaderboard can\u2019t be reached right now. Try again in a moment.");return}
   $("lbtb").classList.toggle("nont",LBV!=="s1"||gs);$("lbtb").classList.toggle("gst",gs);$("lbgs").classList.toggle("hide",!gs);$("lbP").textContent=gs?(LBV==="s1"?"Season 1 ended on 25 December 2026.":"All members, from every season."):LBI[LBV][2];var tb=$("lblist");tb.innerHTML="";
   say("lbmsg",r.data.length?"":"No scores yet. Finish a quiz or a task to be first.");
   LBTOP=r.data.slice(0,3);try{renderHG()}catch(e){}
-  r.data.forEach(function(v,i){
-    var tr=document.createElement("tr");if(v.name===NAME)tr.className="me";
+  /* players with under 100 points stay off the list (they still see their own row); the first 20 show, the button opens the rest */
+  var rows=r.data.map(function(v,i){v._r=i+1;v._me=!gs&&v.name===NAME;return v}),big=rows.filter(function(v){return v._me||(gs?!v.low:v.total>=100)});if(big.length>=20)rows=big;
+  var n20=0,mb=$("lbMore");mb.classList.toggle("hide",rows.length<=25);mb.textContent="Show "+(rows.length-20-(rows.slice(20).some(function(v){return v._me})?1:0))+" more players";$("lbtb").classList.toggle("cut",rows.length>25);mb.onclick=function(){$("lbtb").classList.remove("cut");mb.classList.add("hide")};
+  rows.forEach(function(v){var i=v._r-1;
+    var tr=document.createElement("tr");if(v._me)tr.className="me";if(++n20>20&&!v._me)tr.classList.add("xr");
     [i+1,v.name,v.quiz,v.community,v.role,v.night|0,v.total].forEach(function(x,j){var td=document.createElement("td");if(j===1){var im=document.createElement("img");im.className="lbav";im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";im.src=lbAv(v.av);im.onerror=function(){im.onerror=null;im.src="/assets/avatars/a1.jpg"};var sp=document.createElement("span");sp.textContent=x;var dv=document.createElement("div"),nw=document.createElement("div"),rl=String(v.role_name||"").replace(/[^a-z]/gi,"").toLowerCase();dv.className="lbn";nw.className="lbnw";nw.appendChild(sp);if(rl&&(gs||v.role>0)){var rs=document.createElement("span");rs.className="lbrn r-"+rl;rs.textContent=rl.charAt(0).toUpperCase()+rl.slice(1);nw.appendChild(rs)}if(!gs&&v.badges&&v.badges.length)nw.insertAdjacentHTML("beforeend",bdMini(v.badges));dv.append(im,nw);td.appendChild(dv)}else if(j===4){td.className="rl";var rn=(v.role_name||"").replace(/[^a-z]/gi,"");td.innerHTML=x?"<span class='rlp r-"+rn.toLowerCase()+"'><i>"+(rn?rn.charAt(0).toUpperCase()+rn.slice(1).toLowerCase():"Role")+"</i>"+x+"</span>":"<span class='rl0'>0</span>"}else if(j===5){td.className="nt";if(x){var nb=document.createElement("b");nb.textContent=x;td.appendChild(nb)}else{td.textContent="\u2013"}}else if(gs&&j===6){td.innerHTML="<span class='lkp' role='img' aria-label='Points hidden'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='4' y='10' width='16' height='11' rx='2'/><path d='M8 10V7a4 4 0 0 1 8 0v3'/></svg><i></i></span>"}else td.textContent=x;if(j===2||j===3)td.className="lo";tr.appendChild(td)});
     tb.appendChild(tr)
   })
@@ -2070,7 +2074,7 @@ function renderNL(){var b=$("nlt");if(!b)return;if(GUEST||!USER||!NL.loaded||!NL
 
 /* Page version. Raise PV and quiz/v.json together whenever the quiz, game or spin changes:
    open pages see the new number and refresh themselves, but never in the middle of something. */
-var PV=43,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
+var PV=44,GIFT_ON=false,GIFT_SOON=false,PV_NEW=false,PV_SPIN=false;
 async function pvNew(){if(PV_NEW)return true;try{var c=new AbortController(),t=setTimeout(function(){c.abort()},2000),r=await fetch("/quiz/v.json?t="+Date.now(),{cache:"no-store",signal:c.signal});clearTimeout(t);if(r.ok){var d=await r.json();PV_NEW=(+d.v||0)>PV}}catch(e){}return PV_NEW}
 function pvBusy(){var h=$("home"),a=document.activeElement;return !h||h.classList.contains("hide")||PV_SPIN||!!(GMR&&GMR.run)||!!document.querySelector(".mdl.on,#xgo,#cel,#agov.on")||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&!a.readOnly)}
 function pvGo(){try{var l=JSON.parse(sessionStorage.getItem("pvR")||"{}");if(l.from===PV&&Date.now()-l.t<180000)return false;sessionStorage.setItem("pvR",JSON.stringify({from:PV,t:Date.now()}))}catch(e){}location.reload();return true}
